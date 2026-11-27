@@ -504,8 +504,8 @@ export const SERVICE_MENU_TREE: ServiceMenuCategory[] = [
         seoTitle: 'E-commerce Website Design Gold Coast | Chine Digital',
         categorySlug: 'service-ecommerce',
         categoryName: 'E-commerce',
-        tagline: 'Custom Shopify, WooCommerce and Bespoke E-commerce Websites',
-        intro: 'Conversion-focused online store design that showcases your products cleanly, simplifies mobile shopping, and maximises checkout completion.',
+        tagline: 'Online stores built to be found, trusted and chosen.',
+        intro: 'Gold Coast E-commerce website design by Chine Digital. Shopify, WooCommerce and custom online stores built to rank, convert and grow. Request a quote today.',
         highlights: [
           'Mobile-first product discovery, filtering, and instant search UX',
           'Frictionless checkout funnels with Stripe, PayPal, Apple Pay & Afterpay',
@@ -525,8 +525,8 @@ export const SERVICE_MENU_TREE: ServiceMenuCategory[] = [
         seoTitle: 'Shopify Website Development Gold Coast | Chine Digital',
         categorySlug: 'service-ecommerce',
         categoryName: 'E-commerce',
-        tagline: 'Shopify Website Design and Development for Gold Coast Businesses',
-        intro: 'Launch or scale a bespoke Shopify store with custom Liquid theme engineering, app integrations, and streamlined store management.',
+        tagline: 'Turn your products into a professional online shopping experience, built around your brand and your customers.',
+        intro: 'Shopify website development on the Gold Coast. Chine Digital builds, redesigns and migrates online stores with SEO foundations. Discuss your project today.',
         highlights: [
           'Custom Shopify themes tailored to your brand (no generic look)',
           'Platform migrations from WooCommerce, Magento, or Wix with SEO preservation',

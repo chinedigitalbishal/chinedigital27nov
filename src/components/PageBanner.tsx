@@ -715,6 +715,40 @@ function getBannerConfig(currentRoute: PageRoute): BannerConfig {
       };
     }
 
+    if (currentRoute === 'shopify-website-development') {
+      return {
+        eyebrow: 'Shopify E-commerce Architecture',
+        badgeTag: 'Gold Coast & Australia-Wide',
+        titlePrefix: 'Shopify Website Development',
+        titleAccent: 'Gold Coast',
+        subtitle: '',
+        breadcrumbs: [
+          { label: 'Home', route: 'home' },
+          { label: 'Services', route: 'services' },
+          { label: 'E-commerce', route: 'service-ecommerce' },
+          { label: 'Shopify Website Development' },
+        ],
+        iconSet: categoryIcons,
+      };
+    }
+
+    if (currentRoute === 'ecommerce-website-design') {
+      return {
+        eyebrow: 'E-commerce Architecture',
+        badgeTag: 'Gold Coast & Australia-Wide',
+        titlePrefix: 'E-commerce Website Design',
+        titleAccent: 'Gold Coast',
+        subtitle: '',
+        breadcrumbs: [
+          { label: 'Home', route: 'home' },
+          { label: 'Services', route: 'services' },
+          { label: 'E-commerce', route: 'service-ecommerce' },
+          { label: 'E-commerce Website Design' },
+        ],
+        iconSet: categoryIcons,
+      };
+    }
+
     if (currentRoute === 'ai-agent-development') {
       return {
         eyebrow: subService.categoryName,
@@ -969,6 +1003,8 @@ export const PageBanner: React.FC<PageBannerProps> = ({
     currentRoute === 'website-redesign' ||
     currentRoute === 'website-speed-optimisation' ||
     currentRoute === 'wordpress-website-development' ||
+    currentRoute === 'shopify-website-development' ||
+    currentRoute === 'ecommerce-website-design' ||
     currentRoute === 'ai-agent-development' ||
     currentRoute === 'ai-automation' ||
     currentRoute === 'ai-business-assistants' ||
@@ -981,6 +1017,7 @@ export const PageBanner: React.FC<PageBannerProps> = ({
   const isWebsiteRedesignBanner = currentRoute === 'website-redesign';
   const isWebsiteSpeedBanner = currentRoute === 'website-speed-optimisation';
   const isWordpressBanner = currentRoute === 'wordpress-website-development';
+  const isShopifyBanner = currentRoute === 'shopify-website-development';
   const isAiAgentBanner = currentRoute === 'ai-agent-development';
   const isAiAutomationBanner = currentRoute === 'ai-automation';
   const isAiAssistantsBanner = currentRoute === 'ai-business-assistants';

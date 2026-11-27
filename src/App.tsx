@@ -92,6 +92,18 @@ export default function App() {
       if (rawSlug === 'wordpress-website-development-gold-coast') {
         return 'wordpress-website-development';
       }
+      if (
+        rawSlug === 'shopify-website-development' ||
+        rawSlug === 'shopify-website-development-gold-coast'
+      ) {
+        return 'shopify-website-development';
+      }
+      if (
+        rawSlug === 'ecommerce-website-design' ||
+        rawSlug === 'ecommerce-website-design-gold-coast'
+      ) {
+        return 'ecommerce-website-design';
+      }
       if (rawSlug === 'ai-agent-development-gold-coast') {
         return 'ai-agent-development';
       }
@@ -227,6 +239,12 @@ export default function App() {
       }
       if (route === 'wordpress-website-development') {
         return '/wordpress-website-development-gold-coast/';
+      }
+      if (route === 'shopify-website-development') {
+        return '/shopify-website-development/';
+      }
+      if (route === 'ecommerce-website-design') {
+        return '/ecommerce-website-design-gold-coast/';
       }
       if (route === 'small-business-website-design') {
         return '/small-business-website-design-gold-coast/';
@@ -506,6 +524,16 @@ export default function App() {
           'content',
           'WordPress website development on the Gold Coast by Chine Digital. Custom business websites, WooCommerce and SEO foundations. Request a website quote.'
         );
+      } else if (currentRoute === 'shopify-website-development') {
+        metaDescriptionTag.setAttribute(
+          'content',
+          'Shopify website development on the Gold Coast. Chine Digital builds, redesigns and migrates online stores with SEO foundations. Discuss your project today.'
+        );
+      } else if (currentRoute === 'ecommerce-website-design') {
+        metaDescriptionTag.setAttribute(
+          'content',
+          'Gold Coast E-commerce website design by Chine Digital. Shopify, WooCommerce and custom online stores built to rank, convert and grow. Request a quote today.'
+        );
       } else if (currentRoute === 'ai-agent-development') {
         metaDescriptionTag.setAttribute(
           'content',
@@ -593,6 +621,16 @@ export default function App() {
         metaKeywordsTag.setAttribute(
           'content',
           'WordPress Website Development Gold Coast, custom WordPress websites Gold Coast, WooCommerce development Gold Coast, WordPress redesign Gold Coast, WordPress developer Gold Coast'
+        );
+      } else if (currentRoute === 'shopify-website-development') {
+        metaKeywordsTag.setAttribute(
+          'content',
+          'Shopify website development Gold Coast, Shopify website development, Shopify store design Gold Coast, Shopify developer Gold Coast, Shopify migration, Shopify SEO Gold Coast'
+        );
+      } else if (currentRoute === 'ecommerce-website-design') {
+        metaKeywordsTag.setAttribute(
+          'content',
+          'ecommerce website design Gold Coast, ecommerce web design Gold Coast, online store design Gold Coast, Shopify web design Gold Coast, WooCommerce website Gold Coast'
         );
       } else if (currentRoute === 'ai-agent-development') {
         metaKeywordsTag.setAttribute(
@@ -744,6 +782,12 @@ export default function App() {
     } else if (currentRoute === 'wordpress-website-development') {
       resolvedCanonical =
         'https://chinedigital.com.au/wordpress-website-development-gold-coast/';
+    } else if (currentRoute === 'shopify-website-development') {
+      resolvedCanonical =
+        'https://chinedigital.com.au/shopify-website-development/';
+    } else if (currentRoute === 'ecommerce-website-design') {
+      resolvedCanonical =
+        'https://chinedigital.com.au/ecommerce-website-design-gold-coast/';
     } else if (currentRoute === 'ai-solutions') {
       resolvedCanonical =
         'https://chinedigital.com.au/ai-solutions-gold-coast/';
@@ -802,6 +846,10 @@ export default function App() {
             ? '/website-development-gold-coast/'
             : route === 'wordpress-website-development'
               ? '/wordpress-website-development-gold-coast/'
+              : route === 'shopify-website-development'
+                ? '/shopify-website-development/'
+              : route === 'ecommerce-website-design'
+                ? '/ecommerce-website-design-gold-coast/'
               : route === 'small-business-website-design'
                 ? '/small-business-website-design-gold-coast/'
                 : route === 'ai-solutions'

@@ -25,6 +25,8 @@ import { LocalSeoPage } from './LocalSeoPage';
 import { SeoPage } from './SeoPage';
 import { SocialMediaMarketingPage } from './SocialMediaMarketingPage';
 import { CustomEcommerceDevelopmentPage } from './CustomEcommerceDevelopmentPage';
+import { ShopifyWebsiteDevelopmentPage } from './ShopifyWebsiteDevelopmentPage';
+import { EcommerceWebsiteDesignPage } from './EcommerceWebsiteDesignPage';
 import { LandingPageDesignPage } from './LandingPageDesignPage';
 import { ApiIntegrationPage } from './ApiIntegrationPage';
 import { BusinessManagementSoftwarePage } from './BusinessManagementSoftwarePage';
@@ -139,6 +141,24 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({
   if (slug === 'custom-ecommerce-development') {
     return (
       <CustomEcommerceDevelopmentPage
+        onNavigate={onNavigate}
+        onOpenEstimator={onOpenEstimator}
+      />
+    );
+  }
+
+  if (slug === 'shopify-website-development') {
+    return (
+      <ShopifyWebsiteDevelopmentPage
+        onNavigate={onNavigate}
+        onOpenEstimator={onOpenEstimator}
+      />
+    );
+  }
+
+  if (slug === 'ecommerce-website-design') {
+    return (
+      <EcommerceWebsiteDesignPage
         onNavigate={onNavigate}
         onOpenEstimator={onOpenEstimator}
       />
