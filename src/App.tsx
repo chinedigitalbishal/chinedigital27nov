@@ -1,0 +1,948 @@
+import React, { useState, useEffect } from 'react';
+import { Header } from './components/Header';
+import { Footer } from './components/Footer';
+import { PageBanner } from './components/PageBanner';
+import { HomePage } from './pages/HomePage';
+import { AboutPage } from './pages/AboutPage';
+import { ServicesPage } from './pages/ServicesPage';
+import { ServiceDetailPage } from './pages/ServiceDetailPage';
+import { PortfolioPage } from './pages/PortfolioPage';
+import { CaseStudiesPage } from './pages/CaseStudiesPage';
+import { ContactPage } from './pages/ContactPage';
+import { ProjectEstimatorModal } from './components/ProjectEstimatorModal';
+import { ProjectDetailModal } from './components/ProjectDetailModal';
+import { LegalAndSitemapModals } from './components/LegalAndSitemapModals';
+import { FuturisticBackground } from './components/FuturisticBackground';
+import { PageRoute, PortfolioProject } from './types';
+import {
+  ALL_SERVICE_CATEGORY_ROUTES,
+  ALL_SUB_SERVICE_ROUTES,
+  getServiceCategoryBySlug,
+  getSubServiceBySlug,
+} from './data/servicesCatalog';
+
+export default function App() {
+  const [currentRoute, setCurrentRoute] = useState<PageRoute>('home');
+  const [isEstimatorOpen, setIsEstimatorOpen] = useState(false);
+  const [selectedProject, setSelectedProject] = useState<PortfolioProject | null>(null);
+  const [legalModalType, setLegalModalType] = useState<'privacy' | 'terms' | 'sitemap' | null>(null);
+  const [contactInitialService, setContactInitialService] = useState('Website Design & Development');
+  const [isDarkMode, setIsDarkMode] = useState(true);
+
+  // Sync body theme class
+  useEffect(() => {
+    if (isDarkMode) {
+      document.body.classList.remove('light-theme');
+    } else {
+      document.body.classList.add('light-theme');
+    }
+  }, [isDarkMode]);
+
+  // Sync clean path-based URLs (no #) for deep-linking across all routes & sub-pages
+  useEffect(() => {
+    const validRoutes: string[] = [
+      'home',
+      'about',
+      'services',
+      'portfolio',
+      'case-studies',
+      'contact',
+      ...ALL_SERVICE_CATEGORY_ROUTES,
+      ...ALL_SUB_SERVICE_ROUTES,
+    ];
+
+    const resolveRouteAlias = (rawSlug: string) => {
+      if (rawSlug === 'google-ads-gold-coast') return 'google-ads';
+      if (rawSlug === 'digital-services-gold-coast') return 'services';
+      if (rawSlug === 'custom-software-development-gold-coast') {
+        return 'custom-software-development';
+      }
+      if (rawSlug === 'business-management-software-gold-coast') {
+        return 'business-management-software';
+      }
+      if (rawSlug === 'crm-software-development-gold-coast') {
+        return 'crm-software-development';
+      }
+      if (rawSlug === 'mobile-app-development-gold-coast') {
+        return 'mobile-app-development';
+      }
+      if (rawSlug === 'saas-development-gold-coast') {
+        return 'saas-development';
+      }
+      if (rawSlug === 'web-application-development-gold-coast') {
+        return 'web-application-development';
+      }
+      if (rawSlug === 'php-website-development-gold-coast') {
+        return 'php-website-development';
+      }
+      if (rawSlug === 'small-business-website-design-gold-coast') {
+        return 'small-business-website-design';
+      }
+      if (rawSlug === 'ui-ux-design-gold-coast') {
+        return 'ui-ux-design';
+      }
+      if (rawSlug === 'website-design-gold-coast') {
+        return 'website-design';
+      }
+      if (rawSlug === 'website-development-gold-coast') {
+        return 'website-development';
+      }
+      if (rawSlug === 'website-redesign-gold-coast') {
+        return 'website-redesign';
+      }
+      if (rawSlug === 'website-speed-optimisation-gold-coast') {
+        return 'website-speed-optimisation';
+      }
+      if (rawSlug === 'wordpress-website-development-gold-coast') {
+        return 'wordpress-website-development';
+      }
+      if (rawSlug === 'ai-agent-development-gold-coast') {
+        return 'ai-agent-development';
+      }
+      if (rawSlug === 'ai-automation-gold-coast') {
+        return 'ai-automation';
+      }
+      if (rawSlug === 'ai-business-assistants-gold-coast') {
+        return 'ai-business-assistants';
+      }
+      if (rawSlug === 'ai-chatbot-development-gold-coast') {
+        return 'ai-chatbot-development';
+      }
+      if (rawSlug === 'ai-solutions-gold-coast') {
+        return 'ai-solutions';
+      }
+      if (rawSlug === 'domain-management-gold-coast') {
+        return 'domain-management';
+      }
+      if (rawSlug === 'website-hosting-gold-coast') {
+        return 'website-hosting';
+      }
+      if (rawSlug === 'website-maintenance-gold-coast') {
+        return 'website-maintenance';
+      }
+      if (rawSlug === 'business-workflow-automation-gold-coast') {
+        return 'business-workflow-automation';
+      }
+      if (
+        rawSlug === 'industries' ||
+        rawSlug === 'industries-we-serve' ||
+        rawSlug === 'industries-we-service' ||
+        rawSlug === 'industries-we-service-gold-coast'
+      ) {
+        return 'service-industries';
+      }
+      if (
+        rawSlug === 'industries/cleaning' ||
+        rawSlug === 'industries-cleaning' ||
+        rawSlug === 'cleaning-company-website-design' ||
+        rawSlug === 'cleaning-company-website-design-gold-coast'
+      ) {
+        return 'industries-cleaning';
+      }
+      if (
+        rawSlug === 'industries/construction' ||
+        rawSlug === 'industries-construction' ||
+        rawSlug === 'construction-company-website-design' ||
+        rawSlug === 'construction-company-website-design-gold-coast'
+      ) {
+        return 'industries-construction';
+      }
+      if (
+        rawSlug === 'industries/fitness' ||
+        rawSlug === 'industries-fitness' ||
+        rawSlug === 'fitness-industry-website-design' ||
+        rawSlug === 'fitness-industry-website-design-gold-coast'
+      ) {
+        return 'industries-fitness';
+      }
+      if (
+        rawSlug === 'industries/healthcare' ||
+        rawSlug === 'industries-healthcare' ||
+        rawSlug === 'healthcare-website-design' ||
+        rawSlug === 'healthcare-website-design-gold-coast'
+      ) {
+        return 'industries-healthcare';
+      }
+      if (
+        rawSlug === 'industries/real-estate' ||
+        rawSlug === 'industries-real-estate' ||
+        rawSlug === 'real-estate-website-design' ||
+        rawSlug === 'real-estate-website-design-gold-coast'
+      ) {
+        return 'industries-real-estate';
+      }
+      if (
+        rawSlug === 'industries/removalist' ||
+        rawSlug === 'industries/removalists' ||
+        rawSlug === 'industries-removalist' ||
+        rawSlug === 'removalist-website-design' ||
+        rawSlug === 'removalist-website-design-gold-coast'
+      ) {
+        return 'industries-removalist';
+      }
+      if (
+        rawSlug === 'industries/restaurants' ||
+        rawSlug === 'industries/restaurant' ||
+        rawSlug === 'industries-restaurant' ||
+        rawSlug === 'industries-restaurants' ||
+        rawSlug === 'restaurant-website-design' ||
+        rawSlug === 'restaurant-website-design-gold-coast'
+      ) {
+        return 'industries-restaurant';
+      }
+      if (
+        rawSlug === 'industries/retail' ||
+        rawSlug === 'industries-retail' ||
+        rawSlug === 'retail-website-design' ||
+        rawSlug === 'retail-website-design-gold-coast'
+      ) {
+        return 'industries-retail';
+      }
+      if (
+        rawSlug === 'industries/tourism' ||
+        rawSlug === 'industries-tourism' ||
+        rawSlug === 'tourism-website-design' ||
+        rawSlug === 'tourism-industry-website-design' ||
+        rawSlug === 'tourism-industry-website-design-gold-coast'
+      ) {
+        return 'industries-tourism';
+      }
+      if (
+        rawSlug === 'industries/tradies' ||
+        rawSlug === 'industries-tradies' ||
+        rawSlug === 'tradies-website-design' ||
+        rawSlug === 'tradie-website-design' ||
+        rawSlug === 'tradies-website-design-gold-coast'
+      ) {
+        return 'industries-tradies';
+      }
+      if (rawSlug.startsWith('industries/')) {
+        const industrySlug = `industries-${rawSlug.replace('industries/', '')}`;
+        if (validRoutes.includes(industrySlug)) return industrySlug;
+      }
+      return rawSlug;
+    };
+
+    const getRoutePath = (route: PageRoute): string => {
+      if (route === 'home') return '/';
+      if (route === 'website-design') return '/website-design-gold-coast/';
+      if (route === 'website-development') {
+        return '/website-development-gold-coast/';
+      }
+      if (route === 'wordpress-website-development') {
+        return '/wordpress-website-development-gold-coast/';
+      }
+      if (route === 'small-business-website-design') {
+        return '/small-business-website-design-gold-coast/';
+      }
+      if (route === 'ai-solutions') {
+        return '/ai-solutions-gold-coast/';
+      }
+      if (route === 'business-workflow-automation') {
+        return '/business-workflow-automation-gold-coast/';
+      }
+      if (route === 'case-studies') {
+        return '/case-studies/';
+      }
+      if (route === 'service-industries') {
+        return '/industries/';
+      }
+      if (route === 'industries-restaurant') {
+        return '/industries/restaurants/';
+      }
+      if (route.startsWith('industries-')) {
+        return `/industries/${route.replace('industries-', '')}/`;
+      }
+      return `/${route}`;
+    };
+
+    const parseRouteFromUrl = () => {
+      const rawHash = window.location.hash
+        .replace('#/', '')
+        .replace('#', '')
+        .replace(/\/+$/, '');
+      const rawPath = window.location.pathname
+        .replace(/^\/+/, '')
+        .replace(/\/+$/, '');
+      const candidate = resolveRouteAlias(rawPath || rawHash);
+      if (!candidate) {
+        setCurrentRoute('home');
+        if (window.location.hash) {
+          window.history.replaceState({}, '', '/');
+        }
+        return;
+      }
+      if (validRoutes.includes(candidate)) {
+        const targetRoute = candidate as PageRoute;
+        setCurrentRoute(targetRoute);
+        const cleanPath = getRoutePath(targetRoute);
+        if (window.location.hash || window.location.pathname !== cleanPath) {
+          window.history.replaceState({}, '', cleanPath);
+        }
+      }
+    };
+
+    parseRouteFromUrl();
+    window.addEventListener('hashchange', parseRouteFromUrl);
+    window.addEventListener('popstate', parseRouteFromUrl);
+    return () => {
+      window.removeEventListener('hashchange', parseRouteFromUrl);
+      window.removeEventListener('popstate', parseRouteFromUrl);
+    };
+  }, []);
+
+  // Sync <title> and <meta name="description"> whenever currentRoute changes (including direct hash loads)
+  useEffect(() => {
+    const subPage = getSubServiceBySlug(currentRoute);
+    const catPage = getServiceCategoryBySlug(currentRoute);
+
+    const staticTitles: Record<string, string> = {
+      home: 'CHINE DIGITAL – A House of Global Digital Needs | AI, Software & Web Solutions',
+      about: 'About Chine Digital | Digital Agency Gold Coast',
+      services: 'Digital Services Gold Coast | Chine Digital',
+      portfolio: 'Web Design Portfolio Gold Coast | Chine Digital',
+      'case-studies':
+        'Web Design & Digital Marketing Case Studies | Chine Digital',
+      'industries-cleaning':
+        'Cleaning Company Website Design Gold Coast | Chine Digital',
+      contact: 'Contact Us & Project Estimation | CHINE DIGITAL',
+    };
+
+    if (subPage) {
+      document.title = subPage.seoTitle;
+    } else if (currentRoute === 'service-industries') {
+      document.title = 'Industries We Service Gold Coast | Chine Digital';
+    } else if (catPage) {
+      document.title = `${catPage.title} Gold Coast | CHINE DIGITAL`;
+    } else {
+      document.title = staticTitles[currentRoute] || staticTitles.home;
+    }
+
+    const metaDescriptionTag = document.querySelector('meta[name="description"]');
+    if (metaDescriptionTag) {
+      if (currentRoute === 'about') {
+        metaDescriptionTag.setAttribute(
+          'content',
+          'Meet Chine Digital, your Gold Coast digital agency for custom websites, SEO, AI automation and software development. Serving businesses Australia-wide.'
+        );
+      } else if (currentRoute === 'portfolio') {
+        metaDescriptionTag.setAttribute(
+          'content',
+          'Explore Chine Digital’s web design portfolio. View business websites, online stores and custom website projects for Gold Coast and Australian businesses.'
+        );
+      } else if (currentRoute === 'case-studies') {
+        metaDescriptionTag.setAttribute(
+          'content',
+          "Explore Chine Digital's web design and digital marketing projects across the Gold Coast, Brisbane, Perth and Geelong. See our work for Australian businesses."
+        );
+      } else if (currentRoute === 'industries-cleaning') {
+        metaDescriptionTag.setAttribute(
+          'content',
+          'Cleaning company website design Gold Coast by Chine Digital. Mobile-friendly sites with local SEO, easy quotes and AI-ready content. Get in touch.'
+        );
+      } else if (currentRoute === 'industries-construction') {
+        metaDescriptionTag.setAttribute(
+          'content',
+          'Construction company website design Gold Coast: custom builder websites with project galleries, quote forms and local SEO. Talk to Chine Digital today.'
+        );
+      } else if (currentRoute === 'industries-fitness') {
+        metaDescriptionTag.setAttribute(
+          'content',
+          'Fitness industry website design on the Gold Coast for gyms, studios and personal trainers. Online bookings, local SEO and AI search. Get a quote today.'
+        );
+      } else if (currentRoute === 'service-industries') {
+        metaDescriptionTag.setAttribute(
+          'content',
+          'Industries we service Gold Coast-wide: tradies, clinics, real estate, retail, tourism and more. Websites, SEO and AI built for your sector. Get a quote.'
+        );
+      } else if (currentRoute === 'industries-healthcare') {
+        metaDescriptionTag.setAttribute(
+          'content',
+          'Healthcare website design on the Gold Coast for GPs, dentists, specialists and allied health. Secure, patient-friendly, SEO-ready sites. Call 0485 921 955.'
+        );
+      } else if (currentRoute === 'industries-real-estate') {
+        metaDescriptionTag.setAttribute(
+          'content',
+          'Real estate website design on the Gold Coast for agencies, agents and property managers. CRM listing feeds, local SEO and lead capture. Get a free quote.'
+        );
+      } else if (currentRoute === 'industries-removalist') {
+        metaDescriptionTag.setAttribute(
+          'content',
+          'Removalist website design on the Gold Coast by Chine Digital. Mobile-first sites with quote forms, local SEO and AI search visibility. Request a quote today.'
+        );
+      } else if (currentRoute === 'industries-restaurant') {
+        metaDescriptionTag.setAttribute(
+          'content',
+          'Custom restaurant website design on the Gold Coast. Mobile-friendly websites with menus, bookings, ordering, local SEO and AI search optimisation. Get a quote.'
+        );
+      } else if (currentRoute === 'industries-retail') {
+        metaDescriptionTag.setAttribute(
+          'content',
+          'Custom retail website design on the Gold Coast. Shopify, WooCommerce, SEO-ready online stores and professional retail websites. Contact Chine Digital.'
+        );
+      } else if (currentRoute === 'industries-tourism') {
+        metaDescriptionTag.setAttribute(
+          'content',
+          'Tourism industry website design on the Gold Coast for tour operators, experiences and accommodation providers. Mobile-ready sites with online bookings and SEO.'
+        );
+      } else if (currentRoute === 'industries-tradies') {
+        metaDescriptionTag.setAttribute(
+          'content',
+          'Custom tradies website design on the Gold Coast. Fast, mobile-friendly websites with SEO, quote forms and lead-focused features. Enquire with Chine Digital.'
+        );
+      } else if (currentRoute === 'ecommerce-seo') {
+        metaDescriptionTag.setAttribute(
+          'content',
+          'Grow your online store with eCommerce SEO on the Gold Coast. Chine Digital helps Shopify, WooCommerce and custom stores attract shoppers. Get a quote.'
+        );
+      } else if (currentRoute === 'google-ads') {
+        metaDescriptionTag.setAttribute(
+          'content',
+          'Gold Coast Google Ads management by Chine Digital. Local pay-per-click campaigns, conversion tracking and landing pages built to win enquiries. Get a quote.'
+        );
+      } else if (currentRoute === 'google-business-profile') {
+        metaDescriptionTag.setAttribute(
+          'content',
+          'Google Business Profile optimisation on the Gold Coast by Chine Digital. Make your business easier to find, trust and contact on Google Search and Maps.'
+        );
+      } else if (currentRoute === 'local-seo') {
+        metaDescriptionTag.setAttribute(
+          'content',
+          'Local SEO on the Gold Coast by Chine Digital. Show up in Google Maps, local search results and AI Overviews when Gold Coast customers are ready to call, book or buy.'
+        );
+      } else if (currentRoute === 'seo') {
+        metaDescriptionTag.setAttribute(
+          'content',
+          'SEO Gold Coast by Chine Digital. Local SEO, stronger websites and AI search optimisation built around your business goals. Request an SEO quote today.'
+        );
+      } else if (currentRoute === 'social-media-marketing') {
+        metaDescriptionTag.setAttribute(
+          'content',
+          'Grow your local presence with social media marketing on the Gold Coast. Chine Digital connects content, paid campaigns and websites. Discuss your goals today.'
+        );
+      } else if (currentRoute === 'custom-ecommerce-development') {
+        metaDescriptionTag.setAttribute(
+          'content',
+          'Custom eCommerce development on the Gold Coast. Chine Digital builds fast, secure online stores with the integrations, SEO and features your business needs.'
+        );
+      } else if (currentRoute === 'services') {
+        metaDescriptionTag.setAttribute(
+          'content',
+          'Chine Digital provides digital services on the Gold Coast: custom web design, SEO, AI search optimisation, eCommerce, AI automation and apps. Call 0485 921 955.'
+        );
+      } else if (currentRoute === 'landing-page-design') {
+        metaDescriptionTag.setAttribute(
+          'content',
+          'Custom landing page design for Gold Coast businesses. Clear messaging, mobile-friendly layouts and focused enquiry paths. Request a quote from Chine Digital.'
+        );
+      } else if (currentRoute === 'api-integration') {
+        metaDescriptionTag.setAttribute(
+          'content',
+          'Professional API integration Gold Coast. Connect your CRM, website, accounting and business software with secure, custom integrations. Contact Chine Digital.'
+        );
+      } else if (currentRoute === 'business-management-software') {
+        metaDescriptionTag.setAttribute(
+          'content',
+          'Business management software Gold Coast businesses can rely on. Chine Digital builds custom CRM, job, booking and workflow systems. Get a quote today.'
+        );
+      } else if (currentRoute === 'crm-software-development') {
+        metaDescriptionTag.setAttribute(
+          'content',
+          'Custom CRM software development on the Gold Coast. Manage leads, customers, sales and workflows with tailored CRM solutions from Chine Digital.'
+        );
+      } else if (currentRoute === 'custom-software-development') {
+        metaDescriptionTag.setAttribute(
+          'content',
+          'Custom software development on the Gold Coast: web apps, CRMs, portals, AI automation and API integrations built around how your business works. Get a quote.'
+        );
+      } else if (currentRoute === 'mobile-app-development') {
+        metaDescriptionTag.setAttribute(
+          'content',
+          'Custom mobile app development on the Gold Coast. Chine Digital designs iOS, Android and cross-platform apps for Australian businesses. Discuss your project.'
+        );
+      } else if (currentRoute === 'saas-development') {
+        metaDescriptionTag.setAttribute(
+          'content',
+          'SaaS development on the Gold Coast by Chine Digital. We plan, build, secure and market custom SaaS platforms for startups and businesses. Get a free quote.'
+        );
+      } else if (currentRoute === 'web-application-development') {
+        metaDescriptionTag.setAttribute(
+          'content',
+          'Custom web application development on the Gold Coast. Chine Digital builds secure, scalable business software, portals and dashboards. Discuss your project.'
+        );
+      } else if (currentRoute === 'php-website-development') {
+        metaDescriptionTag.setAttribute(
+          'content',
+          'Custom PHP website development on the Gold Coast. Chine Digital builds secure, fast PHP websites, Laravel web apps and integrations. Call 0485 921 955.'
+        );
+      } else if (currentRoute === 'small-business-website-design') {
+        metaDescriptionTag.setAttribute(
+          'content',
+          'Custom small business website design on the Gold Coast. Fast, mobile-friendly, SEO-ready websites built to win local enquiries. Talk to Chine Digital today.'
+        );
+      } else if (currentRoute === 'ui-ux-design') {
+        metaDescriptionTag.setAttribute(
+          'content',
+          'Gold Coast UI/UX design for websites, web apps and mobile apps. Clear, accessible, mobile-first experiences that turn visitors into enquiries. Get a quote.'
+        );
+      } else if (currentRoute === 'website-design') {
+        metaDescriptionTag.setAttribute(
+          'content',
+          'Custom website design Gold Coast businesses can rely on. Fast, mobile-first, SEO-ready websites built to generate enquiries. Free quote: 0485 921 955.'
+        );
+      } else if (currentRoute === 'website-development') {
+        metaDescriptionTag.setAttribute(
+          'content',
+          'Custom website development on the Gold Coast. PHP, WordPress, Shopify and WooCommerce solutions built for performance, SEO and business growth.'
+        );
+      } else if (currentRoute === 'website-redesign') {
+        metaDescriptionTag.setAttribute(
+          'content',
+          'Website redesign on the Gold Coast with custom design, SEO and business integrations. Talk to Chine Digital about improving your website and customer enquiries.'
+        );
+      } else if (currentRoute === 'website-speed-optimisation') {
+        metaDescriptionTag.setAttribute(
+          'content',
+          'Improve website speed, mobile usability and Core Web Vitals with Chine Digital on the Gold Coast. Request a tailored website performance assessment today.'
+        );
+      } else if (currentRoute === 'wordpress-website-development') {
+        metaDescriptionTag.setAttribute(
+          'content',
+          'WordPress website development on the Gold Coast by Chine Digital. Custom business websites, WooCommerce and SEO foundations. Request a website quote.'
+        );
+      } else if (currentRoute === 'ai-agent-development') {
+        metaDescriptionTag.setAttribute(
+          'content',
+          'Custom AI agent development on the Gold Coast. Chine Digital builds AI agents that handle enquiries, bookings, follow-ups and admin. Request a quote today.'
+        );
+      } else if (currentRoute === 'ai-automation') {
+        metaDescriptionTag.setAttribute(
+          'content',
+          'Simplify repetitive work with AI automation on the Gold Coast. Chine Digital connects your website, CRM and business systems. Discuss your project today.'
+        );
+      } else if (currentRoute === 'ai-business-assistants') {
+        metaDescriptionTag.setAttribute(
+          'content',
+          'Custom AI business assistants for Gold Coast businesses. Connect enquiries, admin and business systems with Chine Digital. Discuss your project today.'
+        );
+      } else if (currentRoute === 'ai-chatbot-development') {
+        metaDescriptionTag.setAttribute(
+          'content',
+          'Custom AI chatbot development on the Gold Coast. Help customers find answers, capture enquiries and connect business systems. Speak with Chine Digital.'
+        );
+      } else if (currentRoute === 'ai-solutions') {
+        metaDescriptionTag.setAttribute(
+          'content',
+          'Practical AI solutions for Gold Coast businesses. Chine Digital builds AI chatbots, AI automation, AI agents and custom software. Get a quote today.'
+        );
+      } else if (currentRoute === 'domain-management') {
+        metaDescriptionTag.setAttribute(
+          'content',
+          'Gold Coast domain management by Chine Digital: .com.au registration, renewals, DNS, transfers and email records handled for you. Request a quote today.'
+        );
+      } else if (currentRoute === 'website-hosting') {
+        metaDescriptionTag.setAttribute(
+          'content',
+          'Website hosting on the Gold Coast by Chine Digital. Explore tailored hosting, migrations, security and ongoing care for Australian businesses. Request a quote.'
+        );
+      } else if (currentRoute === 'website-maintenance') {
+        metaDescriptionTag.setAttribute(
+          'content',
+          'Website maintenance on the Gold Coast by Chine Digital. Software updates, backups, security checks and ongoing care for Australian websites. Request a quote.'
+        );
+      } else if (currentRoute === 'business-workflow-automation') {
+        metaDescriptionTag.setAttribute(
+          'content',
+          'Business workflow automation for Gold Coast businesses. We automate enquiries, quotes, invoicing and reporting with AI and integrations. Request a quote.'
+        );
+      } else if (subPage) {
+        metaDescriptionTag.setAttribute('content', subPage.intro);
+      } else if (catPage) {
+        metaDescriptionTag.setAttribute('content', catPage.description);
+      } else {
+        metaDescriptionTag.setAttribute(
+          'content',
+          'CHINE DIGITAL builds the future of your business with intelligent AI solutions, enterprise software, high-performing websites, and digital marketing since 2017.'
+        );
+      }
+    }
+
+    const resolvedTitle = document.title;
+    const resolvedDescription =
+      metaDescriptionTag?.getAttribute('content') || '';
+
+    const metaKeywordsTag = document.querySelector('meta[name="keywords"]');
+    if (metaKeywordsTag) {
+      if (currentRoute === 'website-design') {
+        metaKeywordsTag.setAttribute(
+          'content',
+          'Website Design Gold Coast, web design Gold Coast, Gold Coast web designer, website development Gold Coast, custom website design, small business website design Gold Coast'
+        );
+      } else if (currentRoute === 'website-development') {
+        metaKeywordsTag.setAttribute(
+          'content',
+          'Website Development Gold Coast, custom website development Gold Coast, PHP website development, WordPress website development, Shopify development, WooCommerce development, web application development Gold Coast'
+        );
+      } else if (currentRoute === 'website-redesign') {
+        metaKeywordsTag.setAttribute(
+          'content',
+          'Website Redesign Gold Coast, website redesign Gold Coast, website refresh Gold Coast, SEO website migration, eCommerce website redesign, custom website redesign Gold Coast'
+        );
+      } else if (currentRoute === 'website-speed-optimisation') {
+        metaKeywordsTag.setAttribute(
+          'content',
+          'website speed optimisation Gold Coast, Core Web Vitals Gold Coast, PageSpeed optimisation, website performance optimisation Gold Coast, WordPress speed optimisation, mobile usability Gold Coast'
+        );
+      } else if (currentRoute === 'wordpress-website-development') {
+        metaKeywordsTag.setAttribute(
+          'content',
+          'WordPress Website Development Gold Coast, custom WordPress websites Gold Coast, WooCommerce development Gold Coast, WordPress redesign Gold Coast, WordPress developer Gold Coast'
+        );
+      } else if (currentRoute === 'ai-agent-development') {
+        metaKeywordsTag.setAttribute(
+          'content',
+          'ai agent development gold coast, custom AI agents Gold Coast, AI agent developers Australia, business AI automation Gold Coast, AI booking agent, AI lead qualification agent'
+        );
+      } else if (currentRoute === 'ai-automation') {
+        metaKeywordsTag.setAttribute(
+          'content',
+          'AI automation Gold Coast, business AI automation Gold Coast, business workflow automation Gold Coast, AI chatbots Gold Coast, CRM integration Gold Coast, AI assistants Australia'
+        );
+      } else if (currentRoute === 'ai-business-assistants') {
+        metaKeywordsTag.setAttribute(
+          'content',
+          'AI business assistants Gold Coast, custom AI assistant development Gold Coast, internal AI assistants Australia, business AI software Gold Coast, AI enquiry assistant, Gold Coast AI development'
+        );
+      } else if (currentRoute === 'ai-chatbot-development') {
+        metaKeywordsTag.setAttribute(
+          'content',
+          'AI chatbot development Gold Coast, AI chatbot development Gold, custom AI chatbots Gold Coast, website chatbot development Gold Coast, eCommerce chatbot solutions Australia, CRM chatbot integration'
+        );
+      } else if (currentRoute === 'ai-solutions') {
+        metaKeywordsTag.setAttribute(
+          'content',
+          'ai solutions gold coast, AI automation Gold Coast, AI chatbots Gold Coast, AI agent development Gold Coast, AI business assistants Gold Coast, custom AI software Gold Coast'
+        );
+      } else if (currentRoute === 'domain-management') {
+        metaKeywordsTag.setAttribute(
+          'content',
+          'domain management Gold Coast, .com.au domain registration Gold Coast, DNS management Gold Coast, domain renewals Australia, SPF DKIM DMARC setup, domain transfer Gold Coast'
+        );
+      } else if (currentRoute === 'website-hosting') {
+        metaKeywordsTag.setAttribute(
+          'content',
+          'Website Hosting Gold Coast, Gold Coast website hosting, WordPress website hosting Gold Coast, small business website hosting Australia, eCommerce hosting Gold Coast, website hosting migration'
+        );
+      } else if (currentRoute === 'website-maintenance') {
+        metaKeywordsTag.setAttribute(
+          'content',
+          'Website Maintenance Gold Coast, WordPress website maintenance Gold Coast, WooCommerce website support, Shopify website maintenance, PHP website maintenance, ongoing website care Australia'
+        );
+      } else if (currentRoute === 'business-workflow-automation') {
+        metaKeywordsTag.setAttribute(
+          'content',
+          'business workflow automation Gold Coast, workflow automation Gold Coast, AI automation Gold Coast, system integration Gold Coast, business process automation Australia, API integration Gold Coast'
+        );
+      } else if (currentRoute === 'small-business-website-design') {
+        metaKeywordsTag.setAttribute(
+          'content',
+          'Small Business Website Design Gold Coast, small business web design Gold Coast, Gold Coast web designer, affordable website design Gold Coast, website design for small business Australia, local SEO Gold Coast, AI search optimisation'
+        );
+      } else if (currentRoute === 'ui-ux-design') {
+        metaKeywordsTag.setAttribute(
+          'content',
+          'UI/UX design Gold Coast, UX design Gold Coast, UI design Gold Coast, website UX design, app UI design, user experience design Queensland, UX audit'
+        );
+      } else if (currentRoute === 'php-website-development') {
+        metaKeywordsTag.setAttribute(
+          'content',
+          'php website development Gold Coast, custom PHP developer Gold Coast, Laravel development Gold Coast, PHP web application development'
+        );
+      } else if (currentRoute === 'portfolio') {
+        metaKeywordsTag.setAttribute(
+          'content',
+          'Web Design Portfolio Gold Coast, Gold Coast web design examples, Australian business websites, eCommerce website portfolio Gold Coast, WordPress website portfolio, Chine Digital portfolio'
+        );
+      } else if (currentRoute === 'case-studies') {
+        metaKeywordsTag.setAttribute(
+          'content',
+          'web design case studies Gold Coast, digital marketing case studies Australia, web design portfolio Gold Coast, website development projects, Gold Coast digital agency projects'
+        );
+      } else if (currentRoute === 'industries-cleaning') {
+        metaKeywordsTag.setAttribute(
+          'content',
+          'cleaning company website design gold coast, cleaning business website design Gold Coast, residential cleaning website design, commercial cleaning website design, bond cleaning website design Gold Coast, local SEO for cleaning companies'
+        );
+      } else if (currentRoute === 'industries-construction') {
+        metaKeywordsTag.setAttribute(
+          'content',
+          'construction company website design gold coast, builder website design Gold Coast, construction website development Gold Coast, custom home builder websites, renovation builder website design, local SEO for builders Gold Coast'
+        );
+      } else if (currentRoute === 'industries-fitness') {
+        metaKeywordsTag.setAttribute(
+          'content',
+          'fitness industry website design gold coast, gym website design Gold Coast, Pilates studio website design Gold Coast, personal trainer website design Gold Coast, fitness studio local SEO Gold Coast, gym booking website design'
+        );
+      } else if (currentRoute === 'service-industries') {
+        metaKeywordsTag.setAttribute(
+          'content',
+          'Industries We Service Gold Coast, industry website design Gold Coast, Gold Coast web design by industry, tradie website design, healthcare website design, real estate website design, local SEO Gold Coast'
+        );
+      } else if (currentRoute === 'industries-healthcare') {
+        metaKeywordsTag.setAttribute(
+          'content',
+          'healthcare website design gold coast, medical website design Gold Coast, dental website design Gold Coast, allied health website design Gold Coast, GP clinic website design, Ahpra compliant website design Australia'
+        );
+      } else if (currentRoute === 'industries-real-estate') {
+        metaKeywordsTag.setAttribute(
+          'content',
+          'real estate website design gold coast, real estate agency website design Gold Coast, property management website design, REAXML website integration, real estate SEO Gold Coast, appraisal lead capture websites'
+        );
+      } else if (currentRoute === 'industries-removalist') {
+        metaKeywordsTag.setAttribute(
+          'content',
+          'removalist website design gold coast, moving company website design Gold Coast, furniture removalist websites, local SEO for removalists Gold Coast, removalist quote form website, AI search optimisation for movers'
+        );
+      } else if (currentRoute === 'industries-restaurant') {
+        metaKeywordsTag.setAttribute(
+          'content',
+          'restaurant website design Gold Coast, café website design Gold Coast, hospitality website design Gold Coast, restaurant online bookings website, restaurant SEO Gold Coast, AI search optimisation for restaurants'
+        );
+      } else if (currentRoute === 'industries-retail') {
+        metaKeywordsTag.setAttribute(
+          'content',
+          'retail website design gold coast, Shopify website design Gold Coast, WooCommerce retail websites, eCommerce website design Gold Coast, retail SEO Gold Coast, AI search optimisation for retailers'
+        );
+      } else if (currentRoute === 'industries-tourism') {
+        metaKeywordsTag.setAttribute(
+          'content',
+          'tourism industry website design Gold Coast, tourism website design Gold Coast, tour operator website design Gold Coast, accommodation website design Gold Coast, tourism SEO Gold Coast, AI search optimisation for tourism'
+        );
+      } else if (currentRoute === 'industries-tradies') {
+        metaKeywordsTag.setAttribute(
+          'content',
+          'tradies website design gold coast, tradie website design Gold Coast, plumber website design Gold Coast, electrician website design Gold Coast, builder website design Gold Coast, local SEO for tradies Gold Coast'
+        );
+      } else {
+        metaKeywordsTag.setAttribute(
+          'content',
+          'Digital Agency Gold Coast, Chine Digital, Gold Coast digital agency, web design Gold Coast, AI automation Gold Coast, digital marketing Gold Coast, custom software development, eCommerce solutions, website maintenance, digital transformation'
+        );
+      }
+    }
+
+    let resolvedCanonical = 'https://chinedigital.com/';
+    if (currentRoute === 'php-website-development') {
+      resolvedCanonical = 'https://chinedigital.com.au/php-website-development/';
+    } else if (currentRoute === 'small-business-website-design') {
+      resolvedCanonical =
+        'https://chinedigital.com.au/small-business-website-design-gold-coast/';
+    } else if (currentRoute === 'ui-ux-design') {
+      resolvedCanonical = 'https://chinedigital.com.au/ui-ux-design/';
+    } else if (currentRoute === 'website-design') {
+      resolvedCanonical =
+        'https://chinedigital.com.au/website-design-gold-coast/';
+    } else if (currentRoute === 'website-development') {
+      resolvedCanonical =
+        'https://chinedigital.com.au/website-development-gold-coast/';
+    } else if (currentRoute === 'wordpress-website-development') {
+      resolvedCanonical =
+        'https://chinedigital.com.au/wordpress-website-development-gold-coast/';
+    } else if (currentRoute === 'ai-solutions') {
+      resolvedCanonical =
+        'https://chinedigital.com.au/ai-solutions-gold-coast/';
+    } else if (currentRoute === 'business-workflow-automation') {
+      resolvedCanonical =
+        'https://chinedigital.com.au/business-workflow-automation-gold-coast/';
+    } else if (currentRoute === 'service-industries') {
+      resolvedCanonical = 'https://chinedigital.com.au/industries/';
+    } else if (currentRoute === 'industries-restaurant') {
+      resolvedCanonical =
+        'https://chinedigital.com.au/industries/restaurants/';
+    } else if (currentRoute.startsWith('industries-')) {
+      resolvedCanonical = `https://chinedigital.com.au/industries/${currentRoute.replace('industries-', '')}/`;
+    } else if (currentRoute !== 'home') {
+      resolvedCanonical = `https://chinedigital.com.au/${currentRoute}/`;
+    }
+
+    const canonicalTag = document.querySelector('link[rel="canonical"]');
+    if (canonicalTag) {
+      canonicalTag.setAttribute('href', resolvedCanonical);
+    }
+
+    const upsertMeta = (
+      attr: 'property' | 'name',
+      key: string,
+      value: string
+    ) => {
+      let tag = document.querySelector(`meta[${attr}="${key}"]`);
+      if (!tag) {
+        tag = document.createElement('meta');
+        tag.setAttribute(attr, key);
+        document.head.appendChild(tag);
+      }
+      tag.setAttribute('content', value);
+    };
+
+    const resolvedOgDescription =
+      currentRoute === 'case-studies'
+        ? 'Six selected client projects across the Gold Coast and Australia. Explore websites, digital marketing and AI-assisted marketing work.'
+        : resolvedDescription;
+
+    upsertMeta('property', 'og:title', resolvedTitle);
+    upsertMeta('property', 'og:description', resolvedOgDescription);
+    upsertMeta('property', 'og:url', resolvedCanonical);
+    upsertMeta('name', 'twitter:title', resolvedTitle);
+    upsertMeta('name', 'twitter:description', resolvedOgDescription);
+  }, [currentRoute]);
+
+  const handleNavigate = (route: PageRoute) => {
+    const targetPath =
+      route === 'home'
+        ? '/'
+        : route === 'website-design'
+          ? '/website-design-gold-coast/'
+          : route === 'website-development'
+            ? '/website-development-gold-coast/'
+            : route === 'wordpress-website-development'
+              ? '/wordpress-website-development-gold-coast/'
+              : route === 'small-business-website-design'
+                ? '/small-business-website-design-gold-coast/'
+                : route === 'ai-solutions'
+                  ? '/ai-solutions-gold-coast/'
+                  : route === 'business-workflow-automation'
+                    ? '/business-workflow-automation-gold-coast/'
+                    : route === 'case-studies'
+                      ? '/case-studies/'
+                      : route === 'service-industries'
+                        ? '/industries/'
+                        : route === 'industries-restaurant'
+                          ? '/industries/restaurants/'
+                          : route.startsWith('industries-')
+                            ? `/industries/${route.replace('industries-', '')}/`
+                            : `/${route}`;
+    setCurrentRoute(route);
+    if (window.location.pathname !== targetPath || window.location.hash) {
+      window.history.pushState({}, '', targetPath);
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleContactForSimilar = (projectTitle: string) => {
+    setContactInitialService(projectTitle);
+    handleNavigate('contact');
+  };
+
+  const isServiceDetailView =
+    currentRoute.startsWith('service-') ||
+    (ALL_SUB_SERVICE_ROUTES as string[]).includes(currentRoute);
+
+  return (
+    <div
+      className={`min-h-screen flex flex-col selection:bg-[#1677FF] selection:text-white relative transition-colors duration-300 ${
+        isDarkMode ? 'bg-[#070B14] text-white' : 'bg-[#F8FAFC] text-[#0F172A]'
+      }`}
+    >
+      {/* Dynamic Animated Futuristic Background */}
+      <FuturisticBackground isDarkMode={isDarkMode} />
+
+      {/* Top Sticky Header */}
+      <Header
+        currentRoute={currentRoute}
+        onNavigate={handleNavigate}
+        onOpenEstimator={() => setIsEstimatorOpen(true)}
+        isDarkMode={isDarkMode}
+        onToggleTheme={() => setIsDarkMode(!isDarkMode)}
+      />
+
+      {/* Main Page Content */}
+      <main className="flex-1 w-full relative z-10">
+        {currentRoute !== 'home' &&
+          currentRoute !== 'case-studies' &&
+          currentRoute !== 'service-industries' && (
+          <PageBanner
+            currentRoute={currentRoute}
+            onNavigate={handleNavigate}
+            onOpenEstimator={() => setIsEstimatorOpen(true)}
+            isDarkMode={isDarkMode}
+          />
+        )}
+        {currentRoute === 'home' && (
+          <HomePage
+            onNavigate={handleNavigate}
+            onOpenEstimator={() => setIsEstimatorOpen(true)}
+            onSelectProject={setSelectedProject}
+          />
+        )}
+
+        {currentRoute === 'about' && (
+          <AboutPage
+            onNavigate={handleNavigate}
+            onOpenEstimator={() => setIsEstimatorOpen(true)}
+          />
+        )}
+
+        {currentRoute === 'services' && (
+          <ServicesPage
+            onNavigate={handleNavigate}
+            onOpenEstimator={() => setIsEstimatorOpen(true)}
+          />
+        )}
+
+        {isServiceDetailView && (
+          <ServiceDetailPage
+            slug={currentRoute}
+            onNavigate={handleNavigate}
+            onOpenEstimator={() => setIsEstimatorOpen(true)}
+          />
+        )}
+
+        {currentRoute === 'portfolio' && (
+          <PortfolioPage
+            onSelectProject={setSelectedProject}
+            onNavigate={handleNavigate}
+            onOpenEstimator={() => setIsEstimatorOpen(true)}
+          />
+        )}
+
+        {currentRoute === 'case-studies' && (
+          <CaseStudiesPage
+            onNavigate={handleNavigate}
+            onOpenEstimator={() => setIsEstimatorOpen(true)}
+          />
+        )}
+
+        {currentRoute === 'contact' && (
+          <ContactPage initialService={contactInitialService} />
+        )}
+      </main>
+
+      {/* Executive Footer */}
+      <Footer
+        onNavigate={handleNavigate}
+        onOpenPrivacy={() => setLegalModalType('privacy')}
+        onOpenTerms={() => setLegalModalType('terms')}
+        onOpenSitemap={() => setLegalModalType('sitemap')}
+        isDarkMode={isDarkMode}
+      />
+
+      {/* Interactive Modals */}
+      <ProjectEstimatorModal
+        isOpen={isEstimatorOpen}
+        onClose={() => setIsEstimatorOpen(false)}
+      />
+
+      <ProjectDetailModal
+        project={selectedProject}
+        onClose={() => setSelectedProject(null)}
+        onContactForSimilar={handleContactForSimilar}
+      />
+
+      <LegalAndSitemapModals
+        type={legalModalType}
+        onClose={() => setLegalModalType(null)}
+        onNavigate={handleNavigate}
+      />
+    </div>
+  );
+}
