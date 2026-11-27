@@ -114,7 +114,7 @@ export const WebsiteDevelopmentPage: React.FC<WebsiteDevelopmentPageProps> = ({
               name: 'What does a website development company do?',
               acceptedAnswer: {
                 '@type': 'Answer',
-                text: 'A website development company builds the technical structure and functionality of a website. Services can include front-end programming, back-end development, databases, content management systems, eCommerce functionality, integrations and ongoing technical improvements.',
+                text: 'A website development company builds the technical structure and functionality of a website. Services can include front-end programming, back-end development, databases, content management systems, E-commerce functionality, integrations and ongoing technical improvements.',
               },
             },
             {
@@ -122,7 +122,7 @@ export const WebsiteDevelopmentPage: React.FC<WebsiteDevelopmentPageProps> = ({
               name: 'How much does website development cost on the Gold Coast?',
               acceptedAnswer: {
                 '@type': 'Answer',
-                text: 'Website development costs depend on the number of pages, design requirements, programming complexity, integrations and functionality. A straightforward business website generally requires less development work than a custom web application or advanced eCommerce platform. Chine Digital can discuss your requirements and provide a project-specific quotation.',
+                text: 'Website development costs depend on the number of pages, design requirements, programming complexity, integrations and functionality. A straightforward business website generally requires less development work than a custom web application or advanced E-commerce platform. Chine Digital can discuss your requirements and provide a project-specific quotation.',
               },
             },
             {
@@ -130,7 +130,7 @@ export const WebsiteDevelopmentPage: React.FC<WebsiteDevelopmentPageProps> = ({
               name: 'Do you develop custom websites or only WordPress websites?',
               acceptedAnswer: {
                 '@type': 'Answer',
-                text: 'We provide both custom-coded websites and WordPress development. We also work with Shopify and WooCommerce for eCommerce projects. The most suitable option depends on your business objectives, required features, budget and ongoing management preferences.',
+                text: 'We provide both custom-coded websites and WordPress development. We also work with Shopify and WooCommerce for E-commerce projects. The most suitable option depends on your business objectives, required features, budget and ongoing management preferences.',
               },
             },
             {
@@ -154,7 +154,7 @@ export const WebsiteDevelopmentPage: React.FC<WebsiteDevelopmentPageProps> = ({
               name: 'Can you develop websites for businesses outside the Gold Coast?',
               acceptedAnswer: {
                 '@type': 'Answer',
-                text: 'Yes. Although Chine Digital is based on the Gold Coast, Queensland, we provide website development, eCommerce, digital marketing and custom technology solutions to businesses across Australia.',
+                text: 'Yes. Although Chine Digital is based on the Gold Coast, Queensland, we provide website development, E-commerce, digital marketing and custom technology solutions to businesses across Australia.',
               },
             },
           ],
@@ -236,12 +236,12 @@ export const WebsiteDevelopmentPage: React.FC<WebsiteDevelopmentPageProps> = ({
     {
       number: '03',
       icon: ShoppingBag,
-      titleWhite: 'eCommerce Website Development – ',
+      titleWhite: 'E-commerce Website Development – ',
       titleAccent: 'Shopify and WooCommerce',
       paragraphs: [
         'Selling products online requires more than an attractive storefront.',
         <>
-          Chine Digital provides eCommerce website development using{' '}
+          Chine Digital provides E-commerce website development using{' '}
           <button
             type="button"
             onClick={() => onNavigate('shopify-website-development')}
@@ -254,14 +254,14 @@ export const WebsiteDevelopmentPage: React.FC<WebsiteDevelopmentPageProps> = ({
         'We focus on product presentation, logical navigation, mobile usability, checkout functionality, payment integrations and the customer purchasing experience.',
         <>
           Whether you are launching a new online store or improving an existing
-          eCommerce platform, we can help identify the features and integrations
+          E-commerce platform, we can help identify the features and integrations
           needed to support your operations. Once your store is live,{' '}
           <button
             type="button"
             onClick={() => onNavigate('ecommerce-seo')}
             className={inlineLinkClass}
           >
-            eCommerce SEO
+            E-commerce SEO
           </button>{' '}
           can help more customers find your products.
         </>,
@@ -450,7 +450,7 @@ export const WebsiteDevelopmentPage: React.FC<WebsiteDevelopmentPageProps> = ({
       num: '04',
       titleWhite: 'Broader technical ',
       titleAccent: 'capabilities:',
-      desc: 'Our services extend to eCommerce, custom software, mobile applications, AI automation and business integrations.',
+      desc: 'Our services extend to E-commerce, custom software, mobile applications, AI automation and business integrations.',
     },
     {
       num: '05',
@@ -463,15 +463,15 @@ export const WebsiteDevelopmentPage: React.FC<WebsiteDevelopmentPageProps> = ({
   const faqs: { q: string; a: string }[] = [
     {
       q: 'What does a website development company do?',
-      a: 'A website development company builds the technical structure and functionality of a website. Services can include front-end programming, back-end development, databases, content management systems, eCommerce functionality, integrations and ongoing technical improvements.',
+      a: 'A website development company builds the technical structure and functionality of a website. Services can include front-end programming, back-end development, databases, content management systems, E-commerce functionality, integrations and ongoing technical improvements.',
     },
     {
       q: 'How much does website development cost on the Gold Coast?',
-      a: 'Website development costs depend on the number of pages, design requirements, programming complexity, integrations and functionality. A straightforward business website generally requires less development work than a custom web application or advanced eCommerce platform. Chine Digital can discuss your requirements and provide a project-specific quotation.',
+      a: 'Website development costs depend on the number of pages, design requirements, programming complexity, integrations and functionality. A straightforward business website generally requires less development work than a custom web application or advanced E-commerce platform. Chine Digital can discuss your requirements and provide a project-specific quotation.',
     },
     {
       q: 'Do you develop custom websites or only WordPress websites?',
-      a: 'We provide both custom-coded websites and WordPress development. We also work with Shopify and WooCommerce for eCommerce projects. The most suitable option depends on your business objectives, required features, budget and ongoing management preferences.',
+      a: 'We provide both custom-coded websites and WordPress development. We also work with Shopify and WooCommerce for E-commerce projects. The most suitable option depends on your business objectives, required features, budget and ongoing management preferences.',
     },
     {
       q: 'Will my website be optimised for Google and AI search?',
@@ -483,7 +483,7 @@ export const WebsiteDevelopmentPage: React.FC<WebsiteDevelopmentPageProps> = ({
     },
     {
       q: 'Can you develop websites for businesses outside the Gold Coast?',
-      a: 'Yes. Although Chine Digital is based on the Gold Coast, Queensland, we provide website development, eCommerce, digital marketing and custom technology solutions to businesses across Australia.',
+      a: 'Yes. Although Chine Digital is based on the Gold Coast, Queensland, we provide website development, E-commerce, digital marketing and custom technology solutions to businesses across Australia.',
     },
   ];
 
@@ -540,7 +540,7 @@ export const WebsiteDevelopmentPage: React.FC<WebsiteDevelopmentPageProps> = ({
                 </button>
                 , HTML, CSS, JavaScript and modern web technologies. Our
                 solutions range from professional business websites and
-                eCommerce stores to custom web applications, integrated
+                E-commerce stores to custom web applications, integrated
                 platforms and advanced business systems.
               </p>
 
@@ -1003,7 +1003,7 @@ export const WebsiteDevelopmentPage: React.FC<WebsiteDevelopmentPageProps> = ({
                 {!conversionImgFailed ? (
                   <img
                     src={conversionShowcaseImg}
-                    alt="Responsive business website and eCommerce conversion showcase on laptop and mobile"
+                    alt="Responsive business website and E-commerce conversion showcase on laptop and mobile"
                     loading="lazy"
                     referrerPolicy="no-referrer"
                     onError={() => setConversionImgFailed(true)}

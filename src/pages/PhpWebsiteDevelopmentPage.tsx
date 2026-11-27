@@ -617,7 +617,7 @@ export const PhpWebsiteDevelopmentPage: React.FC<PhpWebsiteDevelopmentPageProps>
 
               <div className="lg:col-span-7 grid grid-cols-1 md:grid-cols-2 gap-8 md:divide-x md:divide-white/10">
                 <p className="text-sm sm:text-base text-[#C5D0E4] leading-relaxed">
-                  PHP website development is the process of building websites and web applications using PHP, an open-source, server-side scripting language. PHP runs on the web server, connects to databases such as MySQL and generates pages dynamically. That makes it well suited to logins, enquiry forms, bookings, eCommerce, content management systems and custom business tools.
+                  PHP website development is the process of building websites and web applications using PHP, an open-source, server-side scripting language. PHP runs on the web server, connects to databases such as MySQL and generates pages dynamically. That makes it well suited to logins, enquiry forms, bookings, E-commerce, content management systems and custom business tools.
                 </p>
 
                 <p className="text-sm sm:text-base text-[#C5D0E4] leading-relaxed md:pl-8">
@@ -948,21 +948,21 @@ export const PhpWebsiteDevelopmentPage: React.FC<PhpWebsiteDevelopmentPageProps>
                 </div>
               </article>
 
-              {/* Service 05 — PHP eCommerce Development (Visual 06) */}
+              {/* Service 05 — PHP E-commerce Development (Visual 06) */}
               <article className="lg:col-span-4 group rounded-2xl overflow-hidden php-ct-surface border border-white/10 hover:border-[#FFB547]/50 transition-colors flex flex-col">
                 <div className="relative aspect-[4/3] bg-[#070910] overflow-hidden">
                   <ResilientVisual
                     src={visual06Ecommerce}
-                    alt="Premium PHP eCommerce online storefront, mobile shopping screen and payment processing visuals"
+                    alt="Premium PHP E-commerce online storefront, mobile shopping screen and payment processing visuals"
                     fallbackIcon={ShoppingBag}
-                    fallbackTitle="PHP eCommerce Development"
+                    fallbackTitle="PHP E-commerce Development"
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                 </div>
                 <div className="p-6 sm:p-7 space-y-3 flex-1">
                   <div className="flex items-center justify-between">
                     <h3 className="text-xl font-bold text-[#F5F7FF] leading-snug">
-                      PHP eCommerce Development
+                      PHP E-commerce Development
                     </h3>
                     <span className="font-mono text-xs text-[#FFB547] tabular-nums">
                       05
@@ -975,7 +975,7 @@ export const PhpWebsiteDevelopmentPage: React.FC<PhpWebsiteDevelopmentPageProps>
                       onClick={() => onNavigate('custom-ecommerce-development')}
                       className={inlineLinkClass}
                     >
-                      custom eCommerce development
+                      custom E-commerce development
                     </button>
                     .
                   </p>

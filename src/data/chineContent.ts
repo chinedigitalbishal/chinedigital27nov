@@ -294,7 +294,7 @@ export const SERVICES_DATA: ServiceItem[] = [
     fullDesc: 'We design and engineer custom software tailored around how your business operates—connecting CRM platforms, billing and management systems, customer portals, API integrations, SaaS products, and iOS & Android mobile apps.',
     image: '/src/assets/images/api_integration_hero_systems_1794897582496.jpg',
     features: [
-      'API Integration connecting CRM, accounting, eCommerce & ops tools',
+      'API Integration connecting CRM, accounting, E-commerce & ops tools',
       'Business Management & Custom CRM Software Development',
       'Custom Software & Interactive Web Application Engineering',
       'SaaS Platform & Recurring Subscription Architecture',
@@ -577,20 +577,20 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
   {
     id: 'the-puppy-pop',
     title: 'The Puppy Pop',
-    category: 'eCommerce',
+    category: 'E-commerce',
     websiteType: 'Online Store',
     location: 'Australia-Wide',
     platform: 'Custom Web App',
     url: 'https://thepuppypop.com.au',
     tagline: 'Australian online pet store offering dog comfort bundles, toys, accessories and training resources',
     description:
-      'A vibrant eCommerce web application built for The Puppy Pop, featuring structured product merchandising, promotional bundle cards, clear Australia Post delivery details and smooth shopping paths.',
+      'A vibrant E-commerce web application built for The Puppy Pop, featuring structured product merchandising, promotional bundle cards, clear Australia Post delivery details and smooth shopping paths.',
     metrics: [
       { label: 'Reach', value: 'Australia-Wide' },
       { label: 'Platform', value: 'Web App' },
       { label: 'Website Type', value: 'Online Store' },
     ],
-    technologies: ['eCommerce Web App', 'Responsive Storefront', 'Product Merchandising', 'Checkout UX', 'SEO Foundations'],
+    technologies: ['E-commerce Web App', 'Responsive Storefront', 'Product Merchandising', 'Checkout UX', 'SEO Foundations'],
     deliverables: [
       'Custom Online Storefront & Category Architecture',
       'Promotional Bundle & Product Card Layouts',
@@ -600,7 +600,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     challenge:
       'Create an approachable, energetic online pet store where Australian dog owners can browse bundles, accessories and training resources without friction on mobile or desktop.',
     solution:
-      'Built an eCommerce web application with high-visibility bundle promotions, intuitive category navigation, trust messaging around Australian delivery and clean calls to shop.',
+      'Built an E-commerce web application with high-visibility bundle promotions, intuitive category navigation, trust messaging around Australian delivery and clean calls to shop.',
     image: portfolioThePuppyPopImg,
   },
   {
@@ -896,7 +896,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
   {
     id: 'right-fitness',
     title: 'Right Fitness',
-    category: 'eCommerce',
+    category: 'E-commerce',
     websiteType: 'Online Store',
     location: 'Cannington, Perth, WA',
     platform: 'WordPress',

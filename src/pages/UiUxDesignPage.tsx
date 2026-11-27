@@ -153,7 +153,7 @@ export const UiUxDesignPage: React.FC<UiUxDesignPageProps> = ({
     {
       number: '04',
       icon: ShoppingBag,
-      titleWhite: 'eCommerce ',
+      titleWhite: 'E-commerce ',
       titleAccent: 'UX Design',
       spanClass: 'lg:col-span-4',
       content: (
@@ -164,7 +164,7 @@ export const UiUxDesignPage: React.FC<UiUxDesignPageProps> = ({
             onClick={() => onNavigate('ecommerce-website-design')}
             className={inlineLinkClass}
           >
-            eCommerce websites
+            E-commerce websites
           </button>
           , including{' '}
           <button
@@ -180,7 +180,7 @@ export const UiUxDesignPage: React.FC<UiUxDesignPageProps> = ({
             onClick={() => onNavigate('custom-ecommerce-development')}
             className={inlineLinkClass}
           >
-            custom eCommerce builds
+            custom E-commerce builds
           </button>
           .
         </>

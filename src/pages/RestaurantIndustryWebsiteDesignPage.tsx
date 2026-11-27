@@ -172,7 +172,7 @@ export const RestaurantIndustryWebsiteDesignPage: React.FC<
               name: 'Can my restaurant website accept online food orders?',
               acceptedAnswer: {
                 '@type': 'Answer',
-                text: 'Yes. Depending on your requirements, we can develop eCommerce functionality or integrate compatible ordering platforms. Options may include takeaway ordering, online payments and customer ordering interfaces. We assess the most appropriate solution during project planning.',
+                text: 'Yes. Depending on your requirements, we can develop E-commerce functionality or integrate compatible ordering platforms. Options may include takeaway ordering, online payments and customer ordering interfaces. We assess the most appropriate solution during project planning.',
               },
             },
             {
@@ -371,9 +371,9 @@ export const RestaurantIndustryWebsiteDesignPage: React.FC<
       number: '05',
       icon: ShoppingBag,
       variant: 'violet',
-      title: 'Online Food Ordering and eCommerce',
+      title: 'Online Food Ordering and E-commerce',
       paragraphs: [
-        'If your restaurant offers takeaway, catering or products for online purchase, your website can support appropriate eCommerce functionality.',
+        'If your restaurant offers takeaway, catering or products for online purchase, your website can support appropriate E-commerce functionality.',
         'Depending on your requirements, features may include online menus, shopping carts, secure payment processing, pickup options and ordering-system integrations.',
         <>
           Our{' '}
@@ -382,7 +382,7 @@ export const RestaurantIndustryWebsiteDesignPage: React.FC<
             onClick={() => onNavigate('ecommerce-website-design')}
             className={inlineLinkClass}
           >
-            eCommerce website design services
+            E-commerce website design services
           </button>{' '}
           can also support gift vouchers, merchandise and other suitable hospitality products.
         </>,
@@ -665,7 +665,7 @@ export const RestaurantIndustryWebsiteDesignPage: React.FC<
       title: '3. Custom Design and Development',
       paragraphs: [
         'We develop the agreed website design, incorporating your branding and approved content.',
-        'Depending on the project, this may involve WordPress development, custom coding, eCommerce capabilities or third-party integrations.',
+        'Depending on the project, this may involve WordPress development, custom coding, E-commerce capabilities or third-party integrations.',
       ],
     },
     {
@@ -751,7 +751,7 @@ export const RestaurantIndustryWebsiteDesignPage: React.FC<
     {
       q: 'Can my restaurant website accept online food orders?',
       a: [
-        'Yes. Depending on your requirements, we can develop eCommerce functionality or integrate compatible ordering platforms.',
+        'Yes. Depending on your requirements, we can develop E-commerce functionality or integrate compatible ordering platforms.',
         'Options may include takeaway ordering, online payments and customer ordering interfaces.',
         'We assess the most appropriate solution during project planning.',
       ],
@@ -846,7 +846,7 @@ export const RestaurantIndustryWebsiteDesignPage: React.FC<
               </p>
 
               <p className="text-sm sm:text-base text-[#CBD5E1] leading-relaxed">
-                From restaurant menus and online reservations to Google visibility, eCommerce and automation, we help turn your website into a practical platform that supports your hospitality business.
+                From restaurant menus and online reservations to Google visibility, E-commerce and automation, we help turn your website into a practical platform that supports your hospitality business.
               </p>
 
               <div className="flex flex-wrap items-center gap-3.5 pt-3">

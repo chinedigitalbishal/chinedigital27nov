@@ -284,7 +284,7 @@ export const WebsiteMaintenancePage: React.FC<WebsiteMaintenancePageProps> = ({
             onClick={() => onNavigate('ecommerce-website-design')}
             className={inlineLinkClass}
           >
-            eCommerce website
+            E-commerce website
           </button>{' '}
           services.
         </>
@@ -579,7 +579,7 @@ export const WebsiteMaintenancePage: React.FC<WebsiteMaintenancePageProps> = ({
                 <h2 className="text-3xl sm:text-4xl font-bold leading-tight">
                   <span className="text-white">Support for WordPress, </span>
                   <span className="text-[#38BDF8]">
-                    eCommerce and Custom Websites
+                    E-commerce and Custom Websites
                   </span>
                 </h2>
                 <div className="h-[3px] w-16 rounded-full bg-[#38BDF8]" />

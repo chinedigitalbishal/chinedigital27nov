@@ -227,7 +227,7 @@ Sitemap: https://chinedigital.com/sitemap.xml
               </p>
               <h4 className="text-white font-semibold text-sm pt-2">1. Scope of Engagement</h4>
               <p>
-                CHINE DIGITAL delivers custom AI solutions, bespoke software development, eCommerce platforms, website engineering, and digital marketing as outlined in formal Statements of Work (SOW).
+                CHINE DIGITAL delivers custom AI solutions, bespoke software development, E-commerce platforms, website engineering, and digital marketing as outlined in formal Statements of Work (SOW).
               </p>
               <h4 className="text-white font-semibold text-sm pt-2">2. Code Ownership & Equity</h4>
               <p>
@@ -275,7 +275,7 @@ Sitemap: https://chinedigital.com/sitemap.xml
                   { name: 'AI & Software', route: 'service-ai' as PageRoute },
                   { name: 'Software Development', route: 'service-software' as PageRoute },
                   { name: 'Digital Marketing', route: 'service-marketing' as PageRoute },
-                  { name: 'eCommerce Solutions', route: 'service-ecommerce' as PageRoute },
+                  { name: 'E-commerce Solutions', route: 'service-ecommerce' as PageRoute },
                   { name: 'Web Design & Dev', route: 'service-web' as PageRoute },
                   { name: 'Web Support & Care', route: 'service-support' as PageRoute },
                   { name: 'Web Design Portfolio', route: 'portfolio' as PageRoute },

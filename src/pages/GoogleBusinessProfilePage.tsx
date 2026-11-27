@@ -587,7 +587,7 @@ export const GoogleBusinessProfilePage: React.FC<
                   onClick={() => onNavigate('service-ecommerce')}
                   className={inlineLinkClass}
                 >
-                  eCommerce development
+                  E-commerce development
                 </button>
                 .
               </p>

@@ -232,7 +232,7 @@ export const WebsiteHostingPage: React.FC<WebsiteHostingPageProps> = ({
     {
       number: '03',
       icon: ShoppingBag,
-      title: 'eCommerce and Custom Website Requirements',
+      title: 'E-commerce and Custom Website Requirements',
       paragraphs: [
         'Online stores need careful planning around product browsing, customer accounts and checkout activity. Custom PHP websites may have specific software, database or integration requirements. Share these details before choosing a hosting arrangement so compatibility can be assessed.',
         <>
@@ -242,7 +242,7 @@ export const WebsiteHostingPage: React.FC<WebsiteHostingPageProps> = ({
             onClick={() => onNavigate('ecommerce-website-design')}
             className={inlineLinkClass}
           >
-            eCommerce website design
+            E-commerce website design
           </button>{' '}
           services. We can discuss hosting requirements as part of the broader
           website scope.

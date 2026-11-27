@@ -1150,7 +1150,7 @@ export const AiSolutionsPage: React.FC<AiSolutionsPageProps> = ({
                   onClick={() => onNavigate('ecommerce-website-design')}
                   className={inlineLinkClass}
                 >
-                  eCommerce website design
+                  E-commerce website design
                 </button>
                 ,{' '}
                 <button

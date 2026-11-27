@@ -212,7 +212,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                     >
                       <option>AI &amp; Software Solutions</option>
                       <option>Digital Marketing</option>
-                      <option>eCommerce Solutions</option>
+                      <option>E-commerce Solutions</option>
                       <option>Website Design &amp; Development</option>
                       <option>Website Support &amp; Maintenance</option>
                       <option>Comprehensive Digital Transformation</option>

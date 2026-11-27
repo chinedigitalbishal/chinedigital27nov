@@ -40,7 +40,7 @@ export type SubServiceRoute =
   | 'local-seo'
   | 'seo'
   | 'social-media-marketing'
-  // 4. eCommerce (3)
+  // 4. E-commerce (3)
   | 'custom-ecommerce-development'
   | 'ecommerce-website-design'
   | 'shopify-website-development'
@@ -112,7 +112,7 @@ export interface ServiceMenuCategory {
 export interface PortfolioProject {
   id: string;
   title: string;
-  category: 'Website Design' | 'eCommerce' | 'Digital Marketing' | 'AI & Software';
+  category: 'Website Design' | 'E-commerce' | 'Digital Marketing' | 'AI & Software';
   websiteType?: 'Business Website' | 'Online Store' | 'Custom Website';
   location?: string;
   platform?: string;

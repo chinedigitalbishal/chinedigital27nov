@@ -122,7 +122,7 @@ export const WebsiteDesignPage: React.FC<WebsiteDesignPageProps> = ({
               name: 'How much does a website cost on the Gold Coast?',
               acceptedAnswer: {
                 '@type': 'Answer',
-                text: 'The cost depends on the number of pages, custom features, eCommerce requirements, integrations and content needs. A small business brochure website costs less than a custom eCommerce store or web application. We provide a clear, itemised quote after a free consultation, so you know exactly what is included before any work begins.',
+                text: 'The cost depends on the number of pages, custom features, E-commerce requirements, integrations and content needs. A small business brochure website costs less than a custom E-commerce store or web application. We provide a clear, itemised quote after a free consultation, so you know exactly what is included before any work begins.',
               },
             },
             {
@@ -130,7 +130,7 @@ export const WebsiteDesignPage: React.FC<WebsiteDesignPageProps> = ({
               name: 'How long does it take to build a website?',
               acceptedAnswer: {
                 '@type': 'Answer',
-                text: 'A straightforward business website usually takes a few weeks. Larger projects such as eCommerce stores, custom functionality or web applications can take a few months. We give you a timeline before we start and keep you updated at every stage.',
+                text: 'A straightforward business website usually takes a few weeks. Larger projects such as E-commerce stores, custom functionality or web applications can take a few months. We give you a timeline before we start and keep you updated at every stage.',
               },
             },
             {
@@ -252,7 +252,7 @@ export const WebsiteDesignPage: React.FC<WebsiteDesignPageProps> = ({
         onClick={() => onNavigate('ecommerce-website-design')}
         className={inlineLinkClass}
       >
-        eCommerce
+        E-commerce
       </button>
       , automation and ongoing support
     </React.Fragment>,
@@ -306,7 +306,7 @@ export const WebsiteDesignPage: React.FC<WebsiteDesignPageProps> = ({
     {
       number: '03',
       icon: ShoppingBag,
-      titleWhite: 'eCommerce Website Design: ',
+      titleWhite: 'E-commerce Website Design: ',
       titleAccent: 'Shopify and WooCommerce',
       content: (
         <>
@@ -520,7 +520,7 @@ export const WebsiteDesignPage: React.FC<WebsiteDesignPageProps> = ({
     {
       num: '03',
       title: 'One team, end to end.',
-      desc: 'Design, development, SEO, eCommerce, software, apps and AI automation all sit under one roof.',
+      desc: 'Design, development, SEO, E-commerce, software, apps and AI automation all sit under one roof.',
     },
     {
       num: '04',
@@ -542,11 +542,11 @@ export const WebsiteDesignPage: React.FC<WebsiteDesignPageProps> = ({
   const faqs: { q: string; a: React.ReactNode }[] = [
     {
       q: 'How much does a website cost on the Gold Coast?',
-      a: 'The cost depends on the number of pages, custom features, eCommerce requirements, integrations and content needs. A small business brochure website costs less than a custom eCommerce store or web application. We provide a clear, itemised quote after a free consultation, so you know exactly what is included before any work begins.',
+      a: 'The cost depends on the number of pages, custom features, E-commerce requirements, integrations and content needs. A small business brochure website costs less than a custom E-commerce store or web application. We provide a clear, itemised quote after a free consultation, so you know exactly what is included before any work begins.',
     },
     {
       q: 'How long does it take to build a website?',
-      a: 'A straightforward business website usually takes a few weeks. Larger projects such as eCommerce stores, custom functionality or web applications can take a few months. We give you a timeline before we start and keep you updated at every stage.',
+      a: 'A straightforward business website usually takes a few weeks. Larger projects such as E-commerce stores, custom functionality or web applications can take a few months. We give you a timeline before we start and keep you updated at every stage.',
     },
     {
       q: 'Will my website be optimised for Google and AI search?',

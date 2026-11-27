@@ -112,9 +112,9 @@ export const AboutPage: React.FC<AboutPageProps> = ({
     },
     {
       icon: ShoppingBag,
-      title: 'eCommerce Development',
+      title: 'E-commerce Development',
       badge: 'Shopify & WooCommerce',
-      desc: 'We develop eCommerce websites using Shopify, WooCommerce and custom solutions where appropriate. Our focus includes product presentation, navigation and the steps customers take towards making a purchase. We also consider how you will manage the store, including product updates and required integrations. The platform should suit your catalogue, operating needs and plans for future development.',
+      desc: 'We develop E-commerce websites using Shopify, WooCommerce and custom solutions where appropriate. Our focus includes product presentation, navigation and the steps customers take towards making a purchase. We also consider how you will manage the store, including product updates and required integrations. The platform should suit your catalogue, operating needs and plans for future development.',
       route: 'service-ecommerce' as PageRoute,
     },
     {
@@ -142,7 +142,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
     },
     {
       name: 'Samantha Hughes',
-      business: 'Queensland Retail & eCommerce',
+      business: 'Queensland Retail & E-commerce',
       text: 'Neil and the Chine Digital team built our custom Shopify store. Product navigation is fast, clean and checkout conversions increased immediately. Highly recommended!',
       stars: 5,
     },
@@ -211,7 +211,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                 Chine Digital is a Gold Coast digital agency established in 2017, providing custom website design, development, SEO, digital marketing and business technology solutions. We help small and medium-sized businesses build a professional online presence, attract relevant customers and simplify everyday operations.
               </p>
               <p>
-                Based on the Gold Coast, Queensland, we work with local businesses and clients across Australia. Our services bring together creative design, technical development and digital strategy, giving you one place to discuss your website, marketing, eCommerce, artificial intelligence and software requirements.
+                Based on the Gold Coast, Queensland, we work with local businesses and clients across Australia. Our services bring together creative design, technical development and digital strategy, giving you one place to discuss your website, marketing, E-commerce, artificial intelligence and software requirements.
               </p>
               <p>
                 Whether you are starting a business, improving an existing website or planning a custom application, we focus on understanding what you need and how technology can help.
@@ -485,7 +485,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
               Watch Real Client Reviews on Our Official YouTube Channel
             </h2>
             <p className="text-xs sm:text-sm text-[#8E9EB5] leading-relaxed">
-              Explore in-depth video walkthroughs, client interview testimonials, and see firsthand how Chine Digital drives real commercial results across the Gold Coast and Australia. Watch our clients discuss their journeys—from custom web application development and high-converting eCommerce builds to AI process automation that eliminates repetitive work.
+              Explore in-depth video walkthroughs, client interview testimonials, and see firsthand how Chine Digital drives real commercial results across the Gold Coast and Australia. Watch our clients discuss their journeys—from custom web application development and high-converting E-commerce builds to AI process automation that eliminates repetitive work.
             </p>
             <ul className="space-y-2 text-xs sm:text-sm text-white">
               {[

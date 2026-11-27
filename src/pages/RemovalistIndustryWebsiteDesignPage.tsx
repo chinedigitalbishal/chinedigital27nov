@@ -344,7 +344,7 @@ export const RemovalistIndustryWebsiteDesignPage: React.FC<
             onClick={() => onNavigate('ecommerce-website-design')}
             className={inlineLinkClass}
           >
-            eCommerce website design
+            E-commerce website design
           </button>{' '}
           service, using WooCommerce or{' '}
           <button
@@ -665,7 +665,7 @@ export const RemovalistIndustryWebsiteDesignPage: React.FC<
     {
       num: '02',
       title: 'One team for everything digital',
-      desc: 'Custom web design and development, SEO, AEO, GEO, digital marketing, AI automation, eCommerce, software and mobile app development under one roof.',
+      desc: 'Custom web design and development, SEO, AEO, GEO, digital marketing, AI automation, E-commerce, software and mobile app development under one roof.',
     },
     {
       num: '03',

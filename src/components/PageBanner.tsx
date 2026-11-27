@@ -199,7 +199,7 @@ function getBannerConfig(currentRoute: PageRoute): BannerConfig {
       titlePrefix: 'Digital Services',
       titleAccent: 'Gold Coast',
       subtitle:
-        'Explore custom websites, SEO, Google Ads, eCommerce, AI automation, software systems and mobile apps tailored for growth.',
+        'Explore custom websites, SEO, Google Ads, E-commerce, AI automation, software systems and mobile apps tailored for growth.',
       breadcrumbs: [
         { label: 'Home', route: 'home' },
         { label: 'Services' },

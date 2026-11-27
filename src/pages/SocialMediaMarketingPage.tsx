@@ -85,7 +85,7 @@ export const SocialMediaMarketingPage: React.FC<
     },
     {
       title: 'Website and Marketing Expertise Together',
-      desc: 'An effective campaign needs a useful next step. Our expertise in custom website design, development and eCommerce helps connect social content with relevant pages, straightforward enquiry forms and clear calls to action. We consider the customer journey from initial interest through to contacting your business.',
+      desc: 'An effective campaign needs a useful next step. Our expertise in custom website design, development and E-commerce helps connect social content with relevant pages, straightforward enquiry forms and clear calls to action. We consider the customer journey from initial interest through to contacting your business.',
       icon: Layout,
     },
     {
@@ -429,7 +429,7 @@ export const SocialMediaMarketingPage: React.FC<
                   onClick={() => onNavigate('ecommerce-website-design')}
                   className={inlineLinkClass}
                 >
-                  eCommerce website services
+                  E-commerce website services
                 </button>{' '}
                 can support product browsing and a clearer purchase journey.
               </p>
@@ -553,7 +553,7 @@ export const SocialMediaMarketingPage: React.FC<
                 Useful reporting explains what happened and what to do next. Reach and engagement can show whether content attracts attention, while website visits, quote requests and qualified enquiries help assess commercial relevance.
               </p>
               <p>
-                The measures selected depend on your objectives and tracking setup. For paid campaigns, this may include advertising spend, cost per enquiry and the quality of leads received. For eCommerce, available purchase data can help assess sales performance.
+                The measures selected depend on your objectives and tracking setup. For paid campaigns, this may include advertising spend, cost per enquiry and the quality of leads received. For E-commerce, available purchase data can help assess sales performance.
               </p>
               <p>
                 Platform reports and business records do not always match perfectly. We explain measurement limitations and encourage feedback from your team, so decisions reflect the customers you actually want to attract.

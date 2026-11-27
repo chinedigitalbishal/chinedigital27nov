@@ -41,7 +41,7 @@ export const ProjectEstimatorModal: React.FC<ProjectEstimatorModalProps> = ({
       { id: 'api-gateway', label: 'Custom REST/GraphQL API Gateway', base: 1200 },
       { id: 'cloud-deploy', label: 'Cloud Infrastructure & CI/CD Setup', base: 1000 }
     ],
-    'eCommerce Solutions': [
+    'E-commerce Solutions': [
       { id: 'custom-cart', label: 'High-Conversion Checkout Architecture', base: 1500 },
       { id: 'multi-currency', label: 'Global Multi-Currency & Local Tax Engine', base: 900 },
       { id: 'erp-sync', label: 'Inventory & ERP System Sync', base: 1400 },
@@ -75,7 +75,7 @@ export const ProjectEstimatorModal: React.FC<ProjectEstimatorModalProps> = ({
   const baseRates: Record<string, number> = {
     'Website Design & Development': 3500,
     'AI & Software Solutions': 6500,
-    'eCommerce Solutions': 5200,
+    'E-commerce Solutions': 5200,
     'Digital Marketing': 2800,
     'Website Support & Maintenance': 1200
   };
@@ -170,7 +170,7 @@ export const ProjectEstimatorModal: React.FC<ProjectEstimatorModalProps> = ({
                 {[
                   'Website Design & Development',
                   'AI & Software Solutions',
-                  'eCommerce Solutions',
+                  'E-commerce Solutions',
                   'Digital Marketing',
                   'Website Support & Maintenance'
                 ].map((s) => (

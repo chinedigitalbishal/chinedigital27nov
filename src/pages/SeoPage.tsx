@@ -397,7 +397,7 @@ export const SeoPage: React.FC<SeoPageProps> = ({
               </div>
             </div>
             <h3 className="text-lg sm:text-xl font-bold text-white font-['Outfit']">
-              eCommerce SEO
+              E-commerce SEO
             </h3>
             <p className="text-xs sm:text-sm text-[#8E9EB5] leading-relaxed">
               Online stores need search visibility across categories, products and buying questions. Our{' '}
@@ -406,7 +406,7 @@ export const SeoPage: React.FC<SeoPageProps> = ({
                 onClick={() => onNavigate('ecommerce-seo')}
                 className={inlineLinkClass}
               >
-                eCommerce SEO services
+                E-commerce SEO services
               </button>{' '}
               address site structure, product information, internal linking and technical issues that can affect discovery.
             </p>
@@ -433,7 +433,7 @@ export const SeoPage: React.FC<SeoPageProps> = ({
                 onClick={() => onNavigate('custom-ecommerce-development')}
                 className={inlineLinkClass}
               >
-                custom eCommerce development
+                custom E-commerce development
               </button>
               , we can connect SEO recommendations with practical website changes.
             </p>
@@ -554,7 +554,7 @@ export const SeoPage: React.FC<SeoPageProps> = ({
                 </h3>
               </div>
               <p className="text-xs sm:text-sm text-[#8E9EB5] leading-relaxed">
-                Our expertise extends to web design, digital marketing, AI automation, eCommerce, custom software and mobile app development.
+                Our expertise extends to web design, digital marketing, AI automation, E-commerce, custom software and mobile app development.
               </p>
               <p className="text-xs sm:text-sm text-[#8E9EB5] leading-relaxed">
                 That broader perspective helps connect customer acquisition with what happens after an enquiry, from landing pages and contact forms to business integrations. Recommendations remain focused on what your business needs.

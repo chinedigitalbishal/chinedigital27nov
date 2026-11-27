@@ -1219,7 +1219,7 @@ export const TourismIndustryWebsiteDesignPage: React.FC<
                     onClick={() => onNavigate('ecommerce-website-design')}
                     className={inlineLinkClass}
                   >
-                    eCommerce website design services
+                    E-commerce website design services
                   </button>{' '}
                   can support businesses selling tickets, experiences, packages,
                   vouchers or related products.

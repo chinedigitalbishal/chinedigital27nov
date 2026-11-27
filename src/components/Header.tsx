@@ -12,20 +12,20 @@ import {
   ShoppingBag,
   Globe,
   Wrench,
-  Phone,
-  Mail,
-  Moon,
-  Sun,
+  BookOpen,
   FileText,
   Package,
   Sparkles,
   Code2,
   Briefcase,
   Building2,
+  Phone,
+  Mail,
+  ShieldCheck,
+  Zap,
 } from 'lucide-react';
 import { ChineLogo } from './ChineLogo';
 import { PageRoute, ServiceCategoryRoute } from '../types';
-import { BRAND_INFO } from '../data/chineContent';
 import {
   SERVICE_MENU_TREE,
   ALL_SUB_SERVICE_ROUTES,
@@ -38,7 +38,6 @@ interface HeaderProps {
   onNavigate: (route: PageRoute) => void;
   onOpenEstimator: () => void;
   isDarkMode?: boolean;
-  onToggleTheme?: () => void;
 }
 
 const CATEGORY_ICONS: Record<ServiceCategoryRoute, React.ElementType> = {
@@ -56,16 +55,13 @@ export const Header: React.FC<HeaderProps> = ({
   onNavigate,
   onOpenEstimator,
   isDarkMode = true,
-  onToggleTheme,
 }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [servicesDropdownOpen, setServicesDropdownOpen] = useState(false);
+  const [openDropdownKey, setOpenDropdownKey] = useState<string | null>(null);
+  const [expandedMobileKey, setExpandedMobileKey] = useState<string | null>(null);
   const [activeHoverCategory, setActiveHoverCategory] =
-    useState<ServiceCategoryRoute>('service-ai');
-  const [expandedMobileCategory, setExpandedMobileCategory] = useState<string | null>(
-    null
-  );
+    useState<ServiceCategoryRoute>('service-software');
 
   const headerRef = useRef<HTMLElement>(null);
   const closeTimerRef = useRef<number | null>(null);
@@ -78,34 +74,21 @@ export const Header: React.FC<HeaderProps> = ({
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Sync active mega-menu & mobile accordion category to the active route
-  useEffect(() => {
-    const sub = getSubServiceBySlug(currentRoute);
-    const cat = getServiceCategoryBySlug(currentRoute);
-    if (sub) {
-      setActiveHoverCategory(sub.categorySlug);
-      setExpandedMobileCategory(sub.categorySlug);
-    } else if (cat) {
-      setActiveHoverCategory(cat.slug);
-      setExpandedMobileCategory(cat.slug);
-    }
-  }, [currentRoute]);
-
-  // Close Mega Menu on outside click or Escape key
+  // Close menus on outside click or Escape key
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       if (
         headerRef.current &&
         !headerRef.current.contains(event.target as Node)
       ) {
-        setServicesDropdownOpen(false);
+        setOpenDropdownKey(null);
         setMobileMenuOpen(false);
       }
     };
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
-        setServicesDropdownOpen(false);
+        setOpenDropdownKey(null);
         setMobileMenuOpen(false);
       }
     };
@@ -128,39 +111,30 @@ export const Header: React.FC<HeaderProps> = ({
     }
   };
 
-  const openServicesMenu = () => {
+  const openDropdown = (key: string) => {
     clearCloseTimer();
-    setServicesDropdownOpen(true);
+    setOpenDropdownKey(key);
   };
 
-  const scheduleCloseServicesMenu = () => {
+  const scheduleCloseDropdown = () => {
     clearCloseTimer();
     closeTimerRef.current = window.setTimeout(() => {
-      setServicesDropdownOpen(false);
+      setOpenDropdownKey(null);
     }, 180);
   };
-
-  const isServicesRouteActive =
-    currentRoute === 'services' ||
-    currentRoute.startsWith('service-') ||
-    (ALL_SUB_SERVICE_ROUTES as string[]).includes(currentRoute);
 
   const handleNavClick = (route: PageRoute) => {
     clearCloseTimer();
     onNavigate(route);
     setMobileMenuOpen(false);
-    setServicesDropdownOpen(false);
+    setOpenDropdownKey(null);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
-
-  const activeCategoryObj =
-    SERVICE_MENU_TREE.find((c) => c.slug === activeHoverCategory) ||
-    SERVICE_MENU_TREE[0];
 
   const handleSectionLink = (sectionId: string) => {
     clearCloseTimer();
     setMobileMenuOpen(false);
-    setServicesDropdownOpen(false);
+    setOpenDropdownKey(null);
     if (currentRoute !== 'home') {
       onNavigate('home');
       window.setTimeout(() => {
@@ -173,153 +147,410 @@ export const Header: React.FC<HeaderProps> = ({
     }
   };
 
-  const headerBgClass = isDarkMode
-    ? isScrolled || servicesDropdownOpen || mobileMenuOpen
-      ? 'bg-[#070B14]/92 backdrop-blur-xl border-b border-[#1677FF]/20 shadow-[0_12px_40px_-16px_rgba(0,0,0,0.85)] py-3'
-      : 'bg-transparent border-b border-white/5 py-4'
-    : isScrolled || servicesDropdownOpen || mobileMenuOpen
-      ? 'bg-white/95 backdrop-blur-xl border-b border-slate-200 shadow-lg py-3'
-      : 'bg-white/85 backdrop-blur-md py-4 border-b border-slate-200/70';
+  // Filter categories for Services dropdown (AI Solutions, Web Design, E-commerce, Digital Marketing have dedicated top menu items)
+  const servicesMenuCategories = SERVICE_MENU_TREE.filter(
+    (c) =>
+      c.slug !== 'service-ai' &&
+      c.slug !== 'service-marketing' &&
+      c.slug !== 'service-ecommerce' &&
+      c.slug !== 'service-web'
+  );
+
+  // Sync active hover category with currentRoute when navigating to any service in Services menu
+  useEffect(() => {
+    const sub = getSubServiceBySlug(currentRoute);
+    const cat = getServiceCategoryBySlug(currentRoute);
+    const targetSlug = sub ? sub.categorySlug : cat ? cat.slug : null;
+    if (targetSlug && servicesMenuCategories.some((c) => c.slug === targetSlug)) {
+      setActiveHoverCategory(targetSlug);
+    }
+  }, [currentRoute]);
+
+  const activeCategoryObj =
+    servicesMenuCategories.find((c) => c.slug === activeHoverCategory) ||
+    servicesMenuCategories[0];
+
+  // Extract catalog categories
+  const aiCategory = SERVICE_MENU_TREE.find((c) => c.slug === 'service-ai');
+  const softwareCategory = SERVICE_MENU_TREE.find((c) => c.slug === 'service-software');
+  const webCategory = SERVICE_MENU_TREE.find((c) => c.slug === 'service-web');
+  const ecommerceCategory = SERVICE_MENU_TREE.find((c) => c.slug === 'service-ecommerce');
+  const marketingCategory = SERVICE_MENU_TREE.find((c) => c.slug === 'service-marketing');
+
+  // Active route helpers
+  const isAiActive =
+    currentRoute === 'service-ai' ||
+    Boolean(aiCategory?.subServices.some((s) => s.slug === currentRoute));
+
+  const isWebActive =
+    currentRoute === 'service-web' ||
+    Boolean(webCategory?.subServices.some((s) => s.slug === currentRoute));
+
+  const isEcommerceActive =
+    currentRoute === 'service-ecommerce' ||
+    Boolean(ecommerceCategory?.subServices.some((s) => s.slug === currentRoute));
+
+  const isMarketingActive =
+    currentRoute === 'service-marketing' ||
+    Boolean(marketingCategory?.subServices.some((s) => s.slug === currentRoute));
+
+  const isServicesActive =
+    currentRoute === 'services' ||
+    currentRoute === 'service-software' ||
+    currentRoute === 'service-support' ||
+    currentRoute === 'service-industries' ||
+    Boolean(softwareCategory?.subServices.some((s) => s.slug === currentRoute)) ||
+    (!isAiActive &&
+      !isWebActive &&
+      !isEcommerceActive &&
+      !isMarketingActive &&
+      (currentRoute.startsWith('service-') ||
+        (ALL_SUB_SERVICE_ROUTES as string[]).includes(currentRoute)));
+
+  const headerBgClass =
+    isScrolled || openDropdownKey !== null || mobileMenuOpen
+      ? 'bg-[#070B14]/94 backdrop-blur-xl border-b border-[#1677FF]/20 shadow-[0_12px_40px_-16px_rgba(0,0,0,0.85)] py-2.5'
+      : 'bg-transparent border-b border-white/5 py-3.5';
 
   return (
     <header
       ref={headerRef}
       className={`sticky top-0 z-50 w-full transition-all duration-300 ${headerBgClass}`}
     >
-      <div className="max-w-[1400px] mx-auto px-3 sm:px-6 lg:px-8 relative">
-        <div className="flex items-center justify-between gap-4 xl:gap-8">
-          {/* Zone 1: Official Original Chine Digital Logo */}
+      <div className="max-w-[1440px] mx-auto px-3 sm:px-6 lg:px-8 relative">
+        <div className="flex items-center justify-between gap-3 2xl:gap-6">
+          {/* Zone 1: Official Chine Digital Logo */}
           <div className="shrink-0">
-            <ChineLogo
-              variant="compact"
-              onClick={() => handleNavClick('home')}
-            />
+            <ChineLogo variant="compact" onClick={() => handleNavClick('home')} />
           </div>
 
-          {/* Zone 2: Center Navigation */}
+          {/* Zone 2: Center Navigation (Desktop) */}
           <nav
             aria-label="Primary navigation"
-            className={`hidden lg:flex items-center gap-6 xl:gap-8 text-[13px] font-medium ${
-              isDarkMode ? 'text-[#AAB5C8]' : 'text-slate-600'
-            }`}
+            className="hidden xl:flex items-center gap-1.5 2xl:gap-3 text-[12.5px] font-medium text-[#AAB5C8]"
           >
+            {/* 1. Home */}
             <button
               type="button"
               onClick={() => handleNavClick('home')}
-              className={`transition-colors cursor-pointer py-2 whitespace-nowrap ${
+              className={`transition-colors cursor-pointer py-1.5 px-2 rounded-lg whitespace-nowrap ${
                 currentRoute === 'home'
-                  ? isDarkMode
-                    ? 'text-white font-semibold'
-                    : 'text-[#1677FF] font-semibold'
-                  : isDarkMode
-                    ? 'hover:text-white'
-                    : 'hover:text-[#1677FF]'
+                  ? 'text-white font-semibold bg-white/5'
+                  : 'hover:text-white hover:bg-white/5'
               }`}
             >
               Home
             </button>
 
+            {/* 2. About */}
             <button
               type="button"
               onClick={() => handleNavClick('about')}
-              className={`transition-colors cursor-pointer py-2 whitespace-nowrap ${
+              className={`transition-colors cursor-pointer py-1.5 px-2 rounded-lg whitespace-nowrap ${
                 currentRoute === 'about'
-                  ? isDarkMode
-                    ? 'text-white font-semibold'
-                    : 'text-[#1677FF] font-semibold'
-                  : isDarkMode
-                    ? 'hover:text-white'
-                    : 'hover:text-[#1677FF]'
+                  ? 'text-white font-semibold bg-white/5'
+                  : 'hover:text-white hover:bg-white/5'
               }`}
             >
               About
             </button>
 
-            {/* Services Mega Menu Trigger */}
+            {/* 3. AI Solutions (Dropdown) */}
             <div
-              className="static"
-              onMouseEnter={openServicesMenu}
-              onMouseLeave={scheduleCloseServicesMenu}
+              className="relative"
+              onMouseEnter={() => openDropdown('ai')}
+              onMouseLeave={scheduleCloseDropdown}
             >
               <button
                 type="button"
                 onClick={() => {
                   clearCloseTimer();
-                  setServicesDropdownOpen((prev) => !prev);
+                  setOpenDropdownKey((prev) => (prev === 'ai' ? null : 'ai'));
                 }}
-                className={`flex items-center gap-1 transition-colors cursor-pointer py-2 whitespace-nowrap ${
-                  isServicesRouteActive || servicesDropdownOpen
-                    ? isDarkMode
-                      ? 'text-[#00D4FF] font-semibold'
-                      : 'text-[#1677FF] font-semibold'
-                    : isDarkMode
-                      ? 'hover:text-white'
-                      : 'hover:text-[#1677FF]'
+                className={`flex items-center gap-1 transition-colors cursor-pointer py-1.5 px-2 rounded-lg whitespace-nowrap ${
+                  isAiActive || openDropdownKey === 'ai'
+                    ? 'text-[#00D4FF] font-semibold bg-[#1677FF]/15'
+                    : 'hover:text-white hover:bg-white/5'
                 }`}
-                aria-expanded={servicesDropdownOpen}
-                aria-haspopup="true"
+                aria-expanded={openDropdownKey === 'ai'}
               >
-                <span>Services</span>
+                <span>AI Solutions</span>
                 <ChevronDown
                   className={`w-3.5 h-3.5 shrink-0 transition-transform duration-200 ${
-                    servicesDropdownOpen
-                      ? isDarkMode
-                        ? 'rotate-180 text-[#00D4FF]'
-                        : 'rotate-180 text-[#1677FF]'
-                      : ''
+                    openDropdownKey === 'ai' ? 'rotate-180 text-[#00D4FF]' : 'opacity-60'
                   }`}
                 />
               </button>
 
-              {servicesDropdownOpen && (
+              {openDropdownKey === 'ai' && (
                 <div
-                  className="absolute top-full left-3 right-3 sm:left-6 sm:right-6 lg:left-8 lg:right-8 pt-2 z-50"
-                  onMouseEnter={openServicesMenu}
-                  onMouseLeave={scheduleCloseServicesMenu}
+                  className="absolute top-full left-0 pt-2 z-50 w-[320px]"
+                  onMouseEnter={() => openDropdown('ai')}
+                  onMouseLeave={scheduleCloseDropdown}
                 >
-                  {/* Invisible hover bridge eliminating any vertical dead-zone */}
-                  <div className="absolute -top-6 left-0 right-0 h-6 bg-transparent" />
-
-                  <div
-                    className={`rounded-2xl p-6 backdrop-blur-2xl max-h-[calc(100vh-96px)] overflow-y-auto border ${
-                      isDarkMode
-                        ? 'bg-[#0D1424]/98 border-[#1677FF]/35 shadow-[0_24px_64px_-12px_rgba(0,0,0,0.9)]'
-                        : 'bg-white border-slate-200 shadow-[0_24px_64px_-12px_rgba(15,23,42,0.18)]'
-                    }`}
-                  >
-                    {/* Top Bar of Mega Menu */}
-                    <div
-                      className={`flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b ${
-                        isDarkMode ? 'border-white/10' : 'border-slate-200'
-                      }`}
-                    >
-                      <div className="flex items-center gap-2.5 text-xs">
-                        <span
-                          className={`font-semibold ${
-                            isDarkMode ? 'text-[#00D4FF]' : 'text-[#1677FF]'
+                  <div className="absolute -top-3 left-0 right-0 h-3 bg-transparent" />
+                  <div className="rounded-2xl p-3 bg-[#080E1E]/98 border border-[#1677FF]/35 backdrop-blur-2xl shadow-[0_24px_64px_-12px_rgba(0,0,0,0.95)]">
+                    <div className="space-y-1">
+                      {aiCategory?.subServices.map((sub) => (
+                        <button
+                          type="button"
+                          key={sub.slug}
+                          onClick={() => handleNavClick(sub.slug)}
+                          className={`w-full text-left px-3 py-2 rounded-lg text-xs transition-colors cursor-pointer flex items-center justify-between group ${
+                            currentRoute === sub.slug
+                              ? 'bg-[#1677FF]/25 text-[#00D4FF] font-semibold'
+                              : 'text-[#AAB5C8] hover:text-white hover:bg-white/5'
                           }`}
                         >
+                          <span className="truncate">{sub.name}</span>
+                          <ChevronRight className="w-3 h-3 opacity-0 group-hover:opacity-100 text-[#00D4FF] transition-opacity shrink-0 ml-1" />
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {/* 4. Web Design (Dropdown - with PHP FIRST and Landing Page LAST!) */}
+            <div
+              className="relative"
+              onMouseEnter={() => openDropdown('web')}
+              onMouseLeave={scheduleCloseDropdown}
+            >
+              <button
+                type="button"
+                onClick={() => {
+                  clearCloseTimer();
+                  setOpenDropdownKey((prev) => (prev === 'web' ? null : 'web'));
+                }}
+                className={`flex items-center gap-1 transition-colors cursor-pointer py-1.5 px-2 rounded-lg whitespace-nowrap ${
+                  isWebActive || openDropdownKey === 'web'
+                    ? 'text-[#00D4FF] font-semibold bg-[#1677FF]/15'
+                    : 'hover:text-white hover:bg-white/5'
+                }`}
+                aria-expanded={openDropdownKey === 'web'}
+              >
+                <span>Web Design</span>
+                <ChevronDown
+                  className={`w-3.5 h-3.5 shrink-0 transition-transform duration-200 ${
+                    openDropdownKey === 'web' ? 'rotate-180 text-[#00D4FF]' : 'opacity-60'
+                  }`}
+                />
+              </button>
+
+              {openDropdownKey === 'web' && (
+                <div
+                  className="absolute top-full left-1/2 -translate-x-1/2 pt-2 z-50 w-[360px]"
+                  onMouseEnter={() => openDropdown('web')}
+                  onMouseLeave={scheduleCloseDropdown}
+                >
+                  <div className="absolute -top-3 left-0 right-0 h-3 bg-transparent" />
+                  <div className="rounded-2xl p-3 bg-[#080E1E]/98 border border-[#1677FF]/35 backdrop-blur-2xl shadow-[0_24px_64px_-12px_rgba(0,0,0,0.95)]">
+                    {/* Ordered Sub-Services: PHP first, Web Design, Web Dev ... Landing Page last */}
+                    <div className="space-y-1">
+                      {webCategory?.subServices.map((sub, idx) => (
+                        <button
+                          type="button"
+                          key={sub.slug}
+                          onClick={() => handleNavClick(sub.slug)}
+                          className={`w-full text-left px-3 py-2 rounded-lg text-xs transition-colors cursor-pointer flex items-center justify-between group ${
+                            currentRoute === sub.slug
+                              ? 'bg-[#1677FF]/25 text-[#00D4FF] font-semibold'
+                              : 'text-[#AAB5C8] hover:text-white hover:bg-white/5'
+                          }`}
+                        >
+                          <div className="flex items-center gap-2 min-w-0">
+                            <span
+                              className={`w-5 h-5 rounded-md flex items-center justify-center text-[10px] font-mono shrink-0 ${
+                                idx === 0
+                                  ? 'bg-[#00D4FF]/20 text-[#00D4FF] font-bold border border-[#00D4FF]/40'
+                                  : idx === (webCategory.subServices.length - 1)
+                                    ? 'bg-purple-500/20 text-purple-300 font-bold border border-purple-500/40'
+                                    : 'bg-white/5 text-[#AAB5C8]'
+                              }`}
+                            >
+                              {idx + 1}
+                            </span>
+                            <span className="truncate">{sub.name}</span>
+                          </div>
+                          <ChevronRight className="w-3 h-3 opacity-0 group-hover:opacity-100 text-[#00D4FF] transition-opacity shrink-0 ml-1" />
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {/* 5. E-commerce (Dropdown) */}
+            <div
+              className="relative"
+              onMouseEnter={() => openDropdown('ecommerce')}
+              onMouseLeave={scheduleCloseDropdown}
+            >
+              <button
+                type="button"
+                onClick={() => {
+                  clearCloseTimer();
+                  setOpenDropdownKey((prev) => (prev === 'ecommerce' ? null : 'ecommerce'));
+                }}
+                className={`flex items-center gap-1 transition-colors cursor-pointer py-1.5 px-2 rounded-lg whitespace-nowrap ${
+                  isEcommerceActive || openDropdownKey === 'ecommerce'
+                    ? 'text-[#00D4FF] font-semibold bg-[#1677FF]/15'
+                    : 'hover:text-white hover:bg-white/5'
+                }`}
+                aria-expanded={openDropdownKey === 'ecommerce'}
+              >
+                <span>E-commerce</span>
+                <ChevronDown
+                  className={`w-3.5 h-3.5 shrink-0 transition-transform duration-200 ${
+                    openDropdownKey === 'ecommerce' ? 'rotate-180 text-[#00D4FF]' : 'opacity-60'
+                  }`}
+                />
+              </button>
+
+              {openDropdownKey === 'ecommerce' && (
+                <div
+                  className="absolute top-full left-1/2 -translate-x-1/2 pt-2 z-50 w-[320px]"
+                  onMouseEnter={() => openDropdown('ecommerce')}
+                  onMouseLeave={scheduleCloseDropdown}
+                >
+                  <div className="absolute -top-3 left-0 right-0 h-3 bg-transparent" />
+                  <div className="rounded-2xl p-3 bg-[#080E1E]/98 border border-[#1677FF]/35 backdrop-blur-2xl shadow-[0_24px_64px_-12px_rgba(0,0,0,0.95)]">
+                    <div className="space-y-1">
+                      {ecommerceCategory?.subServices.map((sub) => (
+                        <button
+                          type="button"
+                          key={sub.slug}
+                          onClick={() => handleNavClick(sub.slug)}
+                          className={`w-full text-left px-3 py-2 rounded-lg text-xs transition-colors cursor-pointer flex items-center justify-between group ${
+                            currentRoute === sub.slug
+                              ? 'bg-[#1677FF]/25 text-[#00D4FF] font-semibold'
+                              : 'text-[#AAB5C8] hover:text-white hover:bg-white/5'
+                          }`}
+                        >
+                          <span className="truncate">{sub.name}</span>
+                          <ChevronRight className="w-3 h-3 opacity-0 group-hover:opacity-100 text-[#00D4FF] transition-opacity shrink-0 ml-1" />
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {/* 6. Digital Marketing (Dropdown) */}
+            <div
+              className="relative"
+              onMouseEnter={() => openDropdown('marketing')}
+              onMouseLeave={scheduleCloseDropdown}
+            >
+              <button
+                type="button"
+                onClick={() => {
+                  clearCloseTimer();
+                  setOpenDropdownKey((prev) => (prev === 'marketing' ? null : 'marketing'));
+                }}
+                className={`flex items-center gap-1 transition-colors cursor-pointer py-1.5 px-2 rounded-lg whitespace-nowrap ${
+                  isMarketingActive || openDropdownKey === 'marketing'
+                    ? 'text-[#00D4FF] font-semibold bg-[#1677FF]/15'
+                    : 'hover:text-white hover:bg-white/5'
+                }`}
+                aria-expanded={openDropdownKey === 'marketing'}
+              >
+                <span>Digital Marketing</span>
+                <ChevronDown
+                  className={`w-3.5 h-3.5 shrink-0 transition-transform duration-200 ${
+                    openDropdownKey === 'marketing' ? 'rotate-180 text-[#00D4FF]' : 'opacity-60'
+                  }`}
+                />
+              </button>
+
+              {openDropdownKey === 'marketing' && (
+                <div
+                  className="absolute top-full left-1/2 -translate-x-1/2 pt-2 z-50 w-[340px]"
+                  onMouseEnter={() => openDropdown('marketing')}
+                  onMouseLeave={scheduleCloseDropdown}
+                >
+                  <div className="absolute -top-3 left-0 right-0 h-3 bg-transparent" />
+                  <div className="rounded-2xl p-3 bg-[#080E1E]/98 border border-[#1677FF]/35 backdrop-blur-2xl shadow-[0_24px_64px_-12px_rgba(0,0,0,0.95)]">
+                    <div className="space-y-1">
+                      {marketingCategory?.subServices.map((sub) => (
+                        <button
+                          type="button"
+                          key={sub.slug}
+                          onClick={() => handleNavClick(sub.slug)}
+                          className={`w-full text-left px-3 py-2 rounded-lg text-xs transition-colors cursor-pointer flex items-center justify-between group ${
+                            currentRoute === sub.slug
+                              ? 'bg-[#1677FF]/25 text-[#00D4FF] font-semibold'
+                              : 'text-[#AAB5C8] hover:text-white hover:bg-white/5'
+                          }`}
+                        >
+                          <span className="truncate">{sub.name}</span>
+                          <ChevronRight className="w-3 h-3 opacity-0 group-hover:opacity-100 text-[#00D4FF] transition-opacity shrink-0 ml-1" />
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {/* 7. Services (Old-style interactive full split mega-menu) */}
+            <div
+              className="static"
+              onMouseEnter={() => openDropdown('services')}
+              onMouseLeave={scheduleCloseDropdown}
+            >
+              <button
+                type="button"
+                onClick={() => {
+                  clearCloseTimer();
+                  setOpenDropdownKey((prev) => (prev === 'services' ? null : 'services'));
+                }}
+                className={`flex items-center gap-1 transition-colors cursor-pointer py-1.5 px-2 rounded-lg whitespace-nowrap ${
+                  isServicesActive || openDropdownKey === 'services'
+                    ? 'text-[#00D4FF] font-semibold bg-[#1677FF]/15'
+                    : 'hover:text-white hover:bg-white/5'
+                }`}
+                aria-expanded={openDropdownKey === 'services'}
+              >
+                <span>Services</span>
+                <ChevronDown
+                  className={`w-3.5 h-3.5 shrink-0 transition-transform duration-200 ${
+                    openDropdownKey === 'services' ? 'rotate-180 text-[#00D4FF]' : 'opacity-60'
+                  }`}
+                />
+              </button>
+
+              {openDropdownKey === 'services' && (
+                <div
+                  className="absolute top-full left-3 right-3 sm:left-6 sm:right-6 lg:left-8 lg:right-8 pt-2 z-50"
+                  onMouseEnter={() => openDropdown('services')}
+                  onMouseLeave={scheduleCloseDropdown}
+                >
+                  {/* Invisible hover bridge eliminating vertical dead-zone */}
+                  <div className="absolute -top-4 left-0 right-0 h-4 bg-transparent" />
+
+                  <div className="rounded-2xl p-6 backdrop-blur-2xl max-h-[calc(100vh-96px)] overflow-y-auto border bg-[#0D1424]/98 border-[#1677FF]/35 shadow-[0_24px_64px_-12px_rgba(0,0,0,0.9)]">
+                    {/* Top Bar of Mega Menu */}
+                    <div className="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b border-white/10">
+                      <div className="flex items-center gap-2.5 text-xs">
+                        <span className="font-semibold text-[#00D4FF]">
                           Services Directory
                         </span>
                         <span aria-hidden="true" className="opacity-35">
                           ·
                         </span>
-                        <span
-                          className={
-                            isDarkMode ? 'text-[#AAB5C8]' : 'text-slate-600'
-                          }
-                        >
-                          {SERVICE_MENU_TREE.length} Core Categories · {ALL_SUB_SERVICE_ROUTES.length} Specialist Digital Services
+                        <span className="text-[#AAB5C8]">
+                          {servicesMenuCategories.length} Specialist Categories · {servicesMenuCategories.reduce((acc, c) => acc + c.subServices.length, 0)} Specialist Digital Services
                         </span>
                       </div>
                       <button
                         type="button"
                         onClick={() => handleNavClick('services')}
-                        className={`px-3.5 py-1.5 rounded-lg border text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors ${
-                          isDarkMode
-                            ? 'bg-[#111C30] hover:bg-[#1677FF] border-[#1677FF]/35 text-[#00D4FF] hover:text-white'
-                            : 'bg-blue-50 hover:bg-[#1677FF] border-blue-200 text-[#1677FF] hover:text-white'
-                        }`}
+                        className="px-3.5 py-1.5 rounded-lg border text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors bg-[#111C30] hover:bg-[#1677FF] border-[#1677FF]/35 text-[#00D4FF] hover:text-white"
                       >
                         <span>View All Services Hub</span>
                         <ArrowUpRight className="w-3.5 h-3.5" />
@@ -328,12 +559,8 @@ export const Header: React.FC<HeaderProps> = ({
 
                     {/* Interactive Split Mega Menu: Left Categories | Right Sub-Services Grid */}
                     <div className="grid grid-cols-12 gap-6">
-                      <div
-                        className={`col-span-4 space-y-1.5 border-r pr-5 ${
-                          isDarkMode ? 'border-white/10' : 'border-slate-200'
-                        }`}
-                      >
-                        {SERVICE_MENU_TREE.map((cat) => {
+                      <div className="col-span-4 space-y-1.5 border-r pr-5 border-white/10">
+                        {servicesMenuCategories.map((cat) => {
                           const Icon = CATEGORY_ICONS[cat.slug];
                           const isHovered = activeHoverCategory === cat.slug;
                           const isCurrent = currentRoute === cat.slug;
@@ -349,12 +576,8 @@ export const Header: React.FC<HeaderProps> = ({
                               onClick={() => handleNavClick(cat.slug)}
                               className={`w-full flex items-center justify-between p-3 rounded-xl text-left transition-all cursor-pointer ${
                                 isHovered || isCurrent
-                                  ? isDarkMode
-                                    ? 'bg-[#1677FF]/18 border border-[#00D4FF]/35 text-white'
-                                    : 'bg-blue-50 border border-blue-300 text-slate-900'
-                                  : isDarkMode
-                                    ? 'hover:bg-white/5 border border-transparent text-[#AAB5C8] hover:text-white'
-                                    : 'hover:bg-slate-50 border border-transparent text-slate-600 hover:text-slate-900'
+                                  ? 'bg-[#1677FF]/18 border border-[#00D4FF]/35 text-white'
+                                  : 'hover:bg-white/5 border border-transparent text-[#AAB5C8] hover:text-white'
                               }`}
                             >
                               <div className="flex items-center gap-3 min-w-0">
@@ -362,26 +585,16 @@ export const Header: React.FC<HeaderProps> = ({
                                   className={`w-9 h-9 rounded-lg flex items-center justify-center shrink-0 ${
                                     isHovered || isCurrent
                                       ? 'bg-[#1677FF] text-white'
-                                      : isDarkMode
-                                        ? 'bg-[#111C30] text-[#00D4FF] border border-white/10'
-                                        : 'bg-slate-100 text-[#1677FF] border border-slate-200'
+                                      : 'bg-[#111C30] text-[#00D4FF] border border-white/10'
                                   }`}
                                 >
-                                  <Icon className="w-4 h-4" />
+                                  {Icon && <Icon className="w-4 h-4" />}
                                 </div>
                                 <div className="min-w-0">
-                                  <div
-                                    className={`text-xs font-bold truncate ${
-                                      isDarkMode ? 'text-white' : 'text-slate-900'
-                                    }`}
-                                  >
+                                  <div className="text-xs font-bold truncate text-white">
                                     {cat.title}
                                   </div>
-                                  <div
-                                    className={`text-[10px] ${
-                                      isDarkMode ? 'text-[#AAB5C8]' : 'text-slate-500'
-                                    }`}
-                                  >
+                                  <div className="text-[10px] text-[#AAB5C8]">
                                     {cat.subServices.length} specialized pages
                                   </div>
                                 </div>
@@ -389,9 +602,7 @@ export const Header: React.FC<HeaderProps> = ({
                               <ChevronRight
                                 className={`w-4 h-4 shrink-0 transition-transform ${
                                   isHovered
-                                    ? isDarkMode
-                                      ? 'text-[#00D4FF] translate-x-0.5'
-                                      : 'text-[#1677FF] translate-x-0.5'
+                                    ? 'text-[#00D4FF] translate-x-0.5'
                                     : 'opacity-40'
                                 }`}
                               />
@@ -404,29 +615,17 @@ export const Header: React.FC<HeaderProps> = ({
                         <div>
                           <div className="flex items-center justify-between gap-4 mb-3">
                             <div className="min-w-0">
-                              <h3
-                                className={`text-sm font-bold font-['Outfit'] ${
-                                  isDarkMode ? 'text-white' : 'text-slate-900'
-                                }`}
-                              >
+                              <h3 className="text-sm font-bold font-['Outfit'] text-white">
                                 {activeCategoryObj.title}
                               </h3>
-                              <p
-                                className={`text-[11px] line-clamp-1 ${
-                                  isDarkMode ? 'text-[#AAB5C8]' : 'text-slate-600'
-                                }`}
-                              >
+                              <p className="text-[11px] line-clamp-1 text-[#AAB5C8]">
                                 {activeCategoryObj.description}
                               </p>
                             </div>
                             <button
                               type="button"
                               onClick={() => handleNavClick(activeCategoryObj.slug)}
-                              className={`px-3 py-1.5 rounded-lg border text-[11px] font-semibold shrink-0 cursor-pointer transition-colors ${
-                                isDarkMode
-                                  ? 'bg-[#111C30] hover:bg-[#1677FF] border-[#1677FF]/35 text-[#00D4FF] hover:text-white'
-                                  : 'bg-blue-50 hover:bg-[#1677FF] border-blue-200 text-[#1677FF] hover:text-white'
-                              }`}
+                              className="px-3 py-1.5 rounded-lg border text-[11px] font-semibold shrink-0 cursor-pointer transition-colors bg-[#111C30] hover:bg-[#1677FF] border-[#1677FF]/35 text-[#00D4FF] hover:text-white"
                             >
                               Explore Category →
                             </button>
@@ -442,35 +641,17 @@ export const Header: React.FC<HeaderProps> = ({
                                   onClick={() => handleNavClick(sub.slug)}
                                   className={`p-3 rounded-xl text-left border transition-all cursor-pointer group ${
                                     isActiveSub
-                                      ? isDarkMode
-                                        ? 'bg-[#1677FF]/22 border-[#00D4FF] text-white'
-                                        : 'bg-blue-50 border-[#1677FF] text-slate-900'
-                                      : isDarkMode
-                                        ? 'bg-[#111C30]/80 hover:bg-[#162542] border-white/10 hover:border-[#00D4FF]/45 text-[#AAB5C8] hover:text-white'
-                                        : 'bg-slate-50 hover:bg-blue-50/70 border-slate-200 hover:border-[#1677FF]/50 text-slate-600 hover:text-slate-900'
+                                      ? 'bg-[#1677FF]/22 border-[#00D4FF] text-white'
+                                      : 'bg-[#111C30]/80 hover:bg-[#162542] border-white/10 hover:border-[#00D4FF]/45 text-[#AAB5C8] hover:text-white'
                                   }`}
                                 >
                                   <div className="flex items-center justify-between gap-2">
-                                    <span
-                                      className={`text-xs font-semibold transition-colors truncate ${
-                                        isDarkMode
-                                          ? 'text-white group-hover:text-[#00D4FF]'
-                                          : 'text-slate-900 group-hover:text-[#1677FF]'
-                                      }`}
-                                    >
+                                    <span className="text-xs font-semibold transition-colors truncate text-white group-hover:text-[#00D4FF]">
                                       {sub.name}
                                     </span>
-                                    <ArrowUpRight
-                                      className={`w-3.5 h-3.5 opacity-70 group-hover:opacity-100 shrink-0 ${
-                                        isDarkMode ? 'text-[#00D4FF]' : 'text-[#1677FF]'
-                                      }`}
-                                    />
+                                    <ArrowUpRight className="w-3.5 h-3.5 opacity-70 group-hover:opacity-100 shrink-0 text-[#00D4FF]" />
                                   </div>
-                                  <div
-                                    className={`text-[10px] line-clamp-1 mt-0.5 ${
-                                      isDarkMode ? 'text-[#AAB5C8]' : 'text-slate-500'
-                                    }`}
-                                  >
+                                  <div className="text-[10px] line-clamp-1 mt-0.5 text-[#AAB5C8]">
                                     {sub.tagline}
                                   </div>
                                 </button>
@@ -479,30 +660,18 @@ export const Header: React.FC<HeaderProps> = ({
                           </div>
                         </div>
 
-                        <div
-                          className={`pt-3 border-t flex flex-wrap items-center justify-between gap-3 text-[11px] ${
-                            isDarkMode ? 'border-white/10' : 'border-slate-200'
-                          }`}
-                        >
-                          <span
-                            className={
-                              isDarkMode ? 'text-[#AAB5C8]' : 'text-slate-600'
-                            }
-                          >
+                        <div className="pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-3 text-[11px]">
+                          <span className="text-[#AAB5C8]">
                             Need guidance selecting the right digital architecture?
                           </span>
 
                           <button
                             type="button"
                             onClick={() => {
-                              setServicesDropdownOpen(false);
+                              setOpenDropdownKey(null);
                               onOpenEstimator();
                             }}
-                            className={`font-semibold cursor-pointer ${
-                              isDarkMode
-                                ? 'text-[#00D4FF] hover:text-white'
-                                : 'text-[#1677FF] hover:text-blue-800'
-                            }`}
+                            className="font-semibold cursor-pointer text-[#00D4FF] hover:text-white transition-colors"
                           >
                             Launch Scope Estimator →
                           </button>
@@ -514,123 +683,80 @@ export const Header: React.FC<HeaderProps> = ({
               )}
             </div>
 
-            <button
-              type="button"
-              onClick={() => handleSectionLink('solutions-section')}
-              className={`transition-colors cursor-pointer py-2 whitespace-nowrap ${
-                isDarkMode ? 'hover:text-white' : 'hover:text-[#1677FF]'
-              }`}
-            >
-              Solutions
-            </button>
-
+            {/* 8. Portfolio */}
             <button
               type="button"
               onClick={() => handleNavClick('portfolio')}
-              className={`transition-colors cursor-pointer py-2 whitespace-nowrap ${
+              className={`transition-colors cursor-pointer py-1.5 px-2 rounded-lg whitespace-nowrap ${
                 currentRoute === 'portfolio'
-                  ? isDarkMode
-                    ? 'text-white font-semibold'
-                    : 'text-[#1677FF] font-semibold'
-                  : isDarkMode
-                    ? 'hover:text-white'
-                    : 'hover:text-[#1677FF]'
+                  ? 'text-white font-semibold bg-white/5'
+                  : 'hover:text-white hover:bg-white/5'
               }`}
             >
               Portfolio
             </button>
 
+            {/* 9. Case Studies */}
+            <button
+              type="button"
+              onClick={() => handleNavClick('case-studies')}
+              className={`transition-colors cursor-pointer py-1.5 px-2 rounded-lg whitespace-nowrap ${
+                currentRoute === 'case-studies'
+                  ? 'text-white font-semibold bg-white/5'
+                  : 'hover:text-white hover:bg-white/5'
+              }`}
+            >
+              Case Studies
+            </button>
+
+            {/* 10. Blog */}
             <button
               type="button"
               onClick={() => handleSectionLink('insights-section')}
-              className={`transition-colors cursor-pointer py-2 whitespace-nowrap ${
-                currentRoute === 'case-studies'
-                  ? isDarkMode
-                    ? 'text-white font-semibold'
-                    : 'text-[#1677FF] font-semibold'
-                  : isDarkMode
-                    ? 'hover:text-white'
-                    : 'hover:text-[#1677FF]'
-              }`}
+              className="transition-colors cursor-pointer py-1.5 px-2 rounded-lg whitespace-nowrap hover:text-white hover:bg-white/5"
             >
               Blog
             </button>
 
+            {/* 11. Contact */}
             <button
               type="button"
               onClick={() => handleNavClick('contact')}
-              className={`transition-colors cursor-pointer py-2 whitespace-nowrap ${
+              className={`transition-colors cursor-pointer py-1.5 px-2 rounded-lg whitespace-nowrap ${
                 currentRoute === 'contact'
-                  ? isDarkMode
-                    ? 'text-white font-semibold'
-                    : 'text-[#1677FF] font-semibold'
-                  : isDarkMode
-                    ? 'hover:text-white'
-                    : 'hover:text-[#1677FF]'
+                  ? 'text-white font-semibold bg-white/5'
+                  : 'hover:text-white hover:bg-white/5'
               }`}
             >
               Contact
             </button>
           </nav>
 
-          {/* Zone 3: Right Primary Gradient CTA ("Let's Talk") + Compact Theme Switch */}
-          <div className="hidden lg:flex items-center gap-3 shrink-0">
-            {onToggleTheme && (
-              <button
-                type="button"
-                onClick={onToggleTheme}
-                aria-label={isDarkMode ? 'Switch to light mode' : 'Switch to dark mode'}
-                className={`w-10 h-10 rounded-lg border flex items-center justify-center transition-colors cursor-pointer ${
-                  isDarkMode
-                    ? 'bg-[#111C30]/80 border-white/10 text-[#AAB5C8] hover:text-white hover:border-[#00D4FF]/50'
-                    : 'bg-slate-100 border-slate-200 text-slate-700 hover:text-[#1677FF]'
-                }`}
-              >
-                {isDarkMode ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
-              </button>
-            )}
-
+          {/* Zone 3: Right Primary Gradient CTA ("Let's Talk") */}
+          <div className="hidden xl:flex items-center gap-3 shrink-0">
             <button
               type="button"
               onClick={() => handleSectionLink('contact-section')}
-              className="chine-btn-primary px-5 py-2.5 text-[13px] font-semibold rounded-lg inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
+              className="chine-btn-primary px-4 py-2 text-xs font-semibold rounded-lg inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
             >
               <span>Let&apos;s Talk</span>
-              <ArrowUpRight className="w-4 h-4 shrink-0" />
+              <ArrowUpRight className="w-3.5 h-3.5 shrink-0" />
             </button>
           </div>
 
-          {/* Mobile Controls */}
-          <div className="flex lg:hidden items-center gap-2">
-            {onToggleTheme && (
-              <button
-                type="button"
-                onClick={onToggleTheme}
-                className={`w-10 h-10 rounded-lg border flex items-center justify-center transition-colors cursor-pointer ${
-                  isDarkMode
-                    ? 'bg-[#111C30] border-white/10 text-[#00D4FF]'
-                    : 'bg-slate-100 border-slate-200 text-slate-700'
-                }`}
-                aria-label="Toggle color theme"
-              >
-                {isDarkMode ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
-              </button>
-            )}
+          {/* Mobile Menu Hamburger Trigger */}
+          <div className="flex xl:hidden items-center gap-2">
             <button
               type="button"
               onClick={() => handleSectionLink('contact-section')}
-              className="chine-btn-primary px-3.5 py-2 text-xs font-semibold rounded-lg whitespace-nowrap cursor-pointer"
+              className="chine-btn-primary px-3 py-1.5 text-xs font-semibold rounded-lg whitespace-nowrap cursor-pointer"
             >
               Let&apos;s Talk
             </button>
             <button
               type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className={`w-10 h-10 rounded-lg border flex items-center justify-center cursor-pointer ${
-                isDarkMode
-                  ? 'text-[#AAB5C8] hover:text-white bg-[#111C30] border-white/10'
-                  : 'text-slate-700 hover:text-slate-900 bg-slate-100 border-slate-200'
-              }`}
+              className="w-9 h-9 rounded-lg border border-white/10 flex items-center justify-center cursor-pointer text-[#AAB5C8] hover:text-white bg-[#111C30]"
               aria-label="Toggle mobile menu"
               aria-expanded={mobileMenuOpen}
             >
@@ -639,257 +765,323 @@ export const Header: React.FC<HeaderProps> = ({
           </div>
         </div>
 
-        {/* Mobile Navigation Drawer with Full Accordion Services + White/Dark Switch */}
+        {/* =========================================================================
+            MOBILE NAVIGATION DRAWER (Responsive with Clean Accordions)
+           ========================================================================= */}
         {mobileMenuOpen && (
-          <div
-            className={`lg:hidden mt-3 pt-3 pb-5 border rounded-2xl p-4 shadow-2xl space-y-3 max-h-[82vh] overflow-y-auto ${
-              isDarkMode
-                ? 'border-[#38BDF8]/30 bg-[#070C1D]'
-                : 'border-slate-200 bg-white'
-            }`}
-          >
-            {/* White / Dark Mode Switch inside Mobile Menu */}
-            {onToggleTheme && (
-              <div
-                className={`flex items-center justify-between p-2.5 rounded-xl border ${
-                  isDarkMode
-                    ? 'bg-[#0D162C] border-white/10'
-                    : 'bg-slate-50 border-slate-200'
-                }`}
-              >
-                <span
-                  className={`text-xs font-semibold ${
-                    isDarkMode ? 'text-white' : 'text-slate-900'
-                  }`}
-                >
-                  Theme Mode
-                </span>
-                <div
-                  className={`inline-flex items-center p-1 rounded-lg border ${
-                    isDarkMode
-                      ? 'bg-[#060A17] border-white/10'
-                      : 'bg-slate-200/70 border-slate-200'
-                  }`}
-                >
-                  <button
-                    type="button"
-                    onClick={() => {
-                      if (isDarkMode) onToggleTheme();
-                    }}
-                    className={`px-2.5 py-1 rounded-md text-[11px] font-semibold flex items-center gap-1 cursor-pointer ${
-                      !isDarkMode
-                        ? 'bg-white text-slate-900 shadow-sm'
-                        : 'text-[#8E9EB5]'
-                    }`}
-                  >
-                    <Sun className="w-3.5 h-3.5 text-amber-500" />
-                    <span>White Mode</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      if (!isDarkMode) onToggleTheme();
-                    }}
-                    className={`px-2.5 py-1 rounded-md text-[11px] font-semibold flex items-center gap-1 cursor-pointer ${
-                      isDarkMode
-                        ? 'bg-[#0866FF] text-white shadow-sm'
-                        : 'text-slate-600'
-                    }`}
-                  >
-                    <Moon className="w-3.5 h-3.5" />
-                    <span>Dark Mode</span>
-                  </button>
-                </div>
-              </div>
-            )}
-
+          <div className="xl:hidden mt-3 pt-3 pb-5 border border-[#38BDF8]/30 rounded-2xl p-4 shadow-2xl space-y-2 max-h-[82vh] overflow-y-auto bg-[#070C1D]">
             <div className="space-y-1 text-xs">
+              {/* Home */}
               <button
                 type="button"
                 onClick={() => handleNavClick('home')}
-                className={`w-full text-left px-3 py-2.5 rounded-lg flex items-center gap-2 cursor-pointer ${
+                className={`w-full text-left px-3 py-2 rounded-lg flex items-center gap-2 cursor-pointer ${
                   currentRoute === 'home'
-                    ? isDarkMode
-                      ? 'bg-[#1677FF]/20 text-[#00D4FF] font-semibold'
-                      : 'bg-blue-50 text-[#1677FF] font-semibold'
-                    : isDarkMode
-                      ? 'text-white hover:bg-white/5'
-                      : 'text-slate-800 hover:bg-slate-100'
+                    ? 'bg-[#1677FF]/20 text-[#00D4FF] font-semibold'
+                    : 'text-white hover:bg-white/5'
                 }`}
               >
                 <Home className="w-4 h-4 text-[#00D4FF]" />
                 <span>Home</span>
               </button>
 
+              {/* About */}
               <button
                 type="button"
                 onClick={() => handleNavClick('about')}
-                className={`w-full text-left px-3 py-2.5 rounded-lg flex items-center gap-2 cursor-pointer ${
+                className={`w-full text-left px-3 py-2 rounded-lg flex items-center gap-2 cursor-pointer ${
                   currentRoute === 'about'
-                    ? isDarkMode
-                      ? 'bg-[#1677FF]/20 text-[#00D4FF] font-semibold'
-                      : 'bg-blue-50 text-[#1677FF] font-semibold'
-                    : isDarkMode
-                      ? 'text-white hover:bg-white/5'
-                      : 'text-slate-800 hover:bg-slate-100'
+                    ? 'bg-[#1677FF]/20 text-[#00D4FF] font-semibold'
+                    : 'text-white hover:bg-white/5'
                 }`}
               >
                 <FileText className="w-4 h-4 text-[#00D4FF]" />
                 <span>About</span>
               </button>
 
-              {/* Mobile Our Services Directory */}
-              <div className="space-y-1">
+              {/* Mobile Accordion: AI Solutions */}
+              <div>
                 <button
                   type="button"
-                  onClick={() => handleNavClick('services')}
-                  className={`w-full text-left px-3 py-2.5 font-semibold rounded-lg flex items-center justify-between cursor-pointer ${
-                    isDarkMode
-                      ? 'text-[#38BDF8] hover:bg-white/5'
-                      : 'text-[#0866FF] hover:bg-blue-50'
+                  onClick={() =>
+                    setExpandedMobileKey(expandedMobileKey === 'ai' ? null : 'ai')
+                  }
+                  className={`w-full text-left px-3 py-2 rounded-lg flex items-center justify-between cursor-pointer font-semibold ${
+                    expandedMobileKey === 'ai' || isAiActive
+                      ? 'bg-white/5 text-[#38BDF8]'
+                      : 'text-white hover:bg-white/5'
                   }`}
                 >
                   <span className="flex items-center gap-2">
-                    <Layers className="w-4 h-4" />
-                    <span>Our Services (All {SERVICE_MENU_TREE.length} Categories)</span>
+                    <Cpu className="w-4 h-4 text-[#00D4FF]" />
+                    <span>AI Solutions</span>
                   </span>
-                  <ArrowUpRight className="w-3.5 h-3.5" />
+                  <ChevronDown
+                    className={`w-4 h-4 transition-transform ${
+                      expandedMobileKey === 'ai' ? 'rotate-180 text-[#00D4FF]' : 'opacity-60'
+                    }`}
+                  />
                 </button>
+                {expandedMobileKey === 'ai' && (
+                  <div className="pl-6 py-1 space-y-1 border-l border-[#00D4FF]/30 ml-4">
+                    {aiCategory?.subServices.map((sub) => (
+                      <button
+                        type="button"
+                        key={sub.slug}
+                        onClick={() => handleNavClick(sub.slug)}
+                        className={`w-full text-left px-2 py-1 rounded text-[11px] cursor-pointer block truncate ${
+                          currentRoute === sub.slug
+                            ? 'text-[#00D4FF] font-semibold'
+                            : 'text-[#AAB5C8] hover:text-white'
+                        }`}
+                      >
+                        {sub.name}
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
 
-                <div className="pl-2 space-y-1 border-l border-[#38BDF8]/25 ml-4">
-                  {SERVICE_MENU_TREE.map((cat) => {
-                    const Icon = CATEGORY_ICONS[cat.slug];
-                    const isExpanded = expandedMobileCategory === cat.slug;
-                    return (
+              {/* Mobile Accordion: Web Design (PHP first, Landing Page last!) */}
+              <div>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setExpandedMobileKey(expandedMobileKey === 'web' ? null : 'web')
+                  }
+                  className={`w-full text-left px-3 py-2 rounded-lg flex items-center justify-between cursor-pointer font-semibold ${
+                    expandedMobileKey === 'web' || isWebActive
+                      ? 'bg-white/5 text-[#38BDF8]'
+                      : 'text-white hover:bg-white/5'
+                  }`}
+                >
+                  <span className="flex items-center gap-2">
+                    <Globe className="w-4 h-4 text-[#00D4FF]" />
+                    <span>Web Design</span>
+                  </span>
+                  <ChevronDown
+                    className={`w-4 h-4 transition-transform ${
+                      expandedMobileKey === 'web' ? 'rotate-180 text-[#00D4FF]' : 'opacity-60'
+                    }`}
+                  />
+                </button>
+                {expandedMobileKey === 'web' && (
+                  <div className="pl-6 py-1 space-y-1 border-l border-[#00D4FF]/30 ml-4">
+                    {webCategory?.subServices.map((sub) => (
+                      <button
+                        type="button"
+                        key={sub.slug}
+                        onClick={() => handleNavClick(sub.slug)}
+                        className={`w-full text-left px-2 py-1 rounded text-[11px] cursor-pointer block truncate ${
+                          currentRoute === sub.slug
+                            ? 'text-[#00D4FF] font-semibold'
+                            : 'text-[#AAB5C8] hover:text-white'
+                        }`}
+                      >
+                        {sub.name}
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              {/* Mobile Accordion: E-commerce */}
+              <div>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setExpandedMobileKey(expandedMobileKey === 'ecommerce' ? null : 'ecommerce')
+                  }
+                  className={`w-full text-left px-3 py-2 rounded-lg flex items-center justify-between cursor-pointer font-semibold ${
+                    expandedMobileKey === 'ecommerce' || isEcommerceActive
+                      ? 'bg-white/5 text-[#38BDF8]'
+                      : 'text-white hover:bg-white/5'
+                  }`}
+                >
+                  <span className="flex items-center gap-2">
+                    <ShoppingBag className="w-4 h-4 text-[#00D4FF]" />
+                    <span>E-commerce</span>
+                  </span>
+                  <ChevronDown
+                    className={`w-4 h-4 transition-transform ${
+                      expandedMobileKey === 'ecommerce' ? 'rotate-180 text-[#00D4FF]' : 'opacity-60'
+                    }`}
+                  />
+                </button>
+                {expandedMobileKey === 'ecommerce' && (
+                  <div className="pl-6 py-1 space-y-1 border-l border-[#00D4FF]/30 ml-4">
+                    {ecommerceCategory?.subServices.map((sub) => (
+                      <button
+                        type="button"
+                        key={sub.slug}
+                        onClick={() => handleNavClick(sub.slug)}
+                        className={`w-full text-left px-2 py-1 rounded text-[11px] cursor-pointer block truncate ${
+                          currentRoute === sub.slug
+                            ? 'text-[#00D4FF] font-semibold'
+                            : 'text-[#AAB5C8] hover:text-white'
+                        }`}
+                      >
+                        {sub.name}
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              {/* Mobile Accordion: Digital Marketing */}
+              <div>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setExpandedMobileKey(expandedMobileKey === 'marketing' ? null : 'marketing')
+                  }
+                  className={`w-full text-left px-3 py-2 rounded-lg flex items-center justify-between cursor-pointer font-semibold ${
+                    expandedMobileKey === 'marketing' || isMarketingActive
+                      ? 'bg-white/5 text-[#38BDF8]'
+                      : 'text-white hover:bg-white/5'
+                  }`}
+                >
+                  <span className="flex items-center gap-2">
+                    <TrendingUp className="w-4 h-4 text-[#00D4FF]" />
+                    <span>Digital Marketing</span>
+                  </span>
+                  <ChevronDown
+                    className={`w-4 h-4 transition-transform ${
+                      expandedMobileKey === 'marketing' ? 'rotate-180 text-[#00D4FF]' : 'opacity-60'
+                    }`}
+                  />
+                </button>
+                {expandedMobileKey === 'marketing' && (
+                  <div className="pl-6 py-1 space-y-1 border-l border-[#00D4FF]/30 ml-4">
+                    {marketingCategory?.subServices.map((sub) => (
+                      <button
+                        type="button"
+                        key={sub.slug}
+                        onClick={() => handleNavClick(sub.slug)}
+                        className={`w-full text-left px-2 py-1 rounded text-[11px] cursor-pointer block truncate ${
+                          currentRoute === sub.slug
+                            ? 'text-[#00D4FF] font-semibold'
+                            : 'text-[#AAB5C8] hover:text-white'
+                        }`}
+                      >
+                        {sub.name}
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              {/* Mobile Accordion: Services Directory */}
+              <div>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setExpandedMobileKey(expandedMobileKey === 'services' ? null : 'services')
+                  }
+                  className={`w-full text-left px-3 py-2 rounded-lg flex items-center justify-between cursor-pointer font-semibold ${
+                    expandedMobileKey === 'services' || isServicesActive
+                      ? 'bg-white/5 text-[#38BDF8]'
+                      : 'text-white hover:bg-white/5'
+                  }`}
+                >
+                  <span className="flex items-center gap-2">
+                    <Layers className="w-4 h-4 text-[#00D4FF]" />
+                    <span>All Services Directory</span>
+                  </span>
+                  <ChevronDown
+                    className={`w-4 h-4 transition-transform ${
+                      expandedMobileKey === 'services' ? 'rotate-180 text-[#00D4FF]' : 'opacity-60'
+                    }`}
+                  />
+                </button>
+                {expandedMobileKey === 'services' && (
+                  <div className="pl-6 py-1 space-y-2 border-l border-[#00D4FF]/30 ml-4">
+                    <button
+                      type="button"
+                      onClick={() => handleNavClick('services')}
+                      className="w-full text-left px-2 py-1 text-[11px] font-semibold text-[#00D4FF] flex items-center justify-between cursor-pointer"
+                    >
+                      <span>View All Services Hub</span>
+                      <ArrowUpRight className="w-3 h-3" />
+                    </button>
+                    {servicesMenuCategories.map((cat) => (
                       <div key={cat.slug} className="space-y-1">
                         <button
                           type="button"
-                          onClick={() =>
-                            setExpandedMobileCategory(isExpanded ? null : cat.slug)
-                          }
-                          className={`w-full text-left px-2.5 py-2 rounded-lg flex items-center justify-between gap-2 font-semibold cursor-pointer ${
-                            isExpanded || currentRoute === cat.slug
-                              ? isDarkMode
-                                ? 'bg-white/5 text-[#38BDF8]'
-                                : 'bg-blue-50 text-[#0866FF]'
-                              : isDarkMode
-                                ? 'text-white hover:bg-white/5'
-                                : 'text-slate-800 hover:bg-slate-100'
-                          }`}
+                          onClick={() => handleNavClick(cat.slug)}
+                          className="w-full text-left px-2 py-1 text-[11px] font-bold text-white hover:text-[#00D4FF] flex items-center justify-between cursor-pointer"
                         >
-                          <span className="flex items-center gap-2 min-w-0">
-                            <Icon
-                              className={`w-3.5 h-3.5 shrink-0 ${
-                                isDarkMode ? 'text-[#38BDF8]' : 'text-[#0866FF]'
-                              }`}
-                            />
-                            <span className="truncate">{cat.title}</span>
-                          </span>
-                          <ChevronDown
-                            className={`w-4 h-4 shrink-0 transition-transform ${
-                              isExpanded
-                                ? isDarkMode
-                                  ? 'rotate-180 text-[#38BDF8]'
-                                  : 'rotate-180 text-[#0866FF]'
-                                : 'opacity-60'
-                            }`}
-                          />
+                          <span>{cat.title}</span>
+                          <ArrowUpRight className="w-3 h-3 opacity-60" />
                         </button>
-
-                        {isExpanded && (
-                          <div className="pl-6 pb-2 space-y-1">
+                        <div className="pl-2 space-y-0.5">
+                          {cat.subServices.map((sub) => (
                             <button
                               type="button"
-                              onClick={() => handleNavClick(cat.slug)}
-                              className={`w-full text-left px-2.5 py-1.5 rounded-md text-[11px] font-semibold flex items-center justify-between cursor-pointer ${
-                                isDarkMode
-                                  ? 'text-[#38BDF8] hover:bg-white/5'
-                                  : 'text-[#0866FF] hover:bg-blue-50'
+                              key={sub.slug}
+                              onClick={() => handleNavClick(sub.slug)}
+                              className={`w-full text-left px-2 py-0.5 rounded text-[10.5px] cursor-pointer block truncate ${
+                                currentRoute === sub.slug
+                                  ? 'text-[#00D4FF] font-semibold'
+                                  : 'text-[#AAB5C8] hover:text-white'
                               }`}
                             >
-                              <span>All {cat.title}</span>
-                              <ArrowUpRight className="w-3 h-3" />
+                              {sub.name}
                             </button>
-                            {cat.subServices.map((sub) => (
-                              <button
-                                type="button"
-                                key={sub.slug}
-                                onClick={() => handleNavClick(sub.slug)}
-                                className={`w-full text-left px-2.5 py-1.5 rounded-md text-[11px] transition-colors cursor-pointer ${
-                                  currentRoute === sub.slug
-                                    ? isDarkMode
-                                      ? 'bg-[#0866FF]/20 text-[#38BDF8] font-semibold'
-                                      : 'bg-blue-50 text-[#0866FF] font-semibold'
-                                    : isDarkMode
-                                      ? 'text-[#8E9EB5] hover:text-white hover:bg-white/5'
-                                      : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
-                                }`}
-                              >
-                                {sub.name}
-                              </button>
-                            ))}
-                          </div>
-                        )}
+                          ))}
+                        </div>
                       </div>
-                    );
-                  })}
-                </div>
+                    ))}
+                  </div>
+                )}
               </div>
 
-              <button
-                type="button"
-                onClick={() => handleSectionLink('solutions-section')}
-                className={`w-full text-left px-3 py-2.5 rounded-lg flex items-center gap-2 cursor-pointer ${
-                  isDarkMode
-                    ? 'text-white hover:bg-white/5'
-                    : 'text-slate-800 hover:bg-slate-100'
-                }`}
-              >
-                <Cpu className="w-4 h-4 text-[#00D4FF]" />
-                <span>Solutions</span>
-              </button>
-
+              {/* Portfolio */}
               <button
                 type="button"
                 onClick={() => handleNavClick('portfolio')}
-                className={`w-full text-left px-3 py-2.5 rounded-lg flex items-center gap-2 cursor-pointer ${
+                className={`w-full text-left px-3 py-2 rounded-lg flex items-center gap-2 cursor-pointer ${
                   currentRoute === 'portfolio'
-                    ? isDarkMode
-                      ? 'bg-[#1677FF]/20 text-[#00D4FF] font-semibold'
-                      : 'bg-blue-50 text-[#1677FF] font-semibold'
-                    : isDarkMode
-                      ? 'text-white hover:bg-white/5'
-                      : 'text-slate-800 hover:bg-slate-100'
+                    ? 'bg-[#1677FF]/20 text-[#00D4FF] font-semibold'
+                    : 'text-white hover:bg-white/5'
                 }`}
               >
                 <Package className="w-4 h-4 text-[#00D4FF]" />
                 <span>Portfolio</span>
               </button>
 
+              {/* Case Studies */}
+              <button
+                type="button"
+                onClick={() => handleNavClick('case-studies')}
+                className={`w-full text-left px-3 py-2 rounded-lg flex items-center gap-2 cursor-pointer ${
+                  currentRoute === 'case-studies'
+                    ? 'bg-[#1677FF]/20 text-[#00D4FF] font-semibold'
+                    : 'text-white hover:bg-white/5'
+                }`}
+              >
+                <BookOpen className="w-4 h-4 text-[#00D4FF]" />
+                <span>Case Studies</span>
+              </button>
+
+              {/* Blog */}
               <button
                 type="button"
                 onClick={() => handleSectionLink('insights-section')}
-                className={`w-full text-left px-3 py-2.5 rounded-lg flex items-center gap-2 cursor-pointer ${
-                  isDarkMode
-                    ? 'text-white hover:bg-white/5'
-                    : 'text-slate-800 hover:bg-slate-100'
-                }`}
+                className="w-full text-left px-3 py-2 rounded-lg flex items-center gap-2 cursor-pointer text-white hover:bg-white/5"
               >
                 <Briefcase className="w-4 h-4 text-[#00D4FF]" />
                 <span>Blog</span>
               </button>
 
+              {/* Contact */}
               <button
                 type="button"
                 onClick={() => handleNavClick('contact')}
-                className={`w-full text-left px-3 py-2.5 rounded-lg flex items-center gap-2 cursor-pointer ${
+                className={`w-full text-left px-3 py-2 rounded-lg flex items-center gap-2 cursor-pointer ${
                   currentRoute === 'contact'
-                    ? isDarkMode
-                      ? 'bg-[#1677FF]/20 text-[#00D4FF] font-semibold'
-                      : 'bg-blue-50 text-[#1677FF] font-semibold'
-                    : isDarkMode
-                      ? 'text-white hover:bg-white/5'
-                      : 'text-slate-800 hover:bg-slate-100'
+                    ? 'bg-[#1677FF]/20 text-[#00D4FF] font-semibold'
+                    : 'text-white hover:bg-white/5'
                 }`}
               >
                 <Mail className="w-4 h-4 text-[#00D4FF]" />
@@ -897,22 +1089,15 @@ export const Header: React.FC<HeaderProps> = ({
               </button>
             </div>
 
-            <div
-              className={`pt-2 border-t flex flex-col gap-2 ${
-                isDarkMode ? 'border-white/10' : 'border-slate-200'
-              }`}
-            >
+            {/* Bottom Modal CTA */}
+            <div className="pt-2 border-t border-white/10 flex flex-col gap-2">
               <button
                 type="button"
                 onClick={() => {
                   setMobileMenuOpen(false);
                   onOpenEstimator();
                 }}
-                className={`w-full py-2.5 text-center text-xs font-semibold rounded-xl border cursor-pointer ${
-                  isDarkMode
-                    ? 'text-[#00D4FF] bg-[#0D1424] border-[#00D4FF]/30'
-                    : 'text-[#1677FF] bg-blue-50 border-blue-200'
-                }`}
+                className="w-full py-2.5 text-center text-xs font-semibold rounded-xl border text-[#00D4FF] bg-[#0D1424] border-[#00D4FF]/30 cursor-pointer"
               >
                 Calculate Project Scope
               </button>

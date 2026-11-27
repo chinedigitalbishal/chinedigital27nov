@@ -174,7 +174,7 @@ export const AiAgentDevelopmentPage: React.FC<AiAgentDevelopmentPageProps> = ({
               name: 'Can an AI agent work with my existing website and software?',
               acceptedAnswer: {
                 '@type': 'Answer',
-                text: "Usually, yes. We connect agents to websites, CRMs, email, calendars, eCommerce platforms and business software through APIs. If a connection doesn't exist, we can build one.",
+                text: "Usually, yes. We connect agents to websites, CRMs, email, calendars, E-commerce platforms and business software through APIs. If a connection doesn't exist, we can build one.",
               },
             },
             {
@@ -300,7 +300,7 @@ export const AiAgentDevelopmentPage: React.FC<AiAgentDevelopmentPageProps> = ({
     {
       number: '06',
       icon: ShoppingBag,
-      titleWhite: 'eCommerce and ',
+      titleWhite: 'E-commerce and ',
       titleAccent: 'Customer Service Agents',
       content:
         'Answer product questions, check order status and support customers on Shopify and WooCommerce stores, handing complex issues to your team.',
@@ -396,7 +396,7 @@ export const AiAgentDevelopmentPage: React.FC<AiAgentDevelopmentPageProps> = ({
     </React.Fragment>,
     'Email, calendars and booking platforms',
     <React.Fragment key="sys-ecom">
-      eCommerce platforms such as{' '}
+      E-commerce platforms such as{' '}
       <button
         type="button"
         onClick={() => onNavigate('shopify-website-development')}
@@ -609,7 +609,7 @@ export const AiAgentDevelopmentPage: React.FC<AiAgentDevelopmentPageProps> = ({
     },
     {
       q: 'Can an AI agent work with my existing website and software?',
-      a: "Usually, yes. We connect agents to websites, CRMs, email, calendars, eCommerce platforms and business software through APIs. If a connection doesn't exist, we can build one.",
+      a: "Usually, yes. We connect agents to websites, CRMs, email, calendars, E-commerce platforms and business software through APIs. If a connection doesn't exist, we can build one.",
     },
     {
       q: 'Do you only work with Gold Coast businesses?',

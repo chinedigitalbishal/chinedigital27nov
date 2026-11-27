@@ -346,7 +346,7 @@ export const DomainManagementPage: React.FC<DomainManagementPageProps> = ({
             onClick={() => onNavigate('ecommerce-website-design')}
             className={inlineLinkClass}
           >
-            eCommerce websites
+            E-commerce websites
           </button>
           , so changes are coordinated.
         </>

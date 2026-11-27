@@ -91,11 +91,11 @@ export const EcommerceSeoPage: React.FC<EcommerceSeoPageProps> = ({
 
   const faqs = [
     {
-      q: 'How long does eCommerce SEO take?',
+      q: 'How long does E-commerce SEO take?',
       a: 'SEO is an ongoing process rather than an immediate source of sales. Timing depends on your website’s condition, competition, catalogue and the pace of implementation. We establish priorities after reviewing your store and assess progress over time.',
     },
     {
-      q: 'How much does eCommerce SEO cost?',
+      q: 'How much does E-commerce SEO cost?',
       a: 'Pricing depends on the size of your catalogue, platform, technical requirements, content needs and campaign scope. Request a quote so we can discuss your priorities and propose suitable work.',
     },
     {
@@ -124,11 +124,11 @@ export const EcommerceSeoPage: React.FC<EcommerceSeoPageProps> = ({
           <div className="lg:col-span-7 space-y-5">
             <div className="nexus-pill">
               <Sparkles className="w-3.5 h-3.5 text-[#38BDF8]" />
-              <span>Ecommerce SEO Services Gold Coast · Gold Coast &amp; Australia-Wide</span>
+              <span>E-commerce SEO Services Gold Coast · Gold Coast &amp; Australia-Wide</span>
             </div>
 
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white font-['Outfit'] tracking-tight leading-tight">
-              Ecommerce SEO Gold Coast That Helps Customers Find Your Products
+              E-commerce SEO Gold Coast That Helps Customers Find Your Products
             </h1>
 
             <div className="text-lg sm:text-xl font-semibold text-[#38BDF8] font-['Outfit'] leading-snug">
@@ -137,7 +137,7 @@ export const EcommerceSeoPage: React.FC<EcommerceSeoPageProps> = ({
 
             <div className="space-y-3 text-xs sm:text-sm text-[#8E9EB5] leading-relaxed max-w-2xl">
               <p>
-                Chine Digital provides eCommerce SEO on the Gold Coast for businesses selling locally and across Australia. We help Shopify, WooCommerce and custom online stores improve search visibility, strengthen product content and create clearer paths from search to purchase.
+                Chine Digital provides E-commerce SEO on the Gold Coast for businesses selling locally and across Australia. We help Shopify, WooCommerce and custom online stores improve search visibility, strengthen product content and create clearer paths from search to purchase.
               </p>
               <p>
                 Whether you are launching a store or improving an established website, we build your strategy around your products, customers and commercial priorities.
@@ -150,7 +150,7 @@ export const EcommerceSeoPage: React.FC<EcommerceSeoPageProps> = ({
                 onClick={onOpenEstimator}
                 className="px-6 py-3 rounded-xl bg-gradient-to-r from-[#0866FF] to-[#2563EB] hover:from-[#2563EB] hover:to-[#38BDF8] text-white text-xs sm:text-sm font-semibold inline-flex items-center gap-2 cursor-pointer shadow-lg shadow-[#0866FF]/25"
               >
-                <span>Request an eCommerce SEO Quote</span>
+                <span>Request an E-commerce SEO Quote</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
               <a
@@ -169,13 +169,13 @@ export const EcommerceSeoPage: React.FC<EcommerceSeoPageProps> = ({
                 <div className="w-full h-64 sm:h-72 lg:h-[310px] rounded-2xl bg-gradient-to-br from-[#0866FF]/20 to-[#060A17] flex flex-col items-center justify-center p-6 text-center space-y-2">
                   <ShoppingBag className="w-10 h-10 text-[#38BDF8]" />
                   <span className="text-sm font-bold text-white font-['Outfit']">
-                    eCommerce SEO Gold Coast
+                    E-commerce SEO Gold Coast
                   </span>
                 </div>
               ) : (
                 <img
                   src="/src/assets/images/futuristic_ecommerce_metaverse_1794400722619.jpg"
-                  alt="eCommerce SEO Gold Coast That Helps Customers Find Your Products"
+                  alt="E-commerce SEO Gold Coast That Helps Customers Find Your Products"
                   referrerPolicy="no-referrer"
                   onError={() => setHeroImgFailed(true)}
                   className="w-full h-64 sm:h-72 lg:h-[310px] object-cover rounded-2xl"
@@ -183,7 +183,7 @@ export const EcommerceSeoPage: React.FC<EcommerceSeoPageProps> = ({
               )}
               <div className="px-3 py-1.5 flex items-center justify-between text-xs text-[#8E9EB5]">
                 <span className="font-semibold text-white font-['Outfit']">
-                  eCommerce SEO Gold Coast | Chine Digital
+                  E-commerce SEO Gold Coast | Chine Digital
                 </span>
                 <span className="tabular-nums text-[#38BDF8] font-mono">
                   Shopify · WooCommerce · Custom · Since 2017
@@ -200,15 +200,15 @@ export const EcommerceSeoPage: React.FC<EcommerceSeoPageProps> = ({
           <div className="lg:col-span-7 space-y-4 lg:pr-8 lg:border-r lg:border-white/10">
             <div className="nexus-pill">
               <ShoppingBag className="w-3.5 h-3.5 text-[#38BDF8]" />
-              <span>Commercial eCommerce Focus</span>
+              <span>Commercial E-commerce Focus</span>
             </div>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-white font-['Outfit'] tracking-tight">
-              eCommerce SEO Services for Gold Coast Online Stores
+              E-commerce SEO Services for Gold Coast Online Stores
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-12 gap-6 items-start">
               <div className="sm:col-span-7 space-y-3 text-xs sm:text-sm text-[#8E9EB5] leading-relaxed">
                 <p>
-                  eCommerce SEO improves how an online store’s products, categories and supporting content appear in organic search. It combines keyword research, technical improvements, useful product information and clear website navigation to help potential customers discover what you sell.
+                  E-commerce SEO improves how an online store’s products, categories and supporting content appear in organic search. It combines keyword research, technical improvements, useful product information and clear website navigation to help potential customers discover what you sell.
                 </p>
                 <p>
                   For your business, that means looking beyond isolated keyword positions. Your store needs to reach suitable shoppers, answer their questions and make buying straightforward.
@@ -222,7 +222,7 @@ export const EcommerceSeoPage: React.FC<EcommerceSeoPageProps> = ({
                 ) : (
                   <img
                     src={serviceEcommercePlatformImg}
-                    alt="eCommerce SEO Services for Gold Coast Online Stores"
+                    alt="E-commerce SEO Services for Gold Coast Online Stores"
                     referrerPolicy="no-referrer"
                     onError={() => setStoreImgFailed(true)}
                     className="w-full h-40 sm:h-48 object-cover rounded-xl"
@@ -282,7 +282,7 @@ export const EcommerceSeoPage: React.FC<EcommerceSeoPageProps> = ({
               <span>Comprehensive Store Optimisation</span>
             </div>
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white font-['Outfit'] tracking-tight">
-              What Our eCommerce SEO Services Include
+              What Our E-commerce SEO Services Include
             </h2>
             <div className="nexus-title-line !mx-0" />
           </div>
@@ -295,7 +295,7 @@ export const EcommerceSeoPage: React.FC<EcommerceSeoPageProps> = ({
               ) : (
                 <img
                   src={ecommerceFunnelImg}
-                  alt="eCommerce SEO Search Discovery to Conversion Funnel"
+                  alt="E-commerce SEO Search Discovery to Conversion Funnel"
                   referrerPolicy="no-referrer"
                   onError={() => setFunnelImgFailed(true)}
                   className="w-full h-52 sm:h-60 object-cover rounded-2xl"
@@ -431,7 +431,7 @@ export const EcommerceSeoPage: React.FC<EcommerceSeoPageProps> = ({
               Where included in your project, we review product structured data and Google Merchant Centre setup or feed issues. Prices, availability and product identifiers should accurately reflect your catalogue.
             </p>
             <p className="text-xs sm:text-sm text-[#8E9EB5] leading-relaxed">
-              Our approach is informed by Google’s eCommerce SEO guidance, including its recommendations for sharing product data and organising store content. Eligibility does not guarantee enhanced search appearances.
+              Our approach is informed by Google’s E-commerce SEO guidance, including its recommendations for sharing product data and organising store content. Eligibility does not guarantee enhanced search appearances.
             </p>
           </div>
 
@@ -469,7 +469,7 @@ export const EcommerceSeoPage: React.FC<EcommerceSeoPageProps> = ({
                 <span>Platform-Specific Expertise</span>
               </div>
               <h2 className="text-2xl sm:text-3xl font-extrabold text-white font-['Outfit'] tracking-tight">
-                Shopify, WooCommerce and Custom eCommerce SEO
+                Shopify, WooCommerce and Custom E-commerce SEO
               </h2>
               <div className="nexus-title-line !mx-0" />
             </div>
@@ -482,7 +482,7 @@ export const EcommerceSeoPage: React.FC<EcommerceSeoPageProps> = ({
                 ) : (
                   <img
                     src={ecommercePlatformsImg}
-                    alt="Shopify, WooCommerce and Custom eCommerce Storefront SEO Architecture"
+                    alt="Shopify, WooCommerce and Custom E-commerce Storefront SEO Architecture"
                     referrerPolicy="no-referrer"
                     onError={() => setPlatImgFailed(true)}
                     className="w-full h-52 sm:h-60 object-cover rounded-2xl"
@@ -548,7 +548,7 @@ export const EcommerceSeoPage: React.FC<EcommerceSeoPageProps> = ({
             <div className="p-6 rounded-2xl bg-[#060A17]/70 border border-white/10 flex flex-col justify-between space-y-4">
               <div className="space-y-2.5">
                 <h3 className="text-lg font-bold text-white font-['Outfit']">
-                  Custom eCommerce SEO
+                  Custom E-commerce SEO
                 </h3>
                 <p className="text-xs sm:text-sm text-[#8E9EB5] leading-relaxed">
                   Custom stores offer flexibility, but search accessibility needs deliberate planning.
@@ -560,7 +560,7 @@ export const EcommerceSeoPage: React.FC<EcommerceSeoPageProps> = ({
                     onClick={() => onNavigate('custom-ecommerce-development')}
                     className={inlineLinkClass}
                   >
-                    custom eCommerce development
+                    custom E-commerce development
                   </button>{' '}
                   expertise supports discussions around navigation, rendered content, product data and integrations. For businesses planning a new store,{' '}
                   <button
@@ -568,7 +568,7 @@ export const EcommerceSeoPage: React.FC<EcommerceSeoPageProps> = ({
                     onClick={() => onNavigate('ecommerce-website-design')}
                     className={inlineLinkClass}
                   >
-                    eCommerce website design
+                    E-commerce website design
                   </button>{' '}
                   and SEO can be considered together from the beginning.
                 </p>
@@ -578,7 +578,7 @@ export const EcommerceSeoPage: React.FC<EcommerceSeoPageProps> = ({
                 onClick={() => onNavigate('custom-ecommerce-development')}
                 className="text-xs sm:text-sm font-semibold text-[#38BDF8] hover:underline inline-flex items-center gap-1.5 cursor-pointer pt-3 border-t border-white/10"
               >
-                <span>Explore Custom eCommerce</span>
+                <span>Explore Custom E-commerce</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
             </div>
@@ -643,7 +643,7 @@ export const EcommerceSeoPage: React.FC<EcommerceSeoPageProps> = ({
                 ) : (
                   <img
                     src={ecommerceAiDiscoveryImg}
-                    alt="AI Search Discoverability and Australia-Wide eCommerce Reach"
+                    alt="AI Search Discoverability and Australia-Wide E-commerce Reach"
                     referrerPolicy="no-referrer"
                     onError={() => setAiImgFailed(true)}
                     className="w-full h-52 sm:h-60 object-cover rounded-2xl"
@@ -673,7 +673,7 @@ export const EcommerceSeoPage: React.FC<EcommerceSeoPageProps> = ({
                   >
                     local SEO services
                   </button>{' '}
-                  can complement an eCommerce campaign where relevant.
+                  can complement an E-commerce campaign where relevant.
                 </p>
                 <p>
                   We avoid adding suburb names to every product page. Local information should help customers make a decision.
@@ -704,7 +704,7 @@ export const EcommerceSeoPage: React.FC<EcommerceSeoPageProps> = ({
                 <span>Structured Delivery</span>
               </div>
               <h2 className="text-2xl sm:text-3xl font-extrabold text-white font-['Outfit'] tracking-tight">
-                Our eCommerce SEO Process
+                Our E-commerce SEO Process
               </h2>
               <div className="nexus-title-line !mx-0" />
             </div>
@@ -852,7 +852,7 @@ export const EcommerceSeoPage: React.FC<EcommerceSeoPageProps> = ({
           </div>
 
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white font-['Outfit'] tracking-tight">
-            Discuss Your eCommerce SEO With Chine Digital
+            Discuss Your E-commerce SEO With Chine Digital
           </h2>
           <p className="text-base sm:text-lg font-semibold text-[#38BDF8] font-['Outfit']">
             Give your online store a clearer direction for search visibility and customer growth.
@@ -885,7 +885,7 @@ export const EcommerceSeoPage: React.FC<EcommerceSeoPageProps> = ({
               onClick={onOpenEstimator}
               className="px-6 py-3 rounded-xl bg-gradient-to-r from-[#0866FF] to-[#2563EB] hover:from-[#2563EB] hover:to-[#38BDF8] text-white text-xs sm:text-sm font-semibold inline-flex items-center gap-2 cursor-pointer shadow-lg shadow-[#0866FF]/30"
             >
-              <span>Request Your eCommerce SEO Quote</span>
+              <span>Request Your E-commerce SEO Quote</span>
               <ArrowRight className="w-4 h-4" />
             </button>
             <button

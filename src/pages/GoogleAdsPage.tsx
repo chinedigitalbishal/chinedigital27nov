@@ -84,7 +84,7 @@ export const GoogleAdsPage: React.FC<GoogleAdsPageProps> = ({
       icon: Sparkles,
     },
     {
-      title: 'Google Shopping Ads for eCommerce',
+      title: 'Google Shopping Ads for E-commerce',
       desc: (
         <>
           For online stores, Shopping ads show your products with an image, price and store name directly in search results. We optimise your product feed and connect it with your{' '}
@@ -93,7 +93,7 @@ export const GoogleAdsPage: React.FC<GoogleAdsPageProps> = ({
             onClick={() => onNavigate('ecommerce-website-design')}
             className={inlineLinkClass}
           >
-            eCommerce website design
+            E-commerce website design
           </button>
           , Shopify store or WooCommerce site.
         </>
@@ -173,7 +173,7 @@ export const GoogleAdsPage: React.FC<GoogleAdsPageProps> = ({
     'Healthcare and fitness providers driving bookings',
     'Restaurants and tourism operators reaching locals and visitors',
     'Real estate agencies generating appraisal and buyer leads',
-    'Retail and eCommerce stores selling online',
+    'Retail and E-commerce stores selling online',
   ];
 
   const suburbs = [
@@ -775,7 +775,7 @@ export const GoogleAdsPage: React.FC<GoogleAdsPageProps> = ({
                     onClick={() => onNavigate('service-ecommerce')}
                     className={inlineLinkClass}
                   >
-                    eCommerce
+                    E-commerce
                   </button>
                   , custom software and mobile apps
                 </p>

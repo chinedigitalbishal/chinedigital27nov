@@ -134,7 +134,7 @@ export const IndustriesWeServicePage: React.FC<
               name: 'What industries does Chine Digital work with on the Gold Coast?',
               acceptedAnswer: {
                 '@type': 'Answer',
-                text: 'We work with tradies, construction companies, cleaning businesses, healthcare clinics, restaurants and cafés, real estate agencies, retailers and eCommerce stores, gyms and fitness studios, tourism operators and removalists. We also help professional services firms, manufacturers, startups and other small to medium businesses across the Gold Coast and Australia.',
+                text: 'We work with tradies, construction companies, cleaning businesses, healthcare clinics, restaurants and cafés, real estate agencies, retailers and E-commerce stores, gyms and fitness studios, tourism operators and removalists. We also help professional services firms, manufacturers, startups and other small to medium businesses across the Gold Coast and Australia.',
               },
             },
             {
@@ -190,7 +190,7 @@ export const IndustriesWeServicePage: React.FC<
               name: 'How much does an industry-specific website cost?',
               acceptedAnswer: {
                 '@type': 'Answer',
-                text: 'It depends on the number of pages, features such as online booking or eCommerce, integrations and the level of SEO you need. A small business website costs far less than a custom web application. Request a quote and we will give you a clear price based on your requirements.',
+                text: 'It depends on the number of pages, features such as online booking or E-commerce, integrations and the level of SEO you need. A small business website costs far less than a custom web application. Request a quote and we will give you a clear price based on your requirements.',
               },
             },
           ],
@@ -417,7 +417,7 @@ export const IndustriesWeServicePage: React.FC<
     {
       number: '07',
       icon: ShoppingBag,
-      title: 'Retail and eCommerce Websites',
+      title: 'Retail and E-commerce Websites',
       exploreLabel: 'Explore retail websites',
       route: 'industries-retail',
       content: (
@@ -428,7 +428,7 @@ export const IndustriesWeServicePage: React.FC<
             onClick={() => onNavigate('ecommerce-website-design')}
             className={inlineLinkClass}
           >
-            eCommerce website design
+            E-commerce website design
           </button>
           ,{' '}
           <button
@@ -444,7 +444,7 @@ export const IndustriesWeServicePage: React.FC<
             onClick={() => onNavigate('custom-ecommerce-development')}
             className={inlineLinkClass}
           >
-            custom eCommerce development
+            custom E-commerce development
           </button>{' '}
           and{' '}
           <button
@@ -452,7 +452,7 @@ export const IndustriesWeServicePage: React.FC<
             onClick={() => onNavigate('ecommerce-seo')}
             className={inlineLinkClass}
           >
-            eCommerce SEO
+            E-commerce SEO
           </button>{' '}
           services help your products get found and bought.
         </>
@@ -743,7 +743,7 @@ export const IndustriesWeServicePage: React.FC<
             onClick={() => onNavigate('ecommerce-website-design')}
             className={inlineLinkClass}
           >
-            eCommerce
+            E-commerce
           </button>
           ,{' '}
           <button
@@ -785,7 +785,7 @@ export const IndustriesWeServicePage: React.FC<
   const faqs: { q: string; a: React.ReactNode }[] = [
     {
       q: 'What industries does Chine Digital work with on the Gold Coast?',
-      a: 'We work with tradies, construction companies, cleaning businesses, healthcare clinics, restaurants and cafés, real estate agencies, retailers and eCommerce stores, gyms and fitness studios, tourism operators and removalists. We also help professional services firms, manufacturers, startups and other small to medium businesses across the Gold Coast and Australia.',
+      a: 'We work with tradies, construction companies, cleaning businesses, healthcare clinics, restaurants and cafés, real estate agencies, retailers and E-commerce stores, gyms and fitness studios, tourism operators and removalists. We also help professional services firms, manufacturers, startups and other small to medium businesses across the Gold Coast and Australia.',
     },
     {
       q: 'Do you only work with Gold Coast businesses?',
@@ -827,7 +827,7 @@ export const IndustriesWeServicePage: React.FC<
       q: 'How much does an industry-specific website cost?',
       a: (
         <>
-          It depends on the number of pages, features such as online booking or eCommerce, integrations and the level of SEO you need. A small business website costs far less than a custom web application.{' '}
+          It depends on the number of pages, features such as online booking or E-commerce, integrations and the level of SEO you need. A small business website costs far less than a custom web application.{' '}
           <button
             type="button"
             onClick={onOpenEstimator}

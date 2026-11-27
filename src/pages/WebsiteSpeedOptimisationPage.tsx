@@ -216,7 +216,7 @@ export const WebsiteSpeedOptimisationPage: React.FC<
     {
       number: '04',
       icon: Code2,
-      titleWhite: 'WordPress, eCommerce and ',
+      titleWhite: 'WordPress, E-commerce and ',
       titleAccent: 'Custom Websites',
       paragraphs: [
         'Our approach suits the platform and access available. For WordPress, this may involve theme, plugin and database reviews. For custom websites, we investigate frontend assets and application behaviour. Online stores require particular care around product selection, checkout and payment integrations.',

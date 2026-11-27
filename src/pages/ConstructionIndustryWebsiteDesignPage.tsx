@@ -625,7 +625,7 @@ export const ConstructionIndustryWebsiteDesignPage: React.FC<
     {
       num: '02',
       title: 'One team for everything digital:',
-      desc: 'custom web design and development, SEO, AEO and GEO, digital marketing, AI automation, eCommerce, software and mobile apps, all under one roof.',
+      desc: 'custom web design and development, SEO, AEO and GEO, digital marketing, AI automation, E-commerce, software and mobile apps, all under one roof.',
     },
     {
       num: '03',
@@ -1146,7 +1146,7 @@ export const ConstructionIndustryWebsiteDesignPage: React.FC<
                 onClick={() => onNavigate('ecommerce-website-design')}
                 className={inlineLinkClass}
               >
-                eCommerce website design
+                E-commerce website design
               </button>{' '}
               and{' '}
               <button

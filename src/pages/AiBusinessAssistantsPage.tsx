@@ -300,7 +300,7 @@ export const AiBusinessAssistantsPage: React.FC<
       titleWhite: 'Assist Online ',
       titleAccent: 'Shoppers',
       paragraphs: [
-        'For eCommerce businesses, an assistant can help explain product details, published delivery information and returns processes.',
+        'For E-commerce businesses, an assistant can help explain product details, published delivery information and returns processes.',
         'Access to order information requires a suitable integration and appropriate customer verification. Live stock, pricing or order status should come from the relevant system rather than an assumption.',
         <>
           Our{' '}
@@ -309,7 +309,7 @@ export const AiBusinessAssistantsPage: React.FC<
             onClick={() => onNavigate('custom-ecommerce-development')}
             className={inlineLinkClass}
           >
-            eCommerce website development
+            E-commerce website development
           </button>{' '}
           services can support the website experience around these interactions,
           making it easier for customers to find information and complete their
@@ -388,7 +388,7 @@ export const AiBusinessAssistantsPage: React.FC<
       id: 'retail',
       icon: ShoppingBag,
       titleWhite: 'Retail and ',
-      titleAccent: 'eCommerce',
+      titleAccent: 'E-commerce',
       paragraphs: [
         'Retail assistants can support product discovery and answer questions based on approved product descriptions.',
         'A useful starting scope might cover product categories, published delivery information and routes to customer support. More detailed account or order assistance can be considered once integration and verification requirements are understood.',
@@ -1239,7 +1239,7 @@ export const AiBusinessAssistantsPage: React.FC<
               <div className="space-y-3.5 text-sm sm:text-base text-[#CBD5E1] leading-relaxed">
                 <p>
                   Chine Digital combines custom web design and development with
-                  AI automation, eCommerce, software and mobile app development.
+                  AI automation, E-commerce, software and mobile app development.
                 </p>
                 <p>
                   Our{' '}

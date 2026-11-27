@@ -406,7 +406,7 @@ export const WebApplicationDevelopmentPage: React.FC<
       num: '09',
       icon: ShoppingBag,
       fullTitle:
-        '9. eCommerce Web Applications and Custom Business Integrations',
+        '9. E-commerce Web Applications and Custom Business Integrations',
       content: (
         <div className="space-y-3 text-xs sm:text-sm text-[#8E9EB5] leading-relaxed">
           <p>
@@ -416,9 +416,9 @@ export const WebApplicationDevelopmentPage: React.FC<
             pricing, inventory workflows and connections to external systems.
           </p>
           <p>
-            A web application can extend an existing eCommerce platform or
+            A web application can extend an existing E-commerce platform or
             provide functionality for a more specialised online business model.
-            Chine Digital combines eCommerce knowledge with software development
+            Chine Digital combines E-commerce knowledge with software development
             capabilities to help businesses explore these requirements.
           </p>
           <p>
@@ -428,7 +428,7 @@ export const WebApplicationDevelopmentPage: React.FC<
               onClick={() => onNavigate('custom-ecommerce-development')}
               className={inlineLinkClass}
             >
-              custom eCommerce development services
+              custom E-commerce development services
             </button>
             .
           </p>
@@ -587,9 +587,9 @@ export const WebApplicationDevelopmentPage: React.FC<
     {
       num: '04',
       icon: ShoppingBag,
-      title: 'Retail and eCommerce Businesses',
+      title: 'Retail and E-commerce Businesses',
       paragraphs: [
-        'Retailers and online businesses may benefit from custom ordering tools, inventory-related workflows, reporting dashboards and integrations with existing eCommerce platforms.',
+        'Retailers and online businesses may benefit from custom ordering tools, inventory-related workflows, reporting dashboards and integrations with existing E-commerce platforms.',
       ],
     },
     {
@@ -662,7 +662,7 @@ export const WebApplicationDevelopmentPage: React.FC<
       icon: Cpu,
       title: 'Connected Digital Services',
       paragraphs: [
-        'Chine Digital offers more than web application development. Our services also include custom website design, eCommerce development, SEO, AEO, GEO, digital marketing, AI automation and mobile application development. This broader perspective can be valuable when a new application needs to connect with an existing website, business systems or future digital initiatives.',
+        'Chine Digital offers more than web application development. Our services also include custom website design, E-commerce development, SEO, AEO, GEO, digital marketing, AI automation and mobile application development. This broader perspective can be valuable when a new application needs to connect with an existing website, business systems or future digital initiatives.',
       ],
     },
     {
@@ -1914,7 +1914,7 @@ export const WebApplicationDevelopmentPage: React.FC<
             clearly and consider how the application will be used after launch.
             Chine Digital is a Gold Coast-based digital agency established in
             2017, providing website development, custom software solutions,
-            eCommerce development, SEO, digital marketing and AI-related
+            E-commerce development, SEO, digital marketing and AI-related
             services. Our approach brings these connected areas of digital
             technology together.
           </p>

@@ -265,7 +265,7 @@ export const CrmSoftwareDevelopmentPage: React.FC<
     },
     {
       num: '04',
-      title: 'Retail and Ecommerce CRM Solutions',
+      title: 'Retail and E-commerce CRM Solutions',
       paragraphs: [
         'Retail businesses may require customer support records, enquiry management, order-related communications and integration with ecommerce operations.',
         'A connected CRM can help authorised staff access relevant information more efficiently.',
@@ -733,7 +733,7 @@ export const CrmSoftwareDevelopmentPage: React.FC<
         </div>
       </section>
 
-      {/* BAND 4: Connect Your CRM with Website, Marketing and eCommerce */}
+      {/* BAND 4: Connect Your CRM with Website, Marketing and E-commerce */}
       <section className="relative max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="nexus-card p-6 sm:p-10 rounded-3xl space-y-6">
           <div className="space-y-3 max-w-4xl">
@@ -800,7 +800,7 @@ export const CrmSoftwareDevelopmentPage: React.FC<
             <div className="p-6 rounded-2xl bg-[#060A17]/75 border border-white/10 space-y-2.5">
               <div className="text-xs font-mono font-bold text-[#38BDF8]">03</div>
               <h3 className="text-base sm:text-lg font-bold text-white font-['Outfit']">
-                Ecommerce and CRM Integration
+                E-commerce and CRM Integration
               </h3>
               <div className="space-y-2 text-sm text-[#8E9EB5] leading-relaxed">
                 <p>

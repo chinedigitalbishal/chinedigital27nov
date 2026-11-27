@@ -132,7 +132,7 @@ export const FitnessIndustryWebsiteDesignPage: React.FC<
               name: 'How long does it take to build a gym or studio website?',
               acceptedAnswer: {
                 '@type': 'Answer',
-                text: "Timeframes depend on the number of pages, integrations and how quickly content and feedback come through. A simple site is quicker than one with memberships, custom features or eCommerce. We'll give you a realistic timeline with your quote.",
+                text: "Timeframes depend on the number of pages, integrations and how quickly content and feedback come through. A simple site is quicker than one with memberships, custom features or E-commerce. We'll give you a realistic timeline with your quote.",
               },
             },
             {
@@ -334,7 +334,7 @@ export const FitnessIndustryWebsiteDesignPage: React.FC<
             onClick={() => onNavigate('ecommerce-website-design')}
             className={inlineLinkClass}
           >
-            eCommerce website design
+            E-commerce website design
           </button>
           . We build on{' '}
           <button
@@ -350,7 +350,7 @@ export const FitnessIndustryWebsiteDesignPage: React.FC<
             onClick={() => onNavigate('custom-ecommerce-development')}
             className={inlineLinkClass}
           >
-            custom eCommerce solutions
+            custom E-commerce solutions
           </button>{' '}
           for more complex needs, backed by{' '}
           <button
@@ -358,7 +358,7 @@ export const FitnessIndustryWebsiteDesignPage: React.FC<
             onClick={() => onNavigate('ecommerce-seo')}
             className={inlineLinkClass}
           >
-            eCommerce SEO
+            E-commerce SEO
           </button>{' '}
           so your products can be found.
         </>
@@ -587,7 +587,7 @@ export const FitnessIndustryWebsiteDesignPage: React.FC<
     },
     {
       q: 'How long does it take to build a gym or studio website?',
-      a: "Timeframes depend on the number of pages, integrations and how quickly content and feedback come through. A simple site is quicker than one with memberships, custom features or eCommerce. We'll give you a realistic timeline with your quote.",
+      a: "Timeframes depend on the number of pages, integrations and how quickly content and feedback come through. A simple site is quicker than one with memberships, custom features or E-commerce. We'll give you a realistic timeline with your quote.",
     },
     {
       q: 'Can you connect my existing booking or membership software?',

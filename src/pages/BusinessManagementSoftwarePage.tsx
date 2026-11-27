@@ -184,7 +184,7 @@ export const BusinessManagementSoftwarePage: React.FC<
     },
     {
       num: '07',
-      title: 'Inventory, Orders and eCommerce',
+      title: 'Inventory, Orders and E-commerce',
       body: (
         <>
           Track stock across locations and keep orders in sync. If you sell online, your system can connect to a{' '}
@@ -193,7 +193,7 @@ export const BusinessManagementSoftwarePage: React.FC<
             onClick={() => onNavigate('custom-ecommerce-development')}
             className={inlineLinkClass}
           >
-            custom eCommerce
+            custom E-commerce
           </button>{' '}
           or{' '}
           <button

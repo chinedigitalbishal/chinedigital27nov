@@ -320,7 +320,7 @@ export const CustomSoftwareDevelopmentPage: React.FC<
       q: 'Can custom software connect to the tools we already use?',
       a: (
         <>
-          In most cases, yes. If a platform offers an API, we can usually connect it to your custom software or to your other systems. Common examples include accounting, payments, CRM, eCommerce, booking and email marketing platforms. Learn more about our{' '}
+          In most cases, yes. If a platform offers an API, we can usually connect it to your custom software or to your other systems. Common examples include accounting, payments, CRM, E-commerce, booking and email marketing platforms. Learn more about our{' '}
           <button
             type="button"
             onClick={() => onNavigate('api-integration')}
@@ -598,7 +598,7 @@ export const CustomSoftwareDevelopmentPage: React.FC<
               API and System Integration
             </h3>
             <p className="text-sm text-[#8E9EB5] leading-relaxed">
-              We connect your accounting, payments, CRM, eCommerce, email marketing and booking platforms so data moves between them automatically. Our{' '}
+              We connect your accounting, payments, CRM, E-commerce, email marketing and booking platforms so data moves between them automatically. Our{' '}
               <button
                 type="button"
                 onClick={() => onNavigate('api-integration')}
@@ -717,11 +717,11 @@ export const CustomSoftwareDevelopmentPage: React.FC<
             </p>
           </div>
 
-          {/* 08 Custom eCommerce Development */}
+          {/* 08 Custom E-commerce Development */}
           <div className="nexus-card p-6 rounded-3xl space-y-3">
             <div className="text-xs font-mono font-bold text-[#38BDF8] tabular-nums">08</div>
             <h3 className="text-lg font-bold text-white font-['Outfit']">
-              Custom eCommerce Development
+              Custom E-commerce Development
             </h3>
             <p className="text-sm text-[#8E9EB5] leading-relaxed">
               Sometimes a standard online store can&apos;t handle your pricing rules, product options or trade accounts. When that happens, we build{' '}
@@ -730,7 +730,7 @@ export const CustomSoftwareDevelopmentPage: React.FC<
                 onClick={() => onNavigate('custom-ecommerce-development')}
                 className={inlineLinkClass}
               >
-                custom eCommerce
+                custom E-commerce
               </button>{' '}
               functionality or extend{' '}
               <button
@@ -1196,7 +1196,7 @@ export const CustomSoftwareDevelopmentPage: React.FC<
                     onClick={() => onNavigate('ecommerce-website-design')}
                     className={inlineLinkClass}
                   >
-                    eCommerce website design
+                    E-commerce website design
                   </button>
                 </div>
               </div>

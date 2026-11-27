@@ -57,7 +57,7 @@ export const WebsiteRedesignPage: React.FC<WebsiteRedesignPageProps> = ({
             'Website Redesign Gold Coast',
             'Website Refresh Gold Coast',
             'SEO Website Migration Gold Coast',
-            'eCommerce Website Redesign Gold Coast',
+            'E-commerce Website Redesign Gold Coast',
             'Custom Website Redesign Australia',
           ],
           serviceType: 'Website Redesign, SEO Migration & Business Integrations',
@@ -275,7 +275,7 @@ export const WebsiteRedesignPage: React.FC<WebsiteRedesignPageProps> = ({
             onClick={() => onNavigate('ecommerce-website-design')}
             className={inlineLinkClass}
           >
-            eCommerce website design services
+            E-commerce website design services
           </button>{' '}
           can address product navigation, category structure, mobile layouts and
           checkout usability. We work with{' '}
@@ -292,7 +292,7 @@ export const WebsiteRedesignPage: React.FC<WebsiteRedesignPageProps> = ({
             onClick={() => onNavigate('custom-ecommerce-development')}
             className={inlineLinkClass}
           >
-            custom eCommerce solutions
+            custom E-commerce solutions
           </button>
           .
         </>,
@@ -904,7 +904,7 @@ export const WebsiteRedesignPage: React.FC<WebsiteRedesignPageProps> = ({
               className="text-3xl sm:text-4xl font-bold leading-tight"
               style={{ textWrap: 'balance' }}
             >
-              <span className="text-white">eCommerce Redesign and </span>
+              <span className="text-white">E-commerce Redesign and </span>
               <span className="text-[#38BDF8]">Business Integrations</span>
             </h2>
             <div className="h-[3px] w-16 mx-auto rounded-full bg-[#38BDF8]" />
@@ -915,7 +915,7 @@ export const WebsiteRedesignPage: React.FC<WebsiteRedesignPageProps> = ({
               {!ecomImgFailed ? (
                 <img
                   src={ecommerceIntegrationsImg}
-                  alt="eCommerce online store checkout redesign and connected CRM automation dashboard"
+                  alt="E-commerce online store checkout redesign and connected CRM automation dashboard"
                   loading="lazy"
                   referrerPolicy="no-referrer"
                   onError={() => setEcomImgFailed(true)}
@@ -925,7 +925,7 @@ export const WebsiteRedesignPage: React.FC<WebsiteRedesignPageProps> = ({
                 <div className="w-full aspect-[16/9] rounded-2xl bg-[#090E20] flex flex-col items-center justify-center gap-3">
                   <ShoppingBag className="w-12 h-12 text-[#38BDF8]" />
                   <span className="text-sm font-semibold text-white">
-                    eCommerce Redesign &amp; Business Integrations
+                    E-commerce Redesign &amp; Business Integrations
                   </span>
                 </div>
               )}
@@ -1066,7 +1066,7 @@ export const WebsiteRedesignPage: React.FC<WebsiteRedesignPageProps> = ({
 
             <p className="text-sm sm:text-base text-[#A8B3C7] leading-relaxed max-w-4xl mx-auto">
               You can discuss immediate website improvements alongside future
-              requirements, including eCommerce, automation, custom software and
+              requirements, including E-commerce, automation, custom software and
               mobile applications.
             </p>
 

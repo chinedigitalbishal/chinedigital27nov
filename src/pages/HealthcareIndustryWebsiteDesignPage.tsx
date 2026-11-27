@@ -147,7 +147,7 @@ export const HealthcareIndustryWebsiteDesignPage: React.FC<
               name: 'How much does healthcare website design cost on the Gold Coast?',
               acceptedAnswer: {
                 '@type': 'Answer',
-                text: "The cost depends on the number of pages, practitioners and locations, plus features such as online booking, integrations, patient portals or eCommerce. A single-practitioner site needs far less work than a multi-location clinic. We provide a clear written quote after a short discovery chat, so you know what's included. Request a quote.",
+                text: "The cost depends on the number of pages, practitioners and locations, plus features such as online booking, integrations, patient portals or E-commerce. A single-practitioner site needs far less work than a multi-location clinic. We provide a clear written quote after a short discovery chat, so you know what's included. Request a quote.",
               },
             },
             {
@@ -736,7 +736,7 @@ export const HealthcareIndustryWebsiteDesignPage: React.FC<
       q: 'How much does healthcare website design cost on the Gold Coast?',
       a: (
         <>
-          The cost depends on the number of pages, practitioners and locations, plus features such as online booking, integrations, patient portals or eCommerce. A single-practitioner site needs far less work than a multi-location clinic. We provide a clear written quote after a short discovery chat, so you know what&apos;s included.{' '}
+          The cost depends on the number of pages, practitioners and locations, plus features such as online booking, integrations, patient portals or E-commerce. A single-practitioner site needs far less work than a multi-location clinic. We provide a clear written quote after a short discovery chat, so you know what&apos;s included.{' '}
           <button
             type="button"
             onClick={() => onNavigate('contact')}
@@ -1297,7 +1297,7 @@ export const HealthcareIndustryWebsiteDesignPage: React.FC<
                   onClick={() => onNavigate('ecommerce-website-design')}
                   className={inlineLinkClass}
                 >
-                  eCommerce website design
+                  E-commerce website design
                 </button>
                 ,{' '}
                 <button
@@ -1313,7 +1313,7 @@ export const HealthcareIndustryWebsiteDesignPage: React.FC<
                   onClick={() => onNavigate('custom-ecommerce-development')}
                   className={inlineLinkClass}
                 >
-                  custom eCommerce development
+                  custom E-commerce development
                 </button>
                 , backed by{' '}
                 <button
@@ -1321,7 +1321,7 @@ export const HealthcareIndustryWebsiteDesignPage: React.FC<
                   onClick={() => onNavigate('ecommerce-seo')}
                   className={inlineLinkClass}
                 >
-                  eCommerce SEO
+                  E-commerce SEO
                 </button>
                 . Product pages are planned with the{' '}
                 <a

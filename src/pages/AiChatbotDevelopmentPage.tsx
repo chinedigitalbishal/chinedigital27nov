@@ -67,7 +67,7 @@ export const AiChatbotDevelopmentPage: React.FC<
             'AI chatbot development Gold',
             'Custom AI Chatbot Solutions Gold Coast',
             'Website Chatbot Development Gold Coast',
-            'eCommerce Chatbot Solutions Australia',
+            'E-commerce Chatbot Solutions Australia',
           ],
           serviceType: 'Custom AI Chatbot Development & Integration',
           url: 'https://chinedigital.com.au/ai-chatbot-development/',
@@ -607,7 +607,7 @@ export const AiChatbotDevelopmentPage: React.FC<
                   {!integrationsImgFailed ? (
                     <img
                       src={integrationsHubImg}
-                      alt="Gold Coast agency developers planning Website Chat, eCommerce Store and CRM API integration architecture"
+                      alt="Gold Coast agency developers planning Website Chat, E-commerce Store and CRM API integration architecture"
                       onError={() => setIntegrationsImgFailed(true)}
                       className="w-full aspect-[16/10] object-cover rounded-2xl"
                     />
@@ -619,7 +619,7 @@ export const AiChatbotDevelopmentPage: React.FC<
 
                   <div className="mt-2.5 px-4 py-2.5 rounded-2xl bg-[#070E1F]/90 border border-white/10 flex flex-wrap items-center justify-between gap-2 text-xs">
                     <span className="font-semibold text-white font-['Space_Grotesk']">
-                      Website Chat · eCommerce Store · CRM API Integration
+                      Website Chat · E-commerce Store · CRM API Integration
                     </span>
                     <span className="text-[#38BDF8] font-mono">
                       Gold Coast Team
@@ -636,7 +636,7 @@ export const AiChatbotDevelopmentPage: React.FC<
                 </div>
 
                 <h3 className="text-xl sm:text-2xl font-extrabold font-['Space_Grotesk'] leading-snug">
-                  <span className="text-white">eCommerce Chatbot </span>
+                  <span className="text-white">E-commerce Chatbot </span>
                   <span className="text-[#38BDF8]">Solutions</span>
                 </h3>
 
@@ -653,7 +653,7 @@ export const AiChatbotDevelopmentPage: React.FC<
                       onClick={() => onNavigate('custom-ecommerce-development')}
                       className={inlineLinkClass}
                     >
-                      eCommerce website
+                      E-commerce website
                     </button>
                     . Access to live stock, order status or customer accounts
                     requires suitable integrations and access controls; these
@@ -958,7 +958,7 @@ export const AiChatbotDevelopmentPage: React.FC<
                 <p>
                   Established in 2017, Chine Digital brings together custom web
                   design and development, SEO, digital marketing, AI automation,
-                  eCommerce, software and mobile app development.
+                  E-commerce, software and mobile app development.
                 </p>
                 <p>
                   This breadth helps us consider how your chatbot fits the

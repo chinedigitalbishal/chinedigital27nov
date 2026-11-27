@@ -114,10 +114,10 @@ export const ApiIntegrationPage: React.FC<
       ],
     },
     {
-      title: '3. eCommerce and Online Store API Integration',
+      title: '3. E-commerce and Online Store API Integration',
       paragraphs: [
-        'Online businesses often need their eCommerce platforms to communicate with inventory systems, fulfilment providers, payment gateways and customer management software.',
-        'We provide integration development for compatible eCommerce systems, including Shopify, WooCommerce and custom-built online stores.',
+        'Online businesses often need their E-commerce platforms to communicate with inventory systems, fulfilment providers, payment gateways and customer management software.',
+        'We provide integration development for compatible E-commerce systems, including Shopify, WooCommerce and custom-built online stores.',
         'Examples of integration requirements include:',
       ],
       bullets: [
@@ -144,7 +144,7 @@ export const ApiIntegrationPage: React.FC<
             onClick={() => onNavigate('custom-ecommerce-development')}
             className={inlineLinkClass}
           >
-            custom eCommerce development
+            custom E-commerce development
           </button>
           .
         </React.Fragment>,
@@ -270,7 +270,7 @@ export const ApiIntegrationPage: React.FC<
     },
     {
       num: '03',
-      title: 'eCommerce Platforms',
+      title: 'E-commerce Platforms',
       desc: 'Businesses may require integrations involving Shopify, WooCommerce, inventory platforms and fulfilment services.',
     },
     {
@@ -379,7 +379,7 @@ export const ApiIntegrationPage: React.FC<
     },
     {
       num: '02',
-      title: 'Retail and eCommerce',
+      title: 'Retail and E-commerce',
       paragraphs: [
         'Retailers and online stores may need product, inventory, order and customer information to remain consistent across multiple platforms.',
         'API connections can support more efficient information sharing between compatible sales and operational systems.',
@@ -455,7 +455,7 @@ export const ApiIntegrationPage: React.FC<
     },
     {
       q: 'Can you connect Shopify or WooCommerce with accounting software?',
-      a: 'Many eCommerce and accounting platforms provide APIs or supported integration options. We can assess your specific software combination and determine whether the required order, payment, customer or invoicing information can be exchanged.',
+      a: 'Many E-commerce and accounting platforms provide APIs or supported integration options. We can assess your specific software combination and determine whether the required order, payment, customer or invoicing information can be exchanged.',
     },
     {
       q: 'Can API integration automate my business processes?',
@@ -521,7 +521,7 @@ export const ApiIntegrationPage: React.FC<
                 Your business relies on different software platforms to manage customers, sales, bookings, payments and everyday operations. But when those systems cannot communicate effectively, your team can spend valuable time transferring information manually, updating multiple platforms and correcting avoidable errors.
               </p>
               <p>
-                At Chine Digital, we provide professional API integration services on the Gold Coast, helping businesses connect websites, CRM platforms, accounting applications, eCommerce stores and custom software into more efficient digital workflows.
+                At Chine Digital, we provide professional API integration services on the Gold Coast, helping businesses connect websites, CRM platforms, accounting applications, E-commerce stores and custom software into more efficient digital workflows.
               </p>
               <p>
                 Our approach focuses on understanding how your business operates and developing integration solutions that support accurate information sharing, reduce repetitive administration and make existing technology work more effectively together. Whether you need a straightforward third-party integration or a more complex connection between multiple business systems, Chine Digital can help you explore a practical solution. Based on the Gold Coast, Queensland, we work with small and medium-sized businesses locally and across Australia.
@@ -586,7 +586,7 @@ export const ApiIntegrationPage: React.FC<
               )}
               <div className="px-3 py-1.5 flex items-center justify-between text-xs text-[#8E9EB5]">
                 <span className="font-semibold text-white font-['Outfit']">
-                  CRM · Accounting · eCommerce · Webhooks
+                  CRM · Accounting · E-commerce · Webhooks
                 </span>
                 <span className="tabular-nums text-[#38BDF8] font-mono">
                   Est. 2017
@@ -986,7 +986,7 @@ export const ApiIntegrationPage: React.FC<
             <div className="nexus-title-line !mx-0" />
             <div className="space-y-3 text-sm sm:text-base text-[#8E9EB5] leading-relaxed">
               <p>
-                At Chine Digital, API integration forms part of our broader digital technology services. We provide professional website design and development, SEO, AI search optimisation, digital marketing, eCommerce development, AI solutions and custom software development.
+                At Chine Digital, API integration forms part of our broader digital technology services. We provide professional website design and development, SEO, AI search optimisation, digital marketing, E-commerce development, AI solutions and custom software development.
               </p>
               <p>
                 This connected service offering enables us to consider how your website, marketing systems and operational applications work together. For example, a business investing in{' '}
@@ -1157,7 +1157,7 @@ export const ApiIntegrationPage: React.FC<
             Connect Your Business Systems with Chine Digital
           </h2>
           <p className="text-sm sm:text-base text-[#8E9EB5] max-w-3xl mx-auto leading-relaxed">
-            Disconnected software should not make everyday business operations unnecessarily complicated. Whether you need to connect your website with a CRM, integrate accounting and eCommerce applications, automate operational workflows or develop custom software connections, Chine Digital can help you assess the available options. Our Gold Coast-based digital technology agency focuses on practical, tailored solutions that support your business requirements. Tell us which systems you currently use, what information needs to move between them and what you would like to automate. We can discuss your requirements and help determine an appropriate next step.
+            Disconnected software should not make everyday business operations unnecessarily complicated. Whether you need to connect your website with a CRM, integrate accounting and E-commerce applications, automate operational workflows or develop custom software connections, Chine Digital can help you assess the available options. Our Gold Coast-based digital technology agency focuses on practical, tailored solutions that support your business requirements. Tell us which systems you currently use, what information needs to move between them and what you would like to automate. We can discuss your requirements and help determine an appropriate next step.
           </p>
           <p className="text-sm font-bold text-white font-['Outfit']">
             Chine Digital – Your One-Stop Solutions for All Business Digital Needs.

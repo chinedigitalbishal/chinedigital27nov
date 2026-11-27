@@ -130,7 +130,7 @@ export const CustomEcommerceDevelopmentPage: React.FC<
     },
     {
       num: '02',
-      title: 'Bespoke eCommerce Platforms',
+      title: 'Bespoke E-commerce Platforms',
       body: (
         <>
           For businesses that need complete control, we build custom online stores and web applications using PHP, JavaScript and modern frameworks. Learn more about our{' '}
@@ -415,7 +415,7 @@ export const CustomEcommerceDevelopmentPage: React.FC<
 
   const faqs: { q: string; a: React.ReactNode }[] = [
     {
-      q: 'How much does custom eCommerce development cost on the Gold Coast?',
+      q: 'How much does custom E-commerce development cost on the Gold Coast?',
       a: "The cost depends on your features, number of products, integrations and design requirements. A customised Shopify or WooCommerce store generally costs less than a fully bespoke platform. After a discovery chat, we provide a written, itemised quote so you know exactly what's included.",
     },
     {
@@ -447,7 +447,7 @@ export const CustomEcommerceDevelopmentPage: React.FC<
       a: 'In most cases, yes. We connect online stores to accounting, inventory, CRM, shipping and payment systems through APIs, so orders and stock levels stay in sync without manual data entry.',
     },
     {
-      q: 'Will my custom eCommerce website be optimised for SEO and AI search?',
+      q: 'Will my custom E-commerce website be optimised for SEO and AI search?',
       a: (
         <>
           Yes. SEO foundations are built in from the start, including fast load times, mobile-friendly design, clean URLs and structured data. We can also provide ongoing{' '}
@@ -456,7 +456,7 @@ export const CustomEcommerceDevelopmentPage: React.FC<
             onClick={() => onNavigate('ecommerce-seo')}
             className="text-[#38BDF8] hover:underline font-semibold cursor-pointer inline"
           >
-            eCommerce SEO
+            E-commerce SEO
           </button>{' '}
           and{' '}
           <button
@@ -502,7 +502,7 @@ export const CustomEcommerceDevelopmentPage: React.FC<
       : []),
     {
       slug: 'ecommerce-seo',
-      title: 'eCommerce SEO',
+      title: 'E-commerce SEO',
       description: 'Technical SEO, category optimisation and product structured data for Australian online stores.',
     },
     {
@@ -520,11 +520,11 @@ export const CustomEcommerceDevelopmentPage: React.FC<
           <div className="lg:col-span-7 space-y-5">
             <div className="nexus-pill">
               <Sparkles className="w-3.5 h-3.5 text-[#38BDF8]" />
-              <span>Chine Digital · Custom eCommerce Development Gold Coast</span>
+              <span>Chine Digital · Custom E-commerce Development Gold Coast</span>
             </div>
 
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white font-['Outfit'] tracking-tight leading-tight">
-              Custom eCommerce Development on the Gold Coast
+              Custom E-commerce Development on the Gold Coast
             </h1>
 
             <p className="text-lg sm:text-xl font-semibold text-[#38BDF8] font-['Outfit'] leading-snug">
@@ -533,10 +533,10 @@ export const CustomEcommerceDevelopmentPage: React.FC<
 
             <div className="space-y-3 text-sm sm:text-base text-[#8E9EB5] leading-relaxed">
               <h2 className="text-base sm:text-lg font-bold text-white font-['Outfit']">
-                Bespoke Online Stores, Integrations and eCommerce Platforms for Gold Coast and Australian Businesses
+                Bespoke Online Stores, Integrations and E-commerce Platforms for Gold Coast and Australian Businesses
               </h2>
               <p>
-                Chine Digital provides custom eCommerce development on the Gold Coast for businesses that have outgrown off-the-shelf online stores. We design and build fast, secure and scalable eCommerce websites with the features, integrations and workflows your business actually needs. That includes custom product logic, wholesale portals, subscriptions, and connections to your inventory, accounting and CRM systems. Based on the Gold Coast since 2017, we work with local businesses and clients right across Australia.
+                Chine Digital provides custom E-commerce development on the Gold Coast for businesses that have outgrown off-the-shelf online stores. We design and build fast, secure and scalable E-commerce websites with the features, integrations and workflows your business actually needs. That includes custom product logic, wholesale portals, subscriptions, and connections to your inventory, accounting and CRM systems. Based on the Gold Coast since 2017, we work with local businesses and clients right across Australia.
               </p>
             </div>
 
@@ -580,7 +580,7 @@ export const CustomEcommerceDevelopmentPage: React.FC<
                 <div className="w-full h-64 sm:h-72 lg:h-[310px] rounded-2xl bg-gradient-to-br from-[#0866FF]/20 to-[#060A17] flex flex-col items-center justify-center p-6 text-center space-y-2">
                   <ShoppingBag className="w-10 h-10 text-[#38BDF8]" />
                   <span className="text-sm font-bold text-white font-['Outfit']">
-                    Custom eCommerce Development Gold Coast
+                    Custom E-commerce Development Gold Coast
                   </span>
                 </div>
               ) : (
@@ -603,7 +603,7 @@ export const CustomEcommerceDevelopmentPage: React.FC<
         </div>
       </section>
 
-      {/* BAND 1: What Is Custom eCommerce + Signs Your Business Needs One */}
+      {/* BAND 1: What Is Custom E-commerce + Signs Your Business Needs One */}
       <section className="relative max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="nexus-card p-6 sm:p-10 rounded-3xl grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <div className="lg:col-span-5 space-y-4 lg:pr-6 lg:border-r lg:border-white/10">
@@ -612,11 +612,11 @@ export const CustomEcommerceDevelopmentPage: React.FC<
               <span>Commerce Architecture</span>
             </div>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-white font-['Outfit'] tracking-tight leading-tight">
-              What Is Custom eCommerce Development?
+              What Is Custom E-commerce Development?
             </h2>
             <div className="nexus-title-line !mx-0" />
             <p className="text-sm sm:text-base text-[#8E9EB5] leading-relaxed">
-              Custom eCommerce development is the process of designing and building an online store around your specific products, pricing, customers and operations, rather than fitting your business into a standard template. It can mean a fully bespoke platform, or a heavily customised Shopify or WooCommerce build with tailored features and integrations.
+              Custom E-commerce development is the process of designing and building an online store around your specific products, pricing, customers and operations, rather than fitting your business into a standard template. It can mean a fully bespoke platform, or a heavily customised Shopify or WooCommerce build with tailored features and integrations.
             </p>
             <p className="text-sm sm:text-base text-[#8E9EB5] leading-relaxed">
               For many Gold Coast businesses, a standard store is the right place to start. Our{' '}
@@ -625,7 +625,7 @@ export const CustomEcommerceDevelopmentPage: React.FC<
                 onClick={() => onNavigate('ecommerce-website-design')}
                 className="text-[#38BDF8] hover:underline font-semibold cursor-pointer inline"
               >
-                eCommerce website design
+                E-commerce website design
               </button>{' '}
               and{' '}
               <button
@@ -648,7 +648,7 @@ export const CustomEcommerceDevelopmentPage: React.FC<
               ) : (
                 <img
                   src={customEcomWarehousePhoto}
-                  alt="Australian wholesale and eCommerce brand showroom syncing live stock and dispatch orders"
+                  alt="Australian wholesale and E-commerce brand showroom syncing live stock and dispatch orders"
                   referrerPolicy="no-referrer"
                   onError={() => setWarehouseImgFailed(true)}
                   className="w-full h-48 sm:h-52 object-cover"
@@ -667,7 +667,7 @@ export const CustomEcommerceDevelopmentPage: React.FC<
                 Signs Your Business Needs a Custom Online Store
               </h2>
               <p className="text-sm sm:text-base text-[#8E9EB5]">
-                A custom eCommerce website is usually the right investment when one or more of these apply:
+                A custom E-commerce website is usually the right investment when one or more of these apply:
               </p>
             </div>
 
@@ -697,7 +697,7 @@ export const CustomEcommerceDevelopmentPage: React.FC<
         </div>
       </section>
 
-      {/* BAND 2: Custom eCommerce Development Services Grid */}
+      {/* BAND 2: Custom E-commerce Development Services Grid */}
       <section className="relative max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div className="space-y-3 max-w-2xl">
@@ -706,7 +706,7 @@ export const CustomEcommerceDevelopmentPage: React.FC<
               <span>Technical Scope</span>
             </div>
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white font-['Outfit'] tracking-tight">
-              Our Custom eCommerce Development Services
+              Our Custom E-commerce Development Services
             </h2>
             <div className="nexus-title-line !mx-0" />
           </div>
@@ -808,7 +808,7 @@ export const CustomEcommerceDevelopmentPage: React.FC<
         </div>
       </section>
 
-      {/* BAND 4: Our 7-Stage Custom eCommerce Development Process */}
+      {/* BAND 4: Our 7-Stage Custom E-commerce Development Process */}
       <section className="relative max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="nexus-card p-6 sm:p-10 rounded-3xl grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <div className="lg:col-span-5 space-y-4">
@@ -817,7 +817,7 @@ export const CustomEcommerceDevelopmentPage: React.FC<
               <span>Delivery Roadmap</span>
             </div>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-white font-['Outfit'] tracking-tight">
-              Our Custom eCommerce Development Process
+              Our Custom E-commerce Development Process
             </h2>
             <div className="nexus-title-line !mx-0" />
 
@@ -948,7 +948,7 @@ export const CustomEcommerceDevelopmentPage: React.FC<
                 onClick={() => onNavigate('ecommerce-seo')}
                 className="text-[#38BDF8] hover:underline font-semibold cursor-pointer inline"
               >
-                eCommerce SEO
+                E-commerce SEO
               </button>
               ,{' '}
               <button
@@ -979,7 +979,7 @@ export const CustomEcommerceDevelopmentPage: React.FC<
               Serving the Gold Coast and Businesses Across Australia
             </h2>
             <p className="text-sm sm:text-base text-[#8E9EB5] leading-relaxed">
-              We work with businesses throughout the Gold Coast, including Southport, Surfers Paradise, Broadbeach, Robina, Burleigh Heads, Nerang, Helensvale, Coomera, Varsity Lakes and Carrara. We also deliver custom eCommerce development for clients in Brisbane, northern New South Wales and Australia-wide.
+              We work with businesses throughout the Gold Coast, including Southport, Surfers Paradise, Broadbeach, Robina, Burleigh Heads, Nerang, Helensvale, Coomera, Varsity Lakes and Carrara. We also deliver custom E-commerce development for clients in Brisbane, northern New South Wales and Australia-wide.
             </p>
             <p className="text-sm sm:text-base text-[#8E9EB5] leading-relaxed">
               We build online stores for businesses in retail, tourism, fitness, healthcare, restaurants and tradies.{' '}
@@ -995,16 +995,16 @@ export const CustomEcommerceDevelopmentPage: React.FC<
         </div>
       </section>
 
-      {/* BAND 6: Why Choose Chine Digital for Custom eCommerce Development */}
+      {/* BAND 6: Why Choose Chine Digital for Custom E-commerce Development */}
       <section className="relative max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div className="space-y-3 max-w-3xl">
             <div className="nexus-pill">
               <Sparkles className="w-3.5 h-3.5 text-[#38BDF8]" />
-              <span>Gold Coast eCommerce Specialists</span>
+              <span>Gold Coast E-commerce Specialists</span>
             </div>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-white font-['Outfit'] tracking-tight">
-              Why Choose Chine Digital for Custom eCommerce Development on the Gold Coast?
+              Why Choose Chine Digital for Custom E-commerce Development on the Gold Coast?
             </h2>
             <div className="nexus-title-line !mx-0" />
           </div>
@@ -1057,7 +1057,7 @@ export const CustomEcommerceDevelopmentPage: React.FC<
             <span>Common Questions</span>
           </div>
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white font-['Outfit'] tracking-tight">
-            Custom eCommerce Development FAQs
+            Custom E-commerce Development FAQs
           </h2>
           <div className="nexus-title-line" />
         </div>
@@ -1136,18 +1136,18 @@ export const CustomEcommerceDevelopmentPage: React.FC<
         </div>
       </section>
 
-      {/* BAND 9: Related eCommerce & Web Services */}
+      {/* BAND 9: Related E-commerce & Web Services */}
       <section className="relative max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <h2 className="text-xl sm:text-2xl font-extrabold text-white font-['Outfit']">
-            Related eCommerce &amp; Web Services
+            Related E-commerce &amp; Web Services
           </h2>
           <button
             type="button"
             onClick={() => onNavigate('service-ecommerce')}
             className="text-sm font-semibold text-[#38BDF8] hover:underline inline-flex items-center gap-1.5 cursor-pointer self-start sm:self-auto"
           >
-            <span>All eCommerce Services</span>
+            <span>All E-commerce Services</span>
             <ArrowRight className="w-4 h-4" />
           </button>
         </div>

@@ -775,7 +775,8 @@ export const HeroDeveloperStudio: React.FC<HeroDeveloperStudioProps> = ({
         type="button"
         onClick={() => onNavigate('about')}
         aria-label="About Chine Digital"
-        className="hidden md:flex items-center gap-2 absolute z-30 bottom-[3%] right-[3%] rounded-xl border border-[#087CFF]/55 bg-[#060C1A]/90 hover:border-[#18D5FF] backdrop-blur-md px-3 py-2 cursor-pointer transition-all duration-200 hover:-translate-y-0.5"
+        title="Chine Digital"
+        className="hidden md:flex items-center justify-center absolute z-30 bottom-[3%] right-[3%] w-10 h-10 rounded-xl border border-[#087CFF]/55 bg-[#060C1A]/90 hover:border-[#18D5FF] backdrop-blur-md cursor-pointer transition-all duration-200 hover:-translate-y-0.5 hover:scale-105"
         style={{
           boxShadow:
             '0 14px 30px -10px rgba(0, 0, 0, 0.85), 0 0 22px -6px rgba(8, 124, 255, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.2)',
@@ -787,12 +788,6 @@ export const HeroDeveloperStudio: React.FC<HeroDeveloperStudioProps> = ({
           className="w-6 h-6 object-contain rounded-full"
           loading="lazy"
         />
-        <div className="text-left leading-tight">
-          <span className="block text-[10px] font-bold tracking-wider uppercase text-white">
-            Chine Digital
-          </span>
-          <span className="block text-[9px] text-[#18D5FF]">Click any logo to inspect</span>
-        </div>
       </button>
     </div>
   );

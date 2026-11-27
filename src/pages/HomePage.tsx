@@ -87,18 +87,18 @@ const SOLUTION_TABS: SolutionTabSpec[] = [
   },
   {
     id: 'ecommerce',
-    label: 'eCommerce',
+    label: 'E-commerce',
     eyebrow: 'Commerce & API Engine',
     title: 'Scalable Online Stores Built for Smooth Checkout',
     description:
-      'Purpose-built Shopify, WooCommerce, and custom eCommerce stores connecting product catalogues, Australian shipping rules, and payment gateways.',
+      'Purpose-built Shopify, WooCommerce, and custom E-commerce stores connecting product catalogues, Australian shipping rules, and payment gateways.',
     bullets: [
       'Streamlined product filtering, bundle offers, and mobile cart UX',
       'Stripe, PayPal, Afterpay, and accounting or inventory integrations',
       'Category and product page SEO foundations for organic shoppers',
     ],
     route: 'custom-ecommerce-development',
-    ctaLabel: 'Explore eCommerce Builds',
+    ctaLabel: 'Explore E-commerce Builds',
   },
   {
     id: 'seo',
@@ -217,7 +217,7 @@ export const HomePage: React.FC<HomePageProps> = ({
 }) => {
   const [activeSolutionTab, setActiveSolutionTab] =
     useState<SolutionTabSpec['id']>('web');
-  const [portfolioFilter, setPortfolioFilter] = useState<'all' | 'Website Design' | 'eCommerce'>(
+  const [portfolioFilter, setPortfolioFilter] = useState<'all' | 'Website Design' | 'E-commerce'>(
     'all'
   );
   const [activeInsight, setActiveInsight] = useState<InsightGuide | null>(null);
@@ -608,7 +608,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               </h2>
               <p className="text-sm sm:text-base text-[#AAB5C8] leading-relaxed">
                 Switch between desktop and mobile previews to inspect live client platforms built by
-                our Gold Coast team—spanning local service businesses, eCommerce stores, and custom
+                our Gold Coast team—spanning local service businesses, E-commerce stores, and custom
                 PHP builds.
               </p>
               <div className="flex flex-wrap items-center gap-4 pt-2">
@@ -650,7 +650,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             </div>
 
             <div className="flex items-center gap-2">
-              {(['all', 'Website Design', 'eCommerce'] as const).map((tab) => {
+              {(['all', 'Website Design', 'E-commerce'] as const).map((tab) => {
                 const active = portfolioFilter === tab;
                 return (
                   <button
@@ -960,7 +960,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               </h2>
               <p className="text-sm sm:text-base text-[#AAB5C8] leading-relaxed">
                 Tell us what you are planning—whether it&apos;s a custom business website, an
-                eCommerce store, SEO growth, or bespoke software and AI automation.
+                E-commerce store, SEO growth, or bespoke software and AI automation.
               </p>
 
               <div className="space-y-4 pt-2 text-sm">
@@ -1087,7 +1087,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                       <option value="Website Design & Development">
                         Website Design &amp; Development
                       </option>
-                      <option value="eCommerce Online Store">eCommerce Online Store</option>
+                      <option value="E-commerce Online Store">E-commerce Online Store</option>
                       <option value="AI Automation & Chatbots">AI Automation &amp; Chatbots</option>
                       <option value="Custom Software / Mobile App">
                         Custom Software / Mobile App

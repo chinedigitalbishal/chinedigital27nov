@@ -162,7 +162,7 @@ export const BusinessWorkflowAutomationPage: React.FC<
               name: 'Can you automate the software we already use?',
               acceptedAnswer: {
                 '@type': 'Answer',
-                text: "In most cases, yes. Many business tools, including CRMs, accounting software, booking systems, email platforms and eCommerce stores, offer APIs or integrations that can be connected. Where a tool has no integration options, we'll recommend alternatives or a custom solution.",
+                text: "In most cases, yes. Many business tools, including CRMs, accounting software, booking systems, email platforms and E-commerce stores, offer APIs or integrations that can be connected. Where a tool has no integration options, we'll recommend alternatives or a custom solution.",
               },
             },
             {
@@ -292,7 +292,7 @@ export const BusinessWorkflowAutomationPage: React.FC<
     {
       number: '06',
       icon: ShoppingBag,
-      title: 'eCommerce and order workflows',
+      title: 'E-commerce and order workflows',
       content: (
         <>
           For online stores, we automate order processing, stock updates,
@@ -303,7 +303,7 @@ export const BusinessWorkflowAutomationPage: React.FC<
             onClick={() => onNavigate('ecommerce-website-design')}
             className={inlineLinkClass}
           >
-            eCommerce website design
+            E-commerce website design
           </button>{' '}
           and{' '}
           <button
@@ -358,7 +358,7 @@ export const BusinessWorkflowAutomationPage: React.FC<
             API integration
           </button>{' '}
           services connect your website, CRM, accounting software, booking
-          tools, email platform and eCommerce store, so data is entered once and
+          tools, email platform and E-commerce store, so data is entered once and
           flows where it&apos;s needed. Depending on your requirements, we use
           established automation platforms such as Zapier, Make or Microsoft
           Power Automate, or build custom-coded integrations when off-the-shelf
@@ -541,7 +541,7 @@ export const BusinessWorkflowAutomationPage: React.FC<
         'lead routing, property enquiry follow-ups, inspection reminders and vendor reporting.',
     },
     {
-      sector: 'Retail and eCommerce',
+      sector: 'Retail and E-commerce',
       workflows:
         'order processing, stock alerts, abandoned cart emails and supplier notifications.',
     },
@@ -644,7 +644,7 @@ export const BusinessWorkflowAutomationPage: React.FC<
     {
       num: '02',
       title: 'One team, end to end',
-      desc: 'web design, development, SEO, AI, eCommerce, custom software and mobile apps under one roof, so your automations connect cleanly with your website and marketing.',
+      desc: 'web design, development, SEO, AI, E-commerce, custom software and mobile apps under one roof, so your automations connect cleanly with your website and marketing.',
     },
     {
       num: '03',
@@ -697,7 +697,7 @@ export const BusinessWorkflowAutomationPage: React.FC<
     },
     {
       q: 'Can you automate the software we already use?',
-      a: "In most cases, yes. Many business tools, including CRMs, accounting software, booking systems, email platforms and eCommerce stores, offer APIs or integrations that can be connected. Where a tool has no integration options, we'll recommend alternatives or a custom solution.",
+      a: "In most cases, yes. Many business tools, including CRMs, accounting software, booking systems, email platforms and E-commerce stores, offer APIs or integrations that can be connected. Where a tool has no integration options, we'll recommend alternatives or a custom solution.",
     },
     {
       q: 'What is the difference between AI automation and workflow automation?',

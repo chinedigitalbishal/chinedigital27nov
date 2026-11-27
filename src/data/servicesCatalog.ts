@@ -153,7 +153,7 @@ export const SERVICE_MENU_TREE: ServiceMenuCategory[] = [
         tagline: 'Connect Your Software. Automate Your Workflows. Simplify Your Business Operations.',
         intro: 'Professional API integration Gold Coast. Connect your CRM, website, accounting and business software with secure, custom integrations. Contact Chine Digital.',
         highlights: [
-          'Custom CRM, accounting (Xero/MYOB), eCommerce, and booking system integrations',
+          'Custom CRM, accounting (Xero/MYOB), E-commerce, and booking system integrations',
           'Secure authentication, accurate data mapping, and monitored error handling',
           'Seamless bridges between websites, third-party APIs, AI automation, and custom software'
         ],
@@ -343,13 +343,13 @@ export const SERVICE_MENU_TREE: ServiceMenuCategory[] = [
       },
       {
         slug: 'ecommerce-seo',
-        name: 'eCommerce SEO',
-        h1: 'eCommerce SEO Gold Coast That Helps Customers Find Your Products',
-        seoTitle: 'eCommerce SEO Gold Coast | Chine Digital',
+        name: 'E-commerce SEO',
+        h1: 'E-commerce SEO Gold Coast That Helps Customers Find Your Products',
+        seoTitle: 'E-commerce SEO Gold Coast | Chine Digital',
         categorySlug: 'service-marketing',
         categoryName: 'Digital Marketing',
         tagline: 'Make Your Online Store Easier to Shop and Better Prepared for Organic Growth',
-        intro: 'Technical eCommerce SEO for Shopify, WooCommerce, and custom stores—optimising collection pages, product feeds, and buyer-intent search.',
+        intro: 'Technical E-commerce SEO for Shopify, WooCommerce, and custom stores—optimising collection pages, product feeds, and buyer-intent search.',
         highlights: [
           'Category and product page keyword architecture',
           'Product Schema markup for rich Google Shopping & search snippets',
@@ -374,7 +374,7 @@ export const SERVICE_MENU_TREE: ServiceMenuCategory[] = [
         highlights: [
           'Tightly segmented high-intent keyword targeting & negative keyword lists',
           'Dedicated conversion-focused landing page alignment',
-          'Full call, form, and eCommerce purchase tracking'
+          'Full call, form, and E-commerce purchase tracking'
         ],
         deliverables: [
           'Google Ads Account Architecture & Ad Copy',
@@ -471,20 +471,20 @@ export const SERVICE_MENU_TREE: ServiceMenuCategory[] = [
   },
   {
     slug: 'service-ecommerce',
-    title: 'eCommerce',
-    shortLabel: 'eCommerce',
-    description: 'High-converting online stores engineered on Shopify, WooCommerce, and custom eCommerce platforms with seamless payments and inventory integrations.',
+    title: 'E-commerce',
+    shortLabel: 'E-commerce',
+    description: 'High-converting online stores engineered on Shopify, WooCommerce, and custom E-commerce platforms with seamless payments and inventory integrations.',
     image: '/src/assets/images/futuristic_ecommerce_metaverse_1794400722619.jpg',
     subServices: [
       {
         slug: 'custom-ecommerce-development',
-        name: 'Custom eCommerce Development',
-        h1: 'Custom eCommerce Development on the Gold Coast',
-        seoTitle: 'Custom eCommerce Development Gold Coast | Chine Digital',
+        name: 'Custom E-commerce Development',
+        h1: 'Custom E-commerce Development on the Gold Coast',
+        seoTitle: 'Custom E-commerce Development Gold Coast | Chine Digital',
         categorySlug: 'service-ecommerce',
-        categoryName: 'eCommerce',
+        categoryName: 'E-commerce',
         tagline: 'Online stores built around the way your business sells, not squeezed into a template.',
-        intro: 'Chine Digital provides custom eCommerce development on the Gold Coast for businesses that have outgrown off-the-shelf online stores, with custom product logic, wholesale portals, and ERP/CRM integrations.',
+        intro: 'Chine Digital provides custom E-commerce development on the Gold Coast for businesses that have outgrown off-the-shelf online stores, with custom product logic, wholesale portals, and ERP/CRM integrations.',
         highlights: [
           'Bespoke B2B/B2C portals, custom pricing rules, and subscription engines',
           'Seamless ERP, POS, accounting, and warehouse API integrations',
@@ -499,17 +499,17 @@ export const SERVICE_MENU_TREE: ServiceMenuCategory[] = [
       },
       {
         slug: 'ecommerce-website-design',
-        name: 'eCommerce Website Design',
-        h1: 'eCommerce Website Design Gold Coast',
-        seoTitle: 'eCommerce Website Design Gold Coast | Chine Digital',
+        name: 'E-commerce Website Design',
+        h1: 'E-commerce Website Design Gold Coast',
+        seoTitle: 'E-commerce Website Design Gold Coast | Chine Digital',
         categorySlug: 'service-ecommerce',
-        categoryName: 'eCommerce',
-        tagline: 'Custom Shopify, WooCommerce and Bespoke eCommerce Websites',
+        categoryName: 'E-commerce',
+        tagline: 'Custom Shopify, WooCommerce and Bespoke E-commerce Websites',
         intro: 'Conversion-focused online store design that showcases your products cleanly, simplifies mobile shopping, and maximises checkout completion.',
         highlights: [
           'Mobile-first product discovery, filtering, and instant search UX',
           'Frictionless checkout funnels with Stripe, PayPal, Apple Pay & Afterpay',
-          'Built-in eCommerce SEO foundations from day one'
+          'Built-in E-commerce SEO foundations from day one'
         ],
         deliverables: [
           'Custom Responsive Online Store Design',
@@ -524,7 +524,7 @@ export const SERVICE_MENU_TREE: ServiceMenuCategory[] = [
         h1: 'Shopify Website Development Gold Coast',
         seoTitle: 'Shopify Website Development Gold Coast | Chine Digital',
         categorySlug: 'service-ecommerce',
-        categoryName: 'eCommerce',
+        categoryName: 'E-commerce',
         tagline: 'Shopify Website Design and Development for Gold Coast Businesses',
         intro: 'Launch or scale a bespoke Shopify store with custom Liquid theme engineering, app integrations, and streamlined store management.',
         highlights: [
@@ -549,27 +549,6 @@ export const SERVICE_MENU_TREE: ServiceMenuCategory[] = [
     image: '/src/assets/images/futuristic_web_development_matrix_1794400721762.jpg',
     subServices: [
       {
-        slug: 'landing-page-design',
-        name: 'Landing Page Design',
-        h1: 'Landing Page Design Gold Coast',
-        seoTitle: 'Landing Page Design Gold Coast | Chine Digital',
-        categorySlug: 'service-web',
-        categoryName: 'Website Design & Development',
-        tagline: 'Give your next campaign a clear message, a focused destination and an easier path to enquiry.',
-        intro: 'Chine Digital creates custom landing pages for Gold Coast businesses that want to turn interest into meaningful customer enquiries.',
-        highlights: [
-          'Focused messaging hierarchy and persuasive above-the-fold CTAs',
-          'Ultra-fast load speeds (<0.8s) to boost Ad Quality Scores',
-          'Integrated lead capture forms, click-to-call, and conversion pixels'
-        ],
-        deliverables: [
-          'Custom Conversion-Focused Landing Page',
-          'Mobile-Optimised Responsive Layout',
-          'Analytics & Conversion Event Wiring'
-        ],
-        image: '/src/assets/images/lp_cinematic_hero_1795086238387.jpg'
-      },
-      {
         slug: 'php-website-development',
         name: 'PHP Website Development',
         h1: 'PHP Website Development Gold Coast',
@@ -589,48 +568,6 @@ export const SERVICE_MENU_TREE: ServiceMenuCategory[] = [
           'Full Source Ownership & Documentation'
         ],
         image: '/src/assets/images/php_development_hero_1795088094995.jpg'
-      },
-      {
-        slug: 'small-business-website-design',
-        name: 'Small Business Website Design',
-        h1: 'Small Business Website Design Gold Coast',
-        seoTitle: 'Small Business Website Design Gold Coast | Chine Digital',
-        categorySlug: 'service-web',
-        categoryName: 'Website Design & Development',
-        tagline: 'Custom websites that help Gold Coast businesses get found on Google, earn trust at first glance and turn visitors into enquiries.',
-        intro: 'Custom small business website design on the Gold Coast. Fast, mobile-friendly, SEO-ready websites built to win local enquiries. Talk to Chine Digital today.',
-        highlights: [
-          'Clear service explanations and frictionless quote request pathways',
-          'Mobile-first design engineered for local customers on the go',
-          'Easy-to-update pages backed by reliable local support'
-        ],
-        deliverables: [
-          'Custom Small Business Responsive Website',
-          'Local On-Page SEO & Google Map Setup',
-          'Contact Form Routing & SSL Security'
-        ],
-        image: '/src/assets/images/sb_webdesign_hero_1795092099857.jpg'
-      },
-      {
-        slug: 'ui-ux-design',
-        name: 'UI/UX Design',
-        h1: 'UI/UX Design Gold Coast That Turns Visitors into Enquiries',
-        seoTitle: 'UI/UX Design Gold Coast | Website & App UX | Chine Digital',
-        categorySlug: 'service-web',
-        categoryName: 'Website Design & Development',
-        tagline: 'User-focused design for websites, web apps and mobile apps – planned, designed and built by one Gold Coast team since 2017.',
-        intro: 'Gold Coast UI/UX design for websites, web apps and mobile apps. Clear, accessible, mobile-first experiences that turn visitors into enquiries. Get a quote.',
-        highlights: [
-          'User journey mapping, information architecture, and wireframing',
-          'Accessible, high-contrast modern interface design systems',
-          'Interactive prototypes validated before development begins'
-        ],
-        deliverables: [
-          'UX Wireframes & User Flow Diagrams',
-          'High-Fidelity UI Design System & Prototypes',
-          'Developer-Ready Design Specifications'
-        ],
-        image: '/src/assets/images/uiux_design_hero_1795092863823.jpg'
       },
       {
         slug: 'website-design',
@@ -675,6 +612,69 @@ export const SERVICE_MENU_TREE: ServiceMenuCategory[] = [
         image: '/src/assets/images/wdv_custom_code_hero_1795169807571.jpg'
       },
       {
+        slug: 'wordpress-website-development',
+        name: 'WordPress Website Development',
+        h1: 'WordPress Website Development Gold Coast',
+        seoTitle: 'WordPress Website Development Gold Coast | Chine Digital',
+        categorySlug: 'service-web',
+        categoryName: 'Website Design & Development',
+        tagline: 'Flexible WordPress websites that help your business attract enquiries and manage content with confidence.',
+        intro: 'WordPress website development on the Gold Coast by Chine Digital. Custom business websites, WooCommerce and SEO foundations. Request a website quote.',
+        highlights: [
+          'Bespoke WordPress themes and Gutenberg/ACF flexible page builders',
+          'Hardened security, fast loading speeds, and SEO-friendly structure',
+          'Practical admin training so your team can update content effortlessly'
+        ],
+        deliverables: [
+          'Custom WordPress Website & Admin Setup',
+          'Security, Caching & Backup Configuration',
+          'CMS Editor Training & Documentation'
+        ],
+        image: '/src/assets/images/wp_custom_hero_1795172354382.jpg'
+      },
+      {
+        slug: 'ui-ux-design',
+        name: 'UI/UX Design',
+        h1: 'UI/UX Design Gold Coast That Turns Visitors into Enquiries',
+        seoTitle: 'UI/UX Design Gold Coast | Website & App UX | Chine Digital',
+        categorySlug: 'service-web',
+        categoryName: 'Website Design & Development',
+        tagline: 'User-focused design for websites, web apps and mobile apps – planned, designed and built by one Gold Coast team since 2017.',
+        intro: 'Gold Coast UI/UX design for websites, web apps and mobile apps. Clear, accessible, mobile-first experiences that turn visitors into enquiries. Get a quote.',
+        highlights: [
+          'User journey mapping, information architecture, and wireframing',
+          'Accessible, high-contrast modern interface design systems',
+          'Interactive prototypes validated before development begins'
+        ],
+        deliverables: [
+          'UX Wireframes & User Flow Diagrams',
+          'High-Fidelity UI Design System & Prototypes',
+          'Developer-Ready Design Specifications'
+        ],
+        image: '/src/assets/images/uiux_design_hero_1795092863823.jpg'
+      },
+      {
+        slug: 'small-business-website-design',
+        name: 'Small Business Website Design',
+        h1: 'Small Business Website Design Gold Coast',
+        seoTitle: 'Small Business Website Design Gold Coast | Chine Digital',
+        categorySlug: 'service-web',
+        categoryName: 'Website Design & Development',
+        tagline: 'Custom websites that help Gold Coast businesses get found on Google, earn trust at first glance and turn visitors into enquiries.',
+        intro: 'Custom small business website design on the Gold Coast. Fast, mobile-friendly, SEO-ready websites built to win local enquiries. Talk to Chine Digital today.',
+        highlights: [
+          'Clear service explanations and frictionless quote request pathways',
+          'Mobile-first design engineered for local customers on the go',
+          'Easy-to-update pages backed by reliable local support'
+        ],
+        deliverables: [
+          'Custom Small Business Responsive Website',
+          'Local On-Page SEO & Google Map Setup',
+          'Contact Form Routing & SSL Security'
+        ],
+        image: '/src/assets/images/sb_webdesign_hero_1795092099857.jpg'
+      },
+      {
         slug: 'website-redesign',
         name: 'Website Redesign',
         h1: 'Website Redesign Gold Coast — Turn More Visits Into Enquiries',
@@ -717,25 +717,25 @@ export const SERVICE_MENU_TREE: ServiceMenuCategory[] = [
         image: '/src/assets/images/wsp_speed_hero_1795171818531.jpg'
       },
       {
-        slug: 'wordpress-website-development',
-        name: 'WordPress Website Development',
-        h1: 'WordPress Website Development Gold Coast',
-        seoTitle: 'WordPress Website Development Gold Coast | Chine Digital',
+        slug: 'landing-page-design',
+        name: 'Landing Page Design',
+        h1: 'Landing Page Design Gold Coast',
+        seoTitle: 'Landing Page Design Gold Coast | Chine Digital',
         categorySlug: 'service-web',
         categoryName: 'Website Design & Development',
-        tagline: 'Flexible WordPress websites that help your business attract enquiries and manage content with confidence.',
-        intro: 'WordPress website development on the Gold Coast by Chine Digital. Custom business websites, WooCommerce and SEO foundations. Request a website quote.',
+        tagline: 'Give your next campaign a clear message, a focused destination and an easier path to enquiry.',
+        intro: 'Chine Digital creates custom landing pages for Gold Coast businesses that want to turn interest into meaningful customer enquiries.',
         highlights: [
-          'Bespoke WordPress themes and Gutenberg/ACF flexible page builders',
-          'Hardened security, fast loading speeds, and SEO-friendly structure',
-          'Practical admin training so your team can update content effortlessly'
+          'Focused messaging hierarchy and persuasive above-the-fold CTAs',
+          'Ultra-fast load speeds (<0.8s) to boost Ad Quality Scores',
+          'Integrated lead capture forms, click-to-call, and conversion pixels'
         ],
         deliverables: [
-          'Custom WordPress Website & Admin Setup',
-          'Security, Caching & Backup Configuration',
-          'CMS Editor Training & Documentation'
+          'Custom Conversion-Focused Landing Page',
+          'Mobile-Optimised Responsive Layout',
+          'Analytics & Conversion Event Wiring'
         ],
-        image: '/src/assets/images/wp_custom_hero_1795172354382.jpg'
+        image: '/src/assets/images/lp_cinematic_hero_1795086238387.jpg'
       }
     ]
   },
@@ -777,7 +777,7 @@ export const SERVICE_MENU_TREE: ServiceMenuCategory[] = [
         tagline: 'A stronger foundation for your website. Clear support for your business.',
         intro: 'Website hosting on the Gold Coast by Chine Digital. Explore tailored hosting, migrations, security and ongoing care for Australian businesses. Request a quote.',
         highlights: [
-          'Tailored hosting for small business, WordPress, eCommerce, and custom PHP websites',
+          'Tailored hosting for small business, WordPress, E-commerce, and custom PHP websites',
           'Structured migration planning with backups, testing, and post-switch verification',
           'Clear separation of hosting, maintenance, domain management, and business email'
         ],
@@ -975,14 +975,14 @@ export const SERVICE_MENU_TREE: ServiceMenuCategory[] = [
         tagline: 'Professional retail websites designed to attract shoppers, build trust and support business growth.',
         intro: 'Custom retail website design on the Gold Coast. Shopify, WooCommerce, SEO-ready online stores and professional retail websites. Contact Chine Digital.',
         highlights: [
-          'Shopify, WooCommerce, and custom eCommerce storefronts for retail brands',
+          'Shopify, WooCommerce, and custom E-commerce storefronts for retail brands',
           'Smooth category browsing, secure Australian checkout, and POS sync',
           'Product SEO, mobile shopping speed, and conversion-focused layouts'
         ],
         deliverables: [
-          'Custom Retail & eCommerce Storefront',
+          'Custom Retail & E-commerce Storefront',
           'Product Catalogue, Shipping & Payment Gateway Setup',
-          'eCommerce SEO & Omnichannel Integrations'
+          'E-commerce SEO & Omnichannel Integrations'
         ],
         image: '/src/assets/images/retail_web_hero_3d_1795588399135.jpg'
       },

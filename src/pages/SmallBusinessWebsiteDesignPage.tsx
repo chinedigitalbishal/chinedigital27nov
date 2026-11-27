@@ -219,7 +219,7 @@ export const SmallBusinessWebsiteDesignPage: React.FC<SmallBusinessWebsiteDesign
     {
       number: '03',
       icon: ShoppingBag,
-      title: 'eCommerce Website Development',
+      title: 'E-commerce Website Development',
       content: (
         <>
           If you sell products, we build online stores with secure checkout, payment gateways, shipping options and product pages written to rank with{' '}
@@ -228,7 +228,7 @@ export const SmallBusinessWebsiteDesignPage: React.FC<SmallBusinessWebsiteDesign
             onClick={() => onNavigate('ecommerce-seo')}
             className={inlineLinkClass}
           >
-            eCommerce SEO
+            E-commerce SEO
           </button>
           . Need something unique? We also offer{' '}
           <button
@@ -236,7 +236,7 @@ export const SmallBusinessWebsiteDesignPage: React.FC<SmallBusinessWebsiteDesign
             onClick={() => onNavigate('custom-ecommerce-development')}
             className={inlineLinkClass}
           >
-            custom eCommerce development
+            custom E-commerce development
           </button>
           , so customers across the Gold Coast and Australia can browse and buy with confidence.
         </>
@@ -595,7 +595,7 @@ export const SmallBusinessWebsiteDesignPage: React.FC<SmallBusinessWebsiteDesign
       q: 'How much does a small business website cost on the Gold Coast?',
       a: (
         <>
-          The cost depends on the number of pages, features, platform and content required. A simple brochure website costs less than an eCommerce store or a custom-built web application. Chine Digital provides a clear, itemised quote after a free consultation, so you know exactly what is included before work begins.{' '}
+          The cost depends on the number of pages, features, platform and content required. A simple brochure website costs less than an E-commerce store or a custom-built web application. Chine Digital provides a clear, itemised quote after a free consultation, so you know exactly what is included before work begins.{' '}
           <a
             href={QUOTE_URL}
             target="_blank"
@@ -611,7 +611,7 @@ export const SmallBusinessWebsiteDesignPage: React.FC<SmallBusinessWebsiteDesign
     },
     {
       q: 'How long does it take to build a small business website?',
-      a: 'Timeframes depend on the size of the site and how quickly content and feedback are provided. Smaller websites are generally faster to complete than eCommerce or custom projects. We give you a project timeline at the start and keep you updated at each stage.',
+      a: 'Timeframes depend on the size of the site and how quickly content and feedback are provided. Smaller websites are generally faster to complete than E-commerce or custom projects. We give you a project timeline at the start and keep you updated at each stage.',
     },
     {
       q: 'Will my new website be optimised for Google?',

@@ -71,11 +71,11 @@ export const DigitalMarketingPage: React.FC<DigitalMarketingPageProps> = ({
       ctaLabel: 'Explore Social Media Marketing',
     },
     {
-      title: 'eCommerce Marketing',
-      desc: 'For online stores, we combine eCommerce SEO with optimised product and category pages. We work across Shopify, WooCommerce and custom eCommerce builds.',
+      title: 'E-commerce Marketing',
+      desc: 'For online stores, we combine E-commerce SEO with optimised product and category pages. We work across Shopify, WooCommerce and custom E-commerce builds.',
       icon: ShoppingBag,
       route: 'ecommerce-seo',
-      ctaLabel: 'Explore eCommerce SEO',
+      ctaLabel: 'Explore E-commerce SEO',
     },
     {
       title: 'Websites Built to Convert',

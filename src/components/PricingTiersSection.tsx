@@ -40,7 +40,7 @@ export const PricingTiersSection: React.FC<PricingTiersSectionProps> = ({
       id: 'growth',
       index: '02',
       name: 'Growth Business Platform',
-      subtitle: 'Complete eCommerce stores, dynamic web applications, and ROI-driven growth.',
+      subtitle: 'Complete E-commerce stores, dynamic web applications, and ROI-driven growth.',
       turnaround: '3–5 Weeks Delivery',
       projectPrice: 'A$3,490',
       projectPeriod: 'one-time investment',
@@ -49,7 +49,7 @@ export const PricingTiersSection: React.FC<PricingTiersSectionProps> = ({
       featured: true,
       label: 'Most Popular · Recommended',
       features: [
-        'Full eCommerce Store or Custom Dynamic Web App',
+        'Full E-commerce Store or Custom Dynamic Web App',
         'Frictionless Checkout (Stripe, PayPal, Afterpay)',
         'Custom Management Integration (Billing / POS / Booking)',
         'Comprehensive SEO Architecture & Schema.org Rich Data',

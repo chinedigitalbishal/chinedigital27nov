@@ -57,7 +57,7 @@ export const CORE_SERVICES_6: CoreServiceCard[] = [
   },
   {
     id: 'ecommerce',
-    title: 'eCommerce Storefronts',
+    title: 'E-commerce Storefronts',
     subtitle: 'Shopify, WooCommerce & Custom',
     description:
       'Frictionless online stores with clean product discovery, Stripe and PayPal integrations, inventory synchronization, and mobile-first checkout UX.',
@@ -66,7 +66,7 @@ export const CORE_SERVICES_6: CoreServiceCard[] = [
       'Online retail storefront on laptop paired with mobile order confirmation, contactless payment terminal, and packed shipping parcels',
     icon: ShoppingBag,
     route: 'custom-ecommerce-development',
-    highlights: ['Multi-Gateway Checkout', 'Inventory & Shipping Sync', 'eCommerce SEO'],
+    highlights: ['Multi-Gateway Checkout', 'Inventory & Shipping Sync', 'E-commerce SEO'],
   },
   {
     id: 'software-apps',

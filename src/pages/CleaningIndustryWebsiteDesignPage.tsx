@@ -599,7 +599,7 @@ export const CleaningIndustryWebsiteDesignPage: React.FC<
             onClick={() => onNavigate('ecommerce-website-design')}
             className={inlineLinkClass}
           >
-            eCommerce website design
+            E-commerce website design
           </button>{' '}
           solutions.
         </React.Fragment>,

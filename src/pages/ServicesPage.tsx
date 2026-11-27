@@ -142,7 +142,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
     {
       label: (
         <>
-          eCommerce development on{' '}
+          E-commerce development on{' '}
           <button
             type="button"
             onClick={() => onNavigate('shopify-website-development')}
@@ -284,7 +284,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
   const faqs: { q: string; a: string }[] = [
     {
       q: 'What digital services does Chine Digital provide on the Gold Coast?',
-      a: 'Chine Digital provides website design and development, SEO, local SEO, Google Business Profile optimisation, AI search optimisation, digital marketing, eCommerce development, AI automation, custom software and mobile app development for businesses on the Gold Coast and across Australia.',
+      a: 'Chine Digital provides website design and development, SEO, local SEO, Google Business Profile optimisation, AI search optimisation, digital marketing, E-commerce development, AI automation, custom software and mobile app development for businesses on the Gold Coast and across Australia.',
     },
     {
       q: 'What is the difference between SEO, AEO and GEO?',
@@ -329,7 +329,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
 
             <div className="space-y-3 text-xs sm:text-sm text-[#8E9EB5] leading-relaxed">
               <p>
-                Chine Digital is a Gold Coast digital agency based in Carrara, Queensland, providing digital services to local businesses since 2017. We design and build custom websites, deliver SEO and AI search optimisation, run digital marketing campaigns, develop eCommerce stores, and create AI automation, custom software and mobile apps. Our goal is simple: help small and medium-sized businesses on the Gold Coast and across Australia get found online, win more enquiries and run more efficiently.
+                Chine Digital is a Gold Coast digital agency based in Carrara, Queensland, providing digital services to local businesses since 2017. We design and build custom websites, deliver SEO and AI search optimisation, run digital marketing campaigns, develop E-commerce stores, and create AI automation, custom software and mobile apps. Our goal is simple: help small and medium-sized businesses on the Gold Coast and across Australia get found online, win more enquiries and run more efficiently.
               </p>
               <p>
                 Rather than juggling a web designer, an SEO consultant and a software developer, you can work with one local team that understands how every piece fits together. Each project starts with your business goals, not a template. You can see the results in our{' '}
@@ -383,7 +383,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
               )}
               <div className="px-3 py-1.5 flex items-center justify-between text-xs text-[#8E9EB5]">
                 <span className="font-semibold text-white font-['Outfit']">
-                  Web · SEO · AI Search · eCommerce · Software
+                  Web · SEO · AI Search · E-commerce · Software
                 </span>
                 <span className="tabular-nums text-[#38BDF8] font-mono">
                   Carrara, QLD
@@ -405,7 +405,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
               Our 6 Core Services
             </h2>
             <p className="text-xs sm:text-sm text-[#8E9EB5] leading-relaxed">
-              Six core digital disciplines engineered in-house on the Gold Coast—covering web architecture, AI automation, eCommerce, custom software, search growth, and managed cloud care.
+              Six core digital disciplines engineered in-house on the Gold Coast—covering web architecture, AI automation, E-commerce, custom software, search growth, and managed cloud care.
             </p>
           </div>
         </div>
@@ -749,7 +749,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
               05 · Online Stores
             </div>
             <h2 className="text-xl sm:text-2xl font-extrabold text-white font-['Outfit'] tracking-tight">
-              eCommerce Website Development
+              E-commerce Website Development
             </h2>
             <p className="text-xs sm:text-sm text-[#8E9EB5] leading-relaxed">
               We build online stores on{' '}
@@ -774,7 +774,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
                 onClick={() => onNavigate('custom-ecommerce-development')}
                 className={inlineLinkClass}
               >
-                custom eCommerce platforms
+                custom E-commerce platforms
               </button>
               , with secure payments, easy product management, shipping set-up and product and category pages optimised through{' '}
               <button
@@ -782,9 +782,9 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
                 onClick={() => onNavigate('ecommerce-seo')}
                 className={inlineLinkClass}
               >
-                eCommerce SEO
+                E-commerce SEO
               </button>
-              . Whether you’re launching your first store or moving from an outdated platform, we create eCommerce websites that are simple for customers to use and practical for you to run.
+              . Whether you’re launching your first store or moving from an outdated platform, we create E-commerce websites that are simple for customers to use and practical for you to run.
             </p>
           </div>
         </div>

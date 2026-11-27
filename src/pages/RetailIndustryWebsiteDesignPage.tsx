@@ -54,7 +54,7 @@ const ACCC_SELLING_ONLINE_URL =
 const GOOGLE_ECOMMERCE_SEO_URL =
   'https://developers.google.com/search/docs/specialty/ecommerce';
 
-// Colorful tactile 3D glossy icon badge palettes (retail & eCommerce themed)
+// Colorful tactile 3D glossy icon badge palettes (retail & E-commerce themed)
 const ICON_3D_STYLES = {
   coral:
     'bg-gradient-to-br from-[#FF7A59] via-[#F97316] to-[#EA580C] shadow-[0_10px_22px_-6px_rgba(249,115,22,0.55),inset_0_2px_3px_rgba(255,255,255,0.45),inset_0_-3px_5px_rgba(154,52,18,0.45)] border border-white/25',
@@ -101,10 +101,10 @@ export const RetailIndustryWebsiteDesignPage: React.FC<
             'retail website design gold coast',
             'Shopify website design Gold Coast',
             'WooCommerce retail websites',
-            'eCommerce website design Gold Coast',
+            'E-commerce website design Gold Coast',
           ],
           serviceType:
-            'Retail Website Design, Shopify, WooCommerce, eCommerce SEO & AI Search Optimisation',
+            'Retail Website Design, Shopify, WooCommerce, E-commerce SEO & AI Search Optimisation',
           url: 'https://chinedigital.com.au/industries/retail/',
           description:
             'Custom retail website design on the Gold Coast. Shopify, WooCommerce, SEO-ready online stores and professional retail websites. Contact Chine Digital.',
@@ -170,7 +170,7 @@ export const RetailIndustryWebsiteDesignPage: React.FC<
               name: 'How much does retail website design cost on the Gold Coast?',
               acceptedAnswer: {
                 '@type': 'Answer',
-                text: 'Retail website design costs depend on the size of your website, number of products, required functionality, selected platform and any custom integrations. A straightforward retail business website will generally have different development requirements from a comprehensive eCommerce store. Contact Chine Digital to discuss your project and request a tailored quotation.',
+                text: 'Retail website design costs depend on the size of your website, number of products, required functionality, selected platform and any custom integrations. A straightforward retail business website will generally have different development requirements from a comprehensive E-commerce store. Contact Chine Digital to discuss your project and request a tailored quotation.',
               },
             },
             {
@@ -186,7 +186,7 @@ export const RetailIndustryWebsiteDesignPage: React.FC<
               name: 'Which platform is better for a retail website: Shopify or WooCommerce?',
               acceptedAnswer: {
                 '@type': 'Answer',
-                text: 'The most suitable platform depends on your business requirements. Shopify offers a hosted eCommerce environment with established online selling tools. WooCommerce provides flexible eCommerce functionality within WordPress. We consider product complexity, management preferences, integrations, ongoing costs and future requirements before recommending an approach.',
+                text: 'The most suitable platform depends on your business requirements. Shopify offers a hosted E-commerce environment with established online selling tools. WooCommerce provides flexible E-commerce functionality within WordPress. We consider product complexity, management preferences, integrations, ongoing costs and future requirements before recommending an approach.',
               },
             },
             {
@@ -202,7 +202,7 @@ export const RetailIndustryWebsiteDesignPage: React.FC<
               name: 'Can you help my retail website appear on Google?',
               acceptedAnswer: {
                 '@type': 'Answer',
-                text: 'Yes. We provide SEO services and can help establish a search-friendly website foundation. Our approach may include technical SEO, relevant page content, internal linking, local SEO and eCommerce optimisation. However, Google rankings depend on competition and other factors, and no agency can guarantee a particular search position.',
+                text: 'Yes. We provide SEO services and can help establish a search-friendly website foundation. Our approach may include technical SEO, relevant page content, internal linking, local SEO and E-commerce optimisation. However, Google rankings depend on competition and other factors, and no agency can guarantee a particular search position.',
               },
             },
             {
@@ -411,7 +411,7 @@ export const RetailIndustryWebsiteDesignPage: React.FC<
       question: 'How much does retail website design cost on the Gold Coast?',
       paragraphs: [
         'Retail website design costs depend on the size of your website, number of products, required functionality, selected platform and any custom integrations.',
-        'A straightforward retail business website will generally have different development requirements from a comprehensive eCommerce store.',
+        'A straightforward retail business website will generally have different development requirements from a comprehensive E-commerce store.',
         'Contact Chine Digital to discuss your project and request a tailored quotation.',
       ],
     },
@@ -428,8 +428,8 @@ export const RetailIndustryWebsiteDesignPage: React.FC<
         'Which platform is better for a retail website: Shopify or WooCommerce?',
       paragraphs: [
         'The most suitable platform depends on your business requirements.',
-        'Shopify offers a hosted eCommerce environment with established online selling tools.',
-        'WooCommerce provides flexible eCommerce functionality within WordPress.',
+        'Shopify offers a hosted E-commerce environment with established online selling tools.',
+        'WooCommerce provides flexible E-commerce functionality within WordPress.',
         'We consider product complexity, management preferences, integrations, ongoing costs and future requirements before recommending an approach.',
       ],
     },
@@ -444,7 +444,7 @@ export const RetailIndustryWebsiteDesignPage: React.FC<
       question: 'Can you help my retail website appear on Google?',
       paragraphs: [
         'Yes. We provide SEO services and can help establish a search-friendly website foundation.',
-        'Our approach may include technical SEO, relevant page content, internal linking, local SEO and eCommerce optimisation.',
+        'Our approach may include technical SEO, relevant page content, internal linking, local SEO and E-commerce optimisation.',
         'However, Google rankings depend on competition and other factors, and no agency can guarantee a particular search position.',
       ],
     },
@@ -532,7 +532,7 @@ export const RetailIndustryWebsiteDesignPage: React.FC<
               <div className="space-y-4 text-base text-[#CBD5E1] leading-relaxed">
                 <p>
                   Transform your retail business with professional website
-                  design and eCommerce development from Chine Digital, a Gold
+                  design and E-commerce development from Chine Digital, a Gold
                   Coast-based digital agency.
                 </p>
                 <p>
@@ -658,7 +658,7 @@ export const RetailIndustryWebsiteDesignPage: React.FC<
                 </p>
                 <p>
                   Our approach combines custom website design, responsive
-                  development, user experience (UX), eCommerce functionality and
+                  development, user experience (UX), E-commerce functionality and
                   search-friendly website architecture.
                 </p>
                 <p>
@@ -710,7 +710,7 @@ export const RetailIndustryWebsiteDesignPage: React.FC<
               </h2>
               <p className="text-base sm:text-lg text-[#CBD5E1] leading-relaxed">
                 We provide flexible retail website development solutions for new
-                businesses, established retailers and growing eCommerce brands.
+                businesses, established retailers and growing E-commerce brands.
               </p>
             </div>
 
@@ -719,7 +719,7 @@ export const RetailIndustryWebsiteDesignPage: React.FC<
                 {!ecommerce3dFailed ? (
                   <img
                     src={retailEcommerce3dImg}
-                    alt="Colorful 3D isometric retail eCommerce storefront and mobile shopping experience illustration"
+                    alt="Colorful 3D isometric retail E-commerce storefront and mobile shopping experience illustration"
                     onError={() => setEcommerce3dFailed(true)}
                     className="w-full aspect-[16/10] object-cover block"
                   />
@@ -772,12 +772,12 @@ export const RetailIndustryWebsiteDesignPage: React.FC<
               </div>
             </div>
 
-            {/* Solution 2: eCommerce Website Design and Development (Featured Card with 8 Bullets) */}
+            {/* Solution 2: E-commerce Website Design and Development (Featured Card with 8 Bullets) */}
             <div className="group nexus-card-active rounded-2xl p-7 lg:p-9 border border-[#38BDF8]/35">
               <div className="flex items-start gap-4 mb-5">
                 {render3DIcon(ShoppingCart, 'coral', 'lg')}
                 <h3 className="text-xl sm:text-2xl font-bold text-white font-['Space_Grotesk'] pt-2">
-                  eCommerce Website Design and Development
+                  E-commerce Website Design and Development
                 </h3>
               </div>
 
@@ -792,13 +792,13 @@ export const RetailIndustryWebsiteDesignPage: React.FC<
                     onClick={() => onNavigate('ecommerce-website-design')}
                     className={inlineLinkClass}
                   >
-                    eCommerce website design services
+                    E-commerce website design services
                   </button>{' '}
                   help retailers create professional online shopping
                   experiences.
                 </p>
                 <p>
-                  Depending on your business requirements, an eCommerce website
+                  Depending on your business requirements, an E-commerce website
                   can include:
                 </p>
 
@@ -833,7 +833,7 @@ export const RetailIndustryWebsiteDesignPage: React.FC<
                 <div className="space-y-3.5 text-sm sm:text-base text-[#CBD5E1] leading-relaxed">
                   <p>
                     Shopify can be an excellent choice for retailers seeking a
-                    hosted eCommerce platform with established tools for
+                    hosted E-commerce platform with established tools for
                     managing online sales.
                   </p>
                   <p>
@@ -870,7 +870,7 @@ export const RetailIndustryWebsiteDesignPage: React.FC<
                 <div className="space-y-3.5 text-sm sm:text-base text-[#CBD5E1] leading-relaxed">
                   <p>
                     For retailers who need flexibility in website design,
-                    content management and eCommerce functionality, WordPress
+                    content management and E-commerce functionality, WordPress
                     and WooCommerce offer another practical solution.
                   </p>
                   <p>
@@ -1155,11 +1155,11 @@ export const RetailIndustryWebsiteDesignPage: React.FC<
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            {/* Pillar 1: Retail SEO and eCommerce Search Visibility */}
+            {/* Pillar 1: Retail SEO and E-commerce Search Visibility */}
             <div className="group nexus-card rounded-2xl p-7 border border-white/15 bg-[#071226]/85 backdrop-blur-md">
               <div className="mb-5">{render3DIcon(Search, 'cyan')}</div>
               <h3 className="text-xl font-bold text-white font-['Space_Grotesk'] mb-4">
-                Retail SEO and eCommerce Search Visibility
+                Retail SEO and E-commerce Search Visibility
               </h3>
               <div className="space-y-3.5 text-sm sm:text-base text-[#CBD5E1] leading-relaxed">
                 <p>
@@ -1180,7 +1180,7 @@ export const RetailIndustryWebsiteDesignPage: React.FC<
                     onClick={() => onNavigate('ecommerce-seo')}
                     className={inlineLinkClass}
                   >
-                    eCommerce SEO services
+                    E-commerce SEO services
                   </button>
                   , retailers can explore opportunities to improve the
                   visibility of relevant products and categories in organic
@@ -1196,7 +1196,7 @@ export const RetailIndustryWebsiteDesignPage: React.FC<
                     rel="noopener noreferrer"
                     className={extLinkClass}
                   >
-                    <span>Google&apos;s official eCommerce SEO guidance</span>
+                    <span>Google&apos;s official E-commerce SEO guidance</span>
                     <ExternalLink className="w-3.5 h-3.5 shrink-0" />
                   </a>
                   .
@@ -1499,7 +1499,7 @@ export const RetailIndustryWebsiteDesignPage: React.FC<
               <div className="space-y-3.5 text-sm sm:text-base text-[#CBD5E1] leading-relaxed">
                 <p>
                   Some retailers need functionality beyond what a standard
-                  eCommerce platform can provide.
+                  E-commerce platform can provide.
                 </p>
                 <p>
                   Chine Digital also offers{' '}
@@ -1682,7 +1682,7 @@ export const RetailIndustryWebsiteDesignPage: React.FC<
                 <div className="space-y-3 text-sm sm:text-base text-[#CBD5E1] leading-relaxed">
                   <p>
                     Chine Digital combines website design and development with
-                    SEO, AI search optimisation, digital marketing, eCommerce
+                    SEO, AI search optimisation, digital marketing, E-commerce
                     and custom software services.
                   </p>
                   <p>
@@ -1768,7 +1768,7 @@ export const RetailIndustryWebsiteDesignPage: React.FC<
                   </p>
                   <p>
                     We also work with businesses across Australia seeking
-                    professional retail websites, eCommerce development and
+                    professional retail websites, E-commerce development and
                     digital technology solutions.
                   </p>
                   <p>
@@ -1881,7 +1881,7 @@ export const RetailIndustryWebsiteDesignPage: React.FC<
                 your goals.
               </p>
               <p>
-                We combine retail website design, eCommerce development, SEO, AI
+                We combine retail website design, E-commerce development, SEO, AI
                 search optimisation and digital technology expertise to support
                 businesses looking to build a stronger digital presence.
               </p>

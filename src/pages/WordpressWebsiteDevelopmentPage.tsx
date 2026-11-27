@@ -273,7 +273,7 @@ export const WordpressWebsiteDevelopmentPage: React.FC<
       titleAccent: 'Online Stores',
       content: (
         <>
-          For businesses selling online, WooCommerce adds eCommerce
+          For businesses selling online, WooCommerce adds E-commerce
           functionality to WordPress. We can develop product pages, categories
           and checkout journeys, with payment and shipping requirements
           considered during scoping. Explore our{' '}
@@ -282,7 +282,7 @@ export const WordpressWebsiteDevelopmentPage: React.FC<
             onClick={() => onNavigate('ecommerce-website-design')}
             className={inlineLinkClass}
           >
-            eCommerce website development services
+            E-commerce website development services
           </button>{' '}
           to discuss a store that suits your catalogue, customers and day-to-day
           operations.

@@ -288,7 +288,7 @@ export const AiAutomationPage: React.FC<AiAutomationPageProps> = ({
     {
       number: '05',
       icon: ShoppingBag,
-      titleWhite: 'eCommerce and ',
+      titleWhite: 'E-commerce and ',
       titleAccent: 'Reporting Workflows',
       paragraphs: [
         'Online stores often involve repetitive work across customer enquiries, order information, product updates and internal reporting.',
@@ -300,7 +300,7 @@ export const AiAutomationPage: React.FC<AiAutomationPageProps> = ({
             onClick={() => onNavigate('custom-ecommerce-development')}
             className={inlineLinkClass}
           >
-            eCommerce website development
+            E-commerce website development
           </button>{' '}
           capabilities allow us to consider automation alongside the buying
           experience. Any workflow involving refunds, order changes or customer
@@ -811,7 +811,7 @@ export const AiAutomationPage: React.FC<AiAutomationPageProps> = ({
                 <p>
                   Established in 2017, Chine Digital brings together custom web
                   design, website development, SEO, digital marketing, AI
-                  automation, eCommerce, software and mobile app development.
+                  automation, E-commerce, software and mobile app development.
                 </p>
                 <p>
                   Our development capabilities include PHP, HTML, CSS,

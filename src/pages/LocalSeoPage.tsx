@@ -596,7 +596,7 @@ export const LocalSeoPage: React.FC<LocalSeoPageProps> = ({
                 >
                   website development
                 </button>{' '}
-                team builds local SEO into the foundations, whether on WordPress, custom PHP or an eCommerce platform. For existing sites, a{' '}
+                team builds local SEO into the foundations, whether on WordPress, custom PHP or an E-commerce platform. For existing sites, a{' '}
                 <button
                   type="button"
                   onClick={() => onNavigate('website-redesign')}

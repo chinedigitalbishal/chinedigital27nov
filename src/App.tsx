@@ -27,16 +27,12 @@ export default function App() {
   const [selectedProject, setSelectedProject] = useState<PortfolioProject | null>(null);
   const [legalModalType, setLegalModalType] = useState<'privacy' | 'terms' | 'sitemap' | null>(null);
   const [contactInitialService, setContactInitialService] = useState('Website Design & Development');
-  const [isDarkMode, setIsDarkMode] = useState(true);
+  const isDarkMode = true;
 
-  // Sync body theme class
+  // Ensure dark theme is always active
   useEffect(() => {
-    if (isDarkMode) {
-      document.body.classList.remove('light-theme');
-    } else {
-      document.body.classList.add('light-theme');
-    }
-  }, [isDarkMode]);
+    document.body.classList.remove('light-theme');
+  }, []);
 
   // Sync clean path-based URLs (no #) for deep-linking across all routes & sub-pages
   useEffect(() => {
@@ -393,7 +389,7 @@ export default function App() {
       } else if (currentRoute === 'ecommerce-seo') {
         metaDescriptionTag.setAttribute(
           'content',
-          'Grow your online store with eCommerce SEO on the Gold Coast. Chine Digital helps Shopify, WooCommerce and custom stores attract shoppers. Get a quote.'
+          'Grow your online store with E-commerce SEO on the Gold Coast. Chine Digital helps Shopify, WooCommerce and custom stores attract shoppers. Get a quote.'
         );
       } else if (currentRoute === 'google-ads') {
         metaDescriptionTag.setAttribute(
@@ -423,12 +419,12 @@ export default function App() {
       } else if (currentRoute === 'custom-ecommerce-development') {
         metaDescriptionTag.setAttribute(
           'content',
-          'Custom eCommerce development on the Gold Coast. Chine Digital builds fast, secure online stores with the integrations, SEO and features your business needs.'
+          'Custom E-commerce development on the Gold Coast. Chine Digital builds fast, secure online stores with the integrations, SEO and features your business needs.'
         );
       } else if (currentRoute === 'services') {
         metaDescriptionTag.setAttribute(
           'content',
-          'Chine Digital provides digital services on the Gold Coast: custom web design, SEO, AI search optimisation, eCommerce, AI automation and apps. Call 0485 921 955.'
+          'Chine Digital provides digital services on the Gold Coast: custom web design, SEO, AI search optimisation, E-commerce, AI automation and apps. Call 0485 921 955.'
         );
       } else if (currentRoute === 'landing-page-design') {
         metaDescriptionTag.setAttribute(
@@ -586,7 +582,7 @@ export default function App() {
       } else if (currentRoute === 'website-redesign') {
         metaKeywordsTag.setAttribute(
           'content',
-          'Website Redesign Gold Coast, website redesign Gold Coast, website refresh Gold Coast, SEO website migration, eCommerce website redesign, custom website redesign Gold Coast'
+          'Website Redesign Gold Coast, website redesign Gold Coast, website refresh Gold Coast, SEO website migration, E-commerce website redesign, custom website redesign Gold Coast'
         );
       } else if (currentRoute === 'website-speed-optimisation') {
         metaKeywordsTag.setAttribute(
@@ -616,7 +612,7 @@ export default function App() {
       } else if (currentRoute === 'ai-chatbot-development') {
         metaKeywordsTag.setAttribute(
           'content',
-          'AI chatbot development Gold Coast, AI chatbot development Gold, custom AI chatbots Gold Coast, website chatbot development Gold Coast, eCommerce chatbot solutions Australia, CRM chatbot integration'
+          'AI chatbot development Gold Coast, AI chatbot development Gold, custom AI chatbots Gold Coast, website chatbot development Gold Coast, E-commerce chatbot solutions Australia, CRM chatbot integration'
         );
       } else if (currentRoute === 'ai-solutions') {
         metaKeywordsTag.setAttribute(
@@ -631,7 +627,7 @@ export default function App() {
       } else if (currentRoute === 'website-hosting') {
         metaKeywordsTag.setAttribute(
           'content',
-          'Website Hosting Gold Coast, Gold Coast website hosting, WordPress website hosting Gold Coast, small business website hosting Australia, eCommerce hosting Gold Coast, website hosting migration'
+          'Website Hosting Gold Coast, Gold Coast website hosting, WordPress website hosting Gold Coast, small business website hosting Australia, E-commerce hosting Gold Coast, website hosting migration'
         );
       } else if (currentRoute === 'website-maintenance') {
         metaKeywordsTag.setAttribute(
@@ -661,7 +657,7 @@ export default function App() {
       } else if (currentRoute === 'portfolio') {
         metaKeywordsTag.setAttribute(
           'content',
-          'Web Design Portfolio Gold Coast, Gold Coast web design examples, Australian business websites, eCommerce website portfolio Gold Coast, WordPress website portfolio, Chine Digital portfolio'
+          'Web Design Portfolio Gold Coast, Gold Coast web design examples, Australian business websites, E-commerce website portfolio Gold Coast, WordPress website portfolio, Chine Digital portfolio'
         );
       } else if (currentRoute === 'case-studies') {
         metaKeywordsTag.setAttribute(
@@ -711,7 +707,7 @@ export default function App() {
       } else if (currentRoute === 'industries-retail') {
         metaKeywordsTag.setAttribute(
           'content',
-          'retail website design gold coast, Shopify website design Gold Coast, WooCommerce retail websites, eCommerce website design Gold Coast, retail SEO Gold Coast, AI search optimisation for retailers'
+          'retail website design gold coast, Shopify website design Gold Coast, WooCommerce retail websites, E-commerce website design Gold Coast, retail SEO Gold Coast, AI search optimisation for retailers'
         );
       } else if (currentRoute === 'industries-tourism') {
         metaKeywordsTag.setAttribute(
@@ -726,7 +722,7 @@ export default function App() {
       } else {
         metaKeywordsTag.setAttribute(
           'content',
-          'Digital Agency Gold Coast, Chine Digital, Gold Coast digital agency, web design Gold Coast, AI automation Gold Coast, digital marketing Gold Coast, custom software development, eCommerce solutions, website maintenance, digital transformation'
+          'Digital Agency Gold Coast, Chine Digital, Gold Coast digital agency, web design Gold Coast, AI automation Gold Coast, digital marketing Gold Coast, custom software development, E-commerce solutions, website maintenance, digital transformation'
         );
       }
     }
@@ -852,7 +848,6 @@ export default function App() {
         onNavigate={handleNavigate}
         onOpenEstimator={() => setIsEstimatorOpen(true)}
         isDarkMode={isDarkMode}
-        onToggleTheme={() => setIsDarkMode(!isDarkMode)}
       />
 
       {/* Main Page Content */}
@@ -923,6 +918,7 @@ export default function App() {
         onOpenPrivacy={() => setLegalModalType('privacy')}
         onOpenTerms={() => setLegalModalType('terms')}
         onOpenSitemap={() => setLegalModalType('sitemap')}
+        onOpenEstimator={() => setIsEstimatorOpen(true)}
         isDarkMode={isDarkMode}
       />
 

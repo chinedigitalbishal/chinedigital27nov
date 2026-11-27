@@ -99,12 +99,12 @@ export const MobileAppDevelopmentPage: React.FC<
     cross: {
       label: 'Cross-Platform',
       platformLine: 'iOS + Android · Shared Codebase',
-      appTitle: 'Unified Booking & eCommerce App',
+      appTitle: 'Unified Booking & E-commerce App',
       appSubtitle: 'Connected Website, CRM & Storefront',
       items: [
         {
           title: 'Live Order & Delivery Status',
-          meta: 'Connected to eCommerce API',
+          meta: 'Connected to E-commerce API',
           status: 'Live',
         },
         {
@@ -183,11 +183,11 @@ export const MobileAppDevelopmentPage: React.FC<
     },
     {
       num: '05',
-      title: 'Customer-Facing and eCommerce Mobile Apps',
+      title: 'Customer-Facing and E-commerce Mobile Apps',
       paragraphs: [
         'Mobile applications can also provide customers with a convenient way to interact with your business.',
         'Depending on your industry, a customer-facing app might support service bookings, order tracking, account management, notifications, loyalty programmes or digital purchases.',
-        'For businesses already selling products online, mobile application development may complement an established eCommerce website.',
+        'For businesses already selling products online, mobile application development may complement an established E-commerce website.',
         <React.Fragment key="ecom-dev-link">
           We can also explore solutions that connect mobile applications with existing{' '}
           <button
@@ -195,7 +195,7 @@ export const MobileAppDevelopmentPage: React.FC<
             onClick={() => onNavigate('ecommerce-website-design')}
             className={inlineLinkClass}
           >
-            eCommerce website development
+            E-commerce website development
           </button>{' '}
           platforms, helping businesses manage customer experiences across multiple digital channels.
         </React.Fragment>,
@@ -288,7 +288,7 @@ export const MobileAppDevelopmentPage: React.FC<
     },
     {
       num: '02',
-      title: 'Retail and eCommerce',
+      title: 'Retail and E-commerce',
       paragraphs: [
         'Retail applications may support product browsing, customer accounts, purchase tracking, loyalty features and communication with existing online stores.',
         'Businesses can also explore connections between their mobile application and inventory or order management systems.',
@@ -361,7 +361,7 @@ export const MobileAppDevelopmentPage: React.FC<
             onClick={() => onNavigate('custom-ecommerce-development')}
             className={inlineLinkClass}
           >
-            eCommerce solutions
+            E-commerce solutions
           </button>
           ,{' '}
           <button
@@ -530,7 +530,7 @@ export const MobileAppDevelopmentPage: React.FC<
                 Whether you need an iPhone application, an Android app, a cross-platform solution or a mobile application connected to your existing business systems, we focus on developing technology that serves a clear purpose.
               </p>
               <p>
-                Our mobile app development services cover business applications, customer-facing platforms, booking systems, staff management tools, eCommerce applications and mobile solutions incorporating artificial intelligence (AI) and business automation.
+                Our mobile app development services cover business applications, customer-facing platforms, booking systems, staff management tools, E-commerce applications and mobile solutions incorporating artificial intelligence (AI) and business automation.
               </p>
               <p>
                 Based on the Gold Coast, Queensland, Chine Digital works with startups, small businesses and growing organisations throughout the Gold Coast and across Australia.
