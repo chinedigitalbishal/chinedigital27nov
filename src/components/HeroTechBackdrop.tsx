@@ -218,6 +218,8 @@ export const HeroTechBackdrop: React.FC = () => {
             >
               <CodeBlockLines lines={col.lines} fileName={col.fileName} />
               <CodeBlockLines lines={col.lines} fileName={col.fileName} />
+              <CodeBlockLines lines={col.lines} fileName={col.fileName} />
+              <CodeBlockLines lines={col.lines} fileName={col.fileName} />
             </div>
           </div>
         ))}
@@ -248,12 +250,19 @@ export const HeroTechBackdrop: React.FC = () => {
         <span className="absolute top-[14%] right-[36%] w-1.5 h-1.5 rounded-full bg-[#8155FF] blur-[0.5px]" />
       </div>
 
-      {/* 6. Dark Left-to-Transparent Readability Scrim (keeps left headline & CTAs razor-sharp while letting code shine) */}
+      {/* 6. Readability Scrim: desktop left-to-right fade, mobile top-to-bottom so text is legible and lower image section shines with code */}
       <div
-        className="absolute inset-0"
+        className="absolute inset-0 hidden sm:block"
         style={{
           background:
             'linear-gradient(96deg, rgba(5, 7, 13, 0.88) 0%, rgba(5, 7, 13, 0.72) 34%, rgba(8, 19, 41, 0.16) 62%, rgba(5, 7, 13, 0.22) 100%)',
+        }}
+      />
+      <div
+        className="absolute inset-0 sm:hidden"
+        style={{
+          background:
+            'linear-gradient(180deg, rgba(5, 7, 13, 0.94) 0%, rgba(5, 7, 13, 0.86) 42%, rgba(8, 19, 41, 0.20) 58%, rgba(5, 7, 13, 0.12) 88%, rgba(7, 11, 20, 0.95) 100%)',
         }}
       />
 

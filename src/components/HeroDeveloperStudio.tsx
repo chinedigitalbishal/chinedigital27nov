@@ -693,6 +693,112 @@ export const HeroDeveloperStudio: React.FC<HeroDeveloperStudioProps> = ({
           }}
         />
 
+        {/* Mobile & Small Screen Live IDE & Coding Atmosphere Behind Developer */}
+        <div
+          className="sm:hidden pointer-events-none absolute inset-x-2 top-0 bottom-6 z-0 rounded-2xl border overflow-hidden backdrop-blur-md transition-all duration-500"
+          style={{
+            borderColor: activeTech.border,
+            background:
+              'linear-gradient(180deg, rgba(7, 16, 36, 0.88) 0%, rgba(5, 11, 24, 0.94) 100%)',
+            boxShadow: `0 16px 42px -10px ${activeTech.glow}, inset 0 1px 0 rgba(255, 255, 255, 0.18)`,
+          }}
+        >
+          {/* Top IDE Window Chrome */}
+          <div className="px-3 py-1.5 border-b border-white/10 bg-[#0A1428]/95 flex items-center justify-between">
+            <div className="flex items-center gap-1.5">
+              <span className="w-2 h-2 rounded-full bg-[#EF4444]" />
+              <span className="w-2 h-2 rounded-full bg-[#F59E0B]" />
+              <span className="w-2 h-2 rounded-full bg-[#10B981]" />
+              <span className="ml-1 text-[9.5px] font-mono font-semibold text-white/90 flex items-center gap-1">
+                <Code2 className="w-3 h-3 text-[#18D5FF]" />
+                <span className="truncate max-w-[140px]">
+                  {activeTech.name} · {activeTech.fileName}
+                </span>
+              </span>
+            </div>
+            <span
+              className="text-[8.5px] font-mono px-1.5 py-0.5 rounded font-semibold tracking-wider"
+              style={{
+                backgroundColor: `${activeTech.brandColor}22`,
+                color: activeTech.brandColor,
+                border: `1px solid ${activeTech.border}`,
+              }}
+            >
+              ● {activeTech.ctaLabel}
+            </span>
+          </div>
+
+          {/* Code Body: Live Syntax Tokens + Subtle Matrix Stream */}
+          <div className="relative p-2.5 font-mono text-[9.5px] leading-[1.65] text-left overflow-hidden h-[calc(100%-30px)]">
+            {/* Background Ambient Upward-Scrolling Matrix Code */}
+            <div className="absolute inset-0 opacity-20 overflow-hidden pointer-events-none p-2">
+              <div
+                className="chine-code-track flex flex-col space-y-1"
+                style={{ animationDuration: '16s' }}
+              >
+                {[
+                  { text: 'const app = express();', color: '#18D5FF' },
+                  { text: 'await deployToEdge({ region: "au-east" });', color: '#34D399' },
+                  { text: 'SELECT * FROM clients WHERE active = 1;', color: '#F472B6' },
+                  { text: 'Shopify.checkout.initiate({ currency: "AUD" });', color: '#FBBF24' },
+                  { text: 'add_action("wp_head", "chine_schema");', color: '#60A5FA' },
+                  { text: 'Route::get("/gold-coast", [Seo::class]);', color: '#C084FC' },
+                  { text: 'export default function DigitalCore() {}', color: '#18D5FF' },
+                  { text: 'const [vitals] = useCoreWebVitals();', color: '#34D399' },
+                ].map((s, si) => (
+                  <div key={`m1-${si}`} className="flex items-center gap-2 whitespace-nowrap">
+                    <span className="text-[#64748B] w-3 text-right tabular-nums">
+                      {String(si + 1).padStart(2, '0')}
+                    </span>
+                    <span style={{ color: s.color }}>{s.text}</span>
+                  </div>
+                ))}
+                {[
+                  { text: 'const app = express();', color: '#18D5FF' },
+                  { text: 'await deployToEdge({ region: "au-east" });', color: '#34D399' },
+                  { text: 'SELECT * FROM clients WHERE active = 1;', color: '#F472B6' },
+                  { text: 'Shopify.checkout.initiate({ currency: "AUD" });', color: '#FBBF24' },
+                  { text: 'add_action("wp_head", "chine_schema");', color: '#60A5FA' },
+                  { text: 'Route::get("/gold-coast", [Seo::class]);', color: '#C084FC' },
+                  { text: 'export default function DigitalCore() {}', color: '#18D5FF' },
+                  { text: 'const [vitals] = useCoreWebVitals();', color: '#34D399' },
+                ].map((s, si) => (
+                  <div key={`m2-${si}`} className="flex items-center gap-2 whitespace-nowrap">
+                    <span className="text-[#64748B] w-3 text-right tabular-nums">
+                      {String(si + 9).padStart(2, '0')}
+                    </span>
+                    <span style={{ color: s.color }}>{s.text}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Foreground Live Selected Tech Code */}
+            <div className="relative z-10 space-y-0.5">
+              {activeTech.codeLines.map((tokens, idx) => (
+                <div
+                  key={`mob-${activeTech.id}-${idx}`}
+                  className="flex items-start gap-2 whitespace-pre overflow-hidden"
+                >
+                  <span className="text-[#64748B] select-none w-3 text-right tabular-nums shrink-0">
+                    {String(idx + 1).padStart(2, '0')}
+                  </span>
+                  <span className="truncate">
+                    {tokens.map((tok, ti) => (
+                      <span key={ti} style={{ color: tok.color }}>
+                        {tok.text}
+                      </span>
+                    ))}
+                  </span>
+                </div>
+              ))}
+            </div>
+
+            {/* Soft fade at bottom */}
+            <div className="absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-[#050B18] via-[#050B18]/70 to-transparent pointer-events-none" />
+          </div>
+        </div>
+
         {/* True Transparent PNG Cutout — Upward-Scrolling Code & Glass Panels Visible Right Behind Boy */}
         <img
           src={developerCutoutPng}
