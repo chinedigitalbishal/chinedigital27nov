@@ -46,16 +46,16 @@ import {
 } from '../components/PhpCreativeVisuals';
 
 // 10 Bespoke Generated Creative-Technology Visuals + Gold Coast Imagery
-import visual01Hero from '../assets/images/php_ct_hero_banner_1795672774819.jpg';
-import visual02ArchitectureFlow from '../assets/images/php_ct_browser_server_db_1795674896263.jpg';
-import visual03DevStudio from '../assets/images/php_ct_development_studio_1795672776234.jpg';
-import visual04LaravelApp from '../assets/images/php_ct_app_architecture_1795672777847.jpg';
-import visual05CmsStudio from '../assets/images/php_ct_cms_studio_1795674897614.jpg';
-import visual06Ecommerce from '../assets/images/php_ct_ecommerce_store_1795674899056.jpg';
-import visual07ApiMesh from '../assets/images/php_ct_api_mesh_1795674899650.jpg';
-import visual08SecurityCloud from '../assets/images/php_ct_security_cloud_1795672778932.jpg';
-import visual09DigitalMarketing from '../assets/images/php_ct_digital_marketing_1795672776689.jpg';
-import visual10DevWorkflow from '../assets/images/php_ct_dev_workflow_1795674900836.jpg';
+import visual01Hero from '../assets/images/php_development_hero_1795088094995.jpg';
+import visual02ArchitectureFlow from '../assets/images/php_custom_webapp_workspace_1795088093776.jpg';
+import visual03DevStudio from '../assets/images/wdv_custom_code_hero_1795169807571.jpg';
+import visual04LaravelApp from '../assets/images/service_work_software_apps_1795758141407.jpg';
+import visual05CmsStudio from '../assets/images/wp_seo_cms_studio_1795172356819.jpg';
+import visual06Ecommerce from '../assets/images/wdv_ecommerce_conversion_1795169810892.jpg';
+import visual07ApiMesh from '../assets/images/api_integration_hero_systems_1794897582496.jpg';
+import visual08SecurityCloud from '../assets/images/php_security_database_arch_1795088092274.jpg';
+import visual09DigitalMarketing from '../assets/images/service_work_seo_marketing_1795758142652.jpg';
+import visual10DevWorkflow from '../assets/images/digital_services_software_craft_1794825795527.jpg';
 import goldCoastImg from '../assets/images/digital_services_gold_coast_1794825795304.jpg';
 
 interface PhpWebsiteDevelopmentPageProps {
