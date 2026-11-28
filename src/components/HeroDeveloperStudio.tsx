@@ -477,7 +477,7 @@ export const HeroDeveloperStudio: React.FC<HeroDeveloperStudioProps> = ({
     MARKETING_MODES.find((m) => m.id === mktModeId) || MARKETING_MODES[0];
 
   return (
-    <div className="relative w-full overflow-hidden min-h-[410px] sm:min-h-[490px] lg:min-h-[560px] flex items-end justify-center pt-16 sm:pt-20 lg:pt-24">
+    <div className="relative w-full min-h-[410px] sm:min-h-[490px] lg:min-h-[560px] flex items-end justify-center pt-16 sm:pt-20 lg:pt-24">
       {/* 1. Luminous Curved Orbital Arc Connecting the Floating 3D Technology Logos */}
       <svg
         viewBox="0 0 720 260"

@@ -27,16 +27,12 @@
     background-color: #060A17;
     color: #FFFFFF;
     position: relative;
-    overflow-x: hidden;
-    max-width: 100vw;
-    width: 100%;
+    overflow-x: clip;
     transition: background-color 0.3s ease, color 0.3s ease;
   }
 
   #root {
-    overflow-x: hidden;
-    max-width: 100vw;
-    width: 100%;
+    overflow-x: clip;
   }
 
   body.light-theme {
