@@ -248,14 +248,14 @@ export const HomePage: React.FC<HomePageProps> = ({
   };
 
   return (
-    <div className="bg-[#070B14] text-white overflow-x-clip">
+    <div className="bg-[#070B14] text-white overflow-x-hidden w-full max-w-full">
       {/* =====================================================================
           1. FUTURISTIC 3D DEVELOPER STUDIO HERO SECTION
              (Upward-Scrolling Live Code Backdrop + Developer at Laptop +
               Curved Orbit of 9 Original-Colour 3D Technology Logos +
               Creative Design, Web Dev & Digital Marketing Glass Dashboards)
          ===================================================================== */}
-      <section className="relative overflow-hidden border-b border-white/10 bg-[#05070D]">
+      <section className="relative overflow-hidden border-b border-white/10 bg-[#05070D] w-full max-w-full">
         <HeroTechBackdrop />
 
         <div className={`${SITE_CONTAINER} relative z-10 py-12 sm:py-16 lg:py-20`}>
@@ -393,7 +393,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       {/* =====================================================================
           3. CORE 3D DIGITAL SERVICES SHOWCASE (#services-section)
          ===================================================================== */}
-      <section id="services-section" className="py-20 sm:py-24 chine-section-obsidian">
+      <section id="services-section" className="py-20 sm:py-24 chine-section-obsidian overflow-hidden w-full max-w-full">
         <div className={SITE_CONTAINER}>
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 sm:mb-14">
             <div className="space-y-3 max-w-2xl">
@@ -496,7 +496,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       {/* =====================================================================
           4. INTERACTIVE 3D ARCHITECTURAL SOLUTIONS EXPLORER (#solutions-section)
          ===================================================================== */}
-      <section id="solutions-section" className="py-20 sm:py-24 bg-[#070B14]">
+      <section id="solutions-section" className="py-20 sm:py-24 bg-[#070B14] overflow-hidden w-full max-w-full">
         <div className={SITE_CONTAINER}>
           <div className="max-w-3xl space-y-3 mb-10">
             <div className="text-xs sm:text-sm font-semibold tracking-wider uppercase text-[#00D4FF]">
@@ -595,7 +595,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       {/* =====================================================================
           5. LIVE INTERACTIVE BUILD PREVIEW & PORTFOLIO SHOWCASE
          ===================================================================== */}
-      <section className="py-20 sm:py-24 bg-[#0B1120]">
+      <section className="py-20 sm:py-24 bg-[#0B1120] overflow-hidden w-full max-w-full">
         <div className={SITE_CONTAINER}>
           {/* Interactive Featured Preview Stage */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center mb-20">
@@ -744,7 +744,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       {/* =====================================================================
           6. DELIVERY PROCESS & WHY CHOOSE CHINE DIGITAL
          ===================================================================== */}
-      <section className="py-20 sm:py-24 bg-[#070B14] relative">
+      <section className="py-20 sm:py-24 bg-[#070B14] relative overflow-hidden w-full max-w-full">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 chine-tech-grid opacity-30"
@@ -838,7 +838,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       {/* =====================================================================
           7. CLIENT FEEDBACK & STRATEGIC INSIGHTS (#insights-section)
          ===================================================================== */}
-      <section id="insights-section" className="py-20 sm:py-24 bg-[#0B1120]">
+      <section id="insights-section" className="py-20 sm:py-24 bg-[#0B1120] overflow-hidden w-full max-w-full">
         <div className={`${SITE_CONTAINER} space-y-20`}>
           {/* Genuine Client Reviews */}
           <div>
@@ -938,7 +938,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       {/* =====================================================================
           8. FINAL CONVERSION & CONSULTATION SECTION (#contact-section)
          ===================================================================== */}
-      <section id="contact-section" className="py-20 sm:py-24 bg-[#070B14] relative overflow-hidden">
+      <section id="contact-section" className="py-20 sm:py-24 bg-[#070B14] relative overflow-hidden w-full max-w-full">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 opacity-60"

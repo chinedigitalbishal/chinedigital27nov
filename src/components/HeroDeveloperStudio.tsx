@@ -477,7 +477,7 @@ export const HeroDeveloperStudio: React.FC<HeroDeveloperStudioProps> = ({
     MARKETING_MODES.find((m) => m.id === mktModeId) || MARKETING_MODES[0];
 
   return (
-    <div className="relative w-full min-h-[410px] sm:min-h-[490px] lg:min-h-[560px] flex items-end justify-center pt-16 sm:pt-20 lg:pt-24">
+    <div className="relative w-full overflow-hidden min-h-[410px] sm:min-h-[490px] lg:min-h-[560px] flex items-end justify-center pt-16 sm:pt-20 lg:pt-24">
       {/* 1. Luminous Curved Orbital Arc Connecting the Floating 3D Technology Logos */}
       <svg
         viewBox="0 0 720 260"
@@ -543,7 +543,7 @@ export const HeroDeveloperStudio: React.FC<HeroDeveloperStudioProps> = ({
               }}
             >
               {logo.renderSvg()}
-              <span className="pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity absolute -bottom-7 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded bg-[#05070D]/95 border border-white/15 text-[10px] font-semibold text-white whitespace-nowrap shadow-lg">
+              <span className="pointer-events-none opacity-0 hidden sm:group-hover:block transition-opacity absolute -bottom-7 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded bg-[#05070D]/95 border border-white/15 text-[10px] font-semibold text-white whitespace-nowrap shadow-lg">
                 {logo.name}
               </span>
             </button>

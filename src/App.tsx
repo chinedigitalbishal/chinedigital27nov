@@ -860,7 +860,7 @@ export default function App() {
 
   return (
     <div
-      className={`min-h-screen flex flex-col selection:bg-[#1677FF] selection:text-white relative transition-colors duration-300 ${
+      className={`min-h-screen flex flex-col selection:bg-[#1677FF] selection:text-white relative transition-colors duration-300 w-full max-w-full overflow-x-hidden ${
         isDarkMode ? 'bg-[#070B14] text-white' : 'bg-[#F8FAFC] text-[#0F172A]'
       }`}
     >
@@ -876,7 +876,7 @@ export default function App() {
       />
 
       {/* Main Page Content */}
-      <main className="flex-1 w-full relative z-10">
+      <main className="flex-1 w-full max-w-full relative z-10 overflow-x-hidden">
         {currentRoute !== 'home' &&
           currentRoute !== 'case-studies' &&
           currentRoute !== 'service-industries' && (

@@ -36,7 +36,7 @@ export const HeroTechShowcase: React.FC<HeroTechShowcaseProps> = ({
       {/* Controlled Blue-Cyan Atmospheric Lighting Behind Showcase */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -inset-4 sm:-inset-6 rounded-3xl opacity-60 blur-3xl"
+        className="pointer-events-none absolute inset-0 sm:-inset-4 rounded-3xl opacity-60 blur-2xl sm:blur-3xl"
         style={{
           background:
             'radial-gradient(60% 55% at 65% 30%, rgba(22, 119, 255, 0.34), transparent 72%), radial-gradient(45% 45% at 25% 80%, rgba(0, 212, 255, 0.22), transparent 75%)',
