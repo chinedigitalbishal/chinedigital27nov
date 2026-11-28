@@ -3,10 +3,8 @@ import {
   Mail,
   Phone,
   MapPin,
-  Clock,
   Send,
   Check,
-  ShieldCheck,
   Sparkles,
   HelpCircle,
   ChevronDown,
@@ -24,8 +22,6 @@ export const ContactPage: React.FC<ContactPageProps> = ({
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
   const [service, setService] = useState(initialService);
-  const [budget, setBudget] = useState('$15,000 – $30,000');
-  const [timeline, setTimeline] = useState('Standard (6–8 weeks)');
   const [message, setMessage] = useState('');
   const [submitted, setSubmitted] = useState(false);
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
@@ -70,7 +66,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                 <div className="flex items-start gap-3.5 p-4 rounded-2xl bg-[#060A17]/70 border border-white/10">
                   <Mail className="w-5 h-5 text-[#38BDF8] shrink-0 mt-0.5" />
                   <div>
-                    <div className="text-xs font-semibold text-white">Direct Project Email</div>
+                    <div className="text-xs font-semibold text-white">Email Us</div>
                     <a
                       href={`mailto:${BRAND_INFO.email}`}
                       className="text-xs text-[#38BDF8] hover:underline font-mono break-all"
@@ -86,7 +82,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                 <div className="flex items-start gap-3.5 p-4 rounded-2xl bg-[#060A17]/70 border border-white/10">
                   <Phone className="w-5 h-5 text-[#38BDF8] shrink-0 mt-0.5" />
                   <div>
-                    <div className="text-xs font-semibold text-white">Direct Line</div>
+                    <div className="text-xs font-semibold text-white">Phone No</div>
                     <a
                       href={`tel:${BRAND_INFO.phone.replace(/\s+/g, '')}`}
                       className="text-xs text-white hover:text-[#38BDF8] font-mono font-semibold"
@@ -100,25 +96,12 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                 </div>
 
                 <div className="flex items-start gap-3.5 p-4 rounded-2xl bg-[#060A17]/70 border border-white/10">
-                  <Clock className="w-5 h-5 text-[#38BDF8] shrink-0 mt-0.5" />
-                  <div>
-                    <div className="text-xs font-semibold text-white">Operating Schedule</div>
-                    <div className="text-xs text-[#8E9EB5]">{BRAND_INFO.hours}</div>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-3.5 p-4 rounded-2xl bg-[#060A17]/70 border border-white/10">
                   <MapPin className="w-5 h-5 text-[#38BDF8] shrink-0 mt-0.5" />
                   <div>
-                    <div className="text-xs font-semibold text-white">Headquarters &amp; Delivery</div>
-                    <div className="text-xs text-[#8E9EB5]">{BRAND_INFO.hq}</div>
+                    <div className="text-xs font-semibold text-white">Our Location</div>
+                    <div className="text-xs text-[#8E9EB5]">1 Mitchell Ct, Carrara QLD 4211</div>
                   </div>
                 </div>
-              </div>
-
-              <div className="p-4 rounded-2xl bg-[#060A17]/70 border border-[#38BDF8]/20 flex items-center gap-3 text-xs text-[#8E9EB5]">
-                <ShieldCheck className="w-5 h-5 text-[#38BDF8] shrink-0" />
-                <span>All prospective client consultations are strictly protected under mutual NDA.</span>
               </div>
             </div>
           </div>
@@ -190,20 +173,21 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label className="block text-xs font-medium text-white mb-1.5">
-                      Phone Number
+                      Phone No *
                     </label>
                     <input
                       type="tel"
+                      required
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
-                      placeholder="+1 (555) 000-0000"
+                      placeholder="0485 921 955"
                       className="w-full px-4 py-2.5 text-xs rounded-xl bg-[#060A17] border border-white/15 text-white placeholder-[#8E9EB5]/60 focus:outline-none focus:border-[#38BDF8]"
                     />
                   </div>
 
                   <div>
                     <label className="block text-xs font-medium text-white mb-1.5">
-                      Primary Service Required *
+                      Service Required *
                     </label>
                     <select
                       value={service}
@@ -220,43 +204,9 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div>
-                    <label className="block text-xs font-medium text-white mb-1.5">
-                      Estimated Budget
-                    </label>
-                    <select
-                      value={budget}
-                      onChange={(e) => setBudget(e.target.value)}
-                      className="w-full px-4 py-2.5 text-xs rounded-xl bg-[#060A17] border border-white/15 text-white focus:outline-none focus:border-[#38BDF8]"
-                    >
-                      <option>$5,000 – $15,000</option>
-                      <option>$15,000 – $30,000</option>
-                      <option>$30,000 – $75,000</option>
-                      <option>$75,000+</option>
-                    </select>
-                  </div>
-
-                  <div>
-                    <label className="block text-xs font-medium text-white mb-1.5">
-                      Target Timeline
-                    </label>
-                    <select
-                      value={timeline}
-                      onChange={(e) => setTimeline(e.target.value)}
-                      className="w-full px-4 py-2.5 text-xs rounded-xl bg-[#060A17] border border-white/15 text-white focus:outline-none focus:border-[#38BDF8]"
-                    >
-                      <option>Urgent (&lt; 4 weeks)</option>
-                      <option>Standard (6–8 weeks)</option>
-                      <option>Long-Term (3+ months)</option>
-                      <option>Ongoing SLA Retainer</option>
-                    </select>
-                  </div>
-                </div>
-
                 <div>
                   <label className="block text-xs font-medium text-white mb-1.5">
-                    Project Details, Requirements &amp; Goals *
+                    Message *
                   </label>
                   <textarea
                     required

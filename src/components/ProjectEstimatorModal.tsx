@@ -1,320 +1,273 @@
 import React, { useState } from 'react';
-import { X, Check, Calculator, ArrowRight, ShieldCheck, Sparkles } from 'lucide-react';
+import {
+  X,
+  Send,
+  Sparkles,
+  Phone,
+  Mail,
+  ShieldCheck,
+  CheckCircle2,
+  Clock,
+  ArrowRight,
+} from 'lucide-react';
 import { BRAND_INFO } from '../data/chineContent';
 
 interface ProjectEstimatorModalProps {
   isOpen: boolean;
   onClose: () => void;
   onSelectService?: (serviceName: string) => void;
+  initialService?: string;
 }
+
+const SERVICE_OPTIONS = [
+  'Website Design & Development',
+  'E-commerce Website Design (Shopify / WooCommerce / Custom)',
+  'AI Solutions & Automation',
+  'Custom Software & Mobile App Development',
+  'Digital Marketing & SEO Strategy',
+  'Website Support, Hosting & Maintenance',
+];
 
 export const ProjectEstimatorModal: React.FC<ProjectEstimatorModalProps> = ({
   isOpen,
   onClose,
+  initialService = 'Website Design & Development',
 }) => {
-  const [service, setService] = useState('Website Design & Development');
-  const [scale, setScale] = useState<'mvp' | 'growth' | 'enterprise'>('growth');
-  const [timeline, setTimeline] = useState<'standard' | 'accelerated' | 'flexible'>('standard');
-  const [features, setFeatures] = useState<string[]>([
-    'Custom UI/UX & Responsive Design',
-    'Technical SEO & Core Web Vitals',
-  ]);
-  const [clientName, setClientName] = useState('');
-  const [clientEmail, setClientEmail] = useState('');
-  const [clientPhone, setClientPhone] = useState('');
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+  const [phone, setPhone] = useState('');
+  const [service, setService] = useState(initialService);
+  const [message, setMessage] = useState('');
   const [submitted, setSubmitted] = useState(false);
 
   if (!isOpen) return null;
 
-  const featureOptions: Record<string, { id: string; label: string; base: number }[]> = {
-    'Website Design & Development': [
-      { id: 'design-tokens', label: 'Custom UI/UX & Responsive Design', base: 1200 },
-      { id: 'seo-pack', label: 'Technical SEO & Core Web Vitals', base: 800 },
-      { id: 'cms', label: 'Headless CMS Integration', base: 1100 },
-      { id: 'animations', label: 'Bespoke Micro-Interactions & 3D Elements', base: 950 },
-      { id: 'multilang', label: 'Multi-Language Localization', base: 700 }
-    ],
-    'AI & Software Solutions': [
-      { id: 'ai-agent', label: 'Custom AI Agent / Pipeline Integration', base: 2500 },
-      { id: 'automation', label: 'Business Process Automation Engine', base: 1800 },
-      { id: 'auth-rbac', label: 'Enterprise RBAC & Security Layer', base: 1400 },
-      { id: 'api-gateway', label: 'Custom REST/GraphQL API Gateway', base: 1200 },
-      { id: 'cloud-deploy', label: 'Cloud Infrastructure & CI/CD Setup', base: 1000 }
-    ],
-    'E-commerce Solutions': [
-      { id: 'custom-cart', label: 'High-Conversion Checkout Architecture', base: 1500 },
-      { id: 'multi-currency', label: 'Global Multi-Currency & Local Tax Engine', base: 900 },
-      { id: 'erp-sync', label: 'Inventory & ERP System Sync', base: 1400 },
-      { id: 'search-filter', label: 'Instant Search & Product Filters', base: 850 },
-      { id: 'vip-loyalty', label: 'Customer Loyalty & Subscription Engine', base: 1100 }
-    ],
-    'Digital Marketing': [
-      { id: 'seo-audit', label: 'Comprehensive Technical SEO Architecture', base: 1200 },
-      { id: 'content-clusters', label: 'High-Intent Topic Authority Clusters', base: 1400 },
-      { id: 'cro-testing', label: 'Conversion Rate Optimization (CRO)', base: 1000 },
-      { id: 'analytics-dash', label: 'Executive Analytics & Attribution Dashboard', base: 800 },
-      { id: 'paid-media', label: 'Performance Media Strategy & Ad Creative', base: 1500 }
-    ],
-    'Website Support & Maintenance': [
-      { id: 'sla-247', label: '24/7 Security & Health Monitoring SLA', base: 750 },
-      { id: 'daily-backups', label: 'Automated Offsite Cloud Backups & Recovery', base: 450 },
-      { id: 'monthly-dev', label: '15 Hours Dedicated Developer Time / Month', base: 1200 },
-      { id: 'vulnerability', label: 'Quarterly Security & Dependency Audits', base: 600 }
-    ]
-  };
-
-  const currentFeatureList = featureOptions[service] || featureOptions['Website Design & Development'];
-
-  const toggleFeature = (label: string) => {
-    setFeatures(prev =>
-      prev.includes(label) ? prev.filter(f => f !== label) : [...prev, label]
-    );
-  };
-
-  // Cost calculation
-  const baseRates: Record<string, number> = {
-    'Website Design & Development': 3500,
-    'AI & Software Solutions': 6500,
-    'E-commerce Solutions': 5200,
-    'Digital Marketing': 2800,
-    'Website Support & Maintenance': 1200
-  };
-
-  const scaleMultipliers = {
-    mvp: 0.85,
-    growth: 1.25,
-    enterprise: 2.1
-  };
-
-  const timelineMultipliers = {
-    standard: 1.0,
-    accelerated: 1.25,
-    flexible: 0.95
-  };
-
-  const currentBase = baseRates[service] || 3500;
-  const addonSum = features.reduce((acc, featName) => {
-    const item = currentFeatureList.find(f => f.label === featName);
-    return acc + (item ? item.base : 500);
-  }, 0);
-
-  const estimatedMin = Math.round(
-    (currentBase + addonSum * 0.9) * scaleMultipliers[scale] * timelineMultipliers[timeline]
-  );
-  const estimatedMax = Math.round(estimatedMin * 1.35);
-
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!clientEmail) return;
+    if (!name.trim() || !email.trim() || !phone.trim() || !message.trim()) return;
     setSubmitted(true);
   };
 
+  const handleReset = () => {
+    setSubmitted(false);
+    setName('');
+    setEmail('');
+    setPhone('');
+    setMessage('');
+    setService(initialService);
+    onClose();
+  };
+
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md overflow-y-auto">
-      <div className="relative w-full max-w-3xl my-8 bg-[#071426] border border-[#168BFF]/30 rounded-2xl p-6 sm:p-8 shadow-2xl text-white">
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-md overflow-y-auto"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+    >
+      <div className="relative w-full max-w-2xl my-6 bg-gradient-to-b from-[#0A1224] via-[#070D1F] to-[#040711] border border-[#1677FF]/35 rounded-3xl p-6 sm:p-8 shadow-[0_25px_70px_rgba(0,0,0,0.85)] text-white overflow-hidden">
+        {/* Top Electric Luminescence Accent */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-[#00D4FF] to-transparent shadow-[0_0_12px_#00D4FF]"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-80 h-36 bg-[#00D4FF]/10 blur-[80px] rounded-full"
+        />
+
         {/* Close Button */}
         <button
+          type="button"
           onClick={onClose}
-          className="absolute top-5 right-5 p-2 text-[#A8B3C7] hover:text-white rounded-lg hover:bg-[#0d1e38] transition-colors"
+          className="absolute top-5 right-5 p-2 text-[#AAB5C8] hover:text-white rounded-xl hover:bg-white/10 transition-colors cursor-pointer z-10"
           aria-label="Close quote modal"
         >
           <X className="w-5 h-5" />
         </button>
 
-        {/* Modal Header */}
-        <div className="flex items-center gap-3 mb-6">
-          <div className="w-10 h-10 rounded-xl bg-[#0866FF]/20 border border-[#168BFF]/40 flex items-center justify-center text-[#38BDF8]">
-            <Calculator className="w-5 h-5" />
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-white font-['Outfit']">
-              Project Scope & Cost Estimator
-            </h2>
-            <p className="text-xs sm:text-sm text-[#A8B3C7]">
-              Configure your digital requirements to receive a real-time transparent estimate.
-            </p>
-          </div>
-        </div>
-
         {submitted ? (
-          <div className="py-12 text-center space-y-4">
-            <div className="w-16 h-16 mx-auto rounded-full bg-[#0866FF]/20 border border-[#38BDF8] flex items-center justify-center text-[#38BDF8]">
-              <Check className="w-8 h-8" />
+          <div className="py-8 sm:py-12 text-center space-y-5">
+            <div className="w-16 h-16 mx-auto rounded-2xl bg-[#00D4FF]/15 border border-[#00D4FF]/40 flex items-center justify-center text-[#00D4FF] shadow-[0_0_30px_rgba(0,212,255,0.25)]">
+              <CheckCircle2 className="w-9 h-9" />
             </div>
-            <h3 className="text-2xl font-bold text-white font-['Outfit']">
-              Estimation Received!
-            </h3>
-            <p className="text-sm text-[#A8B3C7] max-w-md mx-auto">
-              Thank you, <span className="text-white font-medium">{clientName || 'Partner'}</span>. Our technical director has received your specification ({service} · ${estimatedMin.toLocaleString()} - ${estimatedMax.toLocaleString()}) and will reach out to <span className="text-[#38BDF8]">{clientEmail}</span> within 24 hours.
-            </p>
-            <div className="pt-4 flex justify-center gap-3">
+
+            <div className="space-y-2">
+              <h3 className="text-2xl sm:text-3xl font-extrabold text-white font-['Outfit']">
+                Quote Request Received!
+              </h3>
+              <p className="text-sm text-[#AAB5C8] max-w-lg mx-auto leading-relaxed">
+                Thank you, <strong className="text-white">{name}</strong>. We have received your project details for{' '}
+                <span className="text-[#00D4FF] font-semibold">{service}</span>. Our Gold Coast senior team will review your requirements and send a comprehensive fixed-scope proposal to{' '}
+                <span className="text-white font-mono">{email}</span> within 24 hours.
+              </p>
+            </div>
+
+            <div className="p-4 rounded-2xl bg-[#060A17]/80 border border-white/10 max-w-md mx-auto text-xs text-[#AAB5C8] space-y-1.5">
+              <div className="flex items-center justify-center gap-2 text-white font-medium">
+                <Phone className="w-4 h-4 text-[#00D4FF]" />
+                <span>Need immediate consultation?</span>
+              </div>
+              <div>
+                Call our direct Gold Coast desk:{' '}
+                <a href={`tel:${BRAND_INFO.phone.replace(/\s+/g, '')}`} className="text-[#00D4FF] font-semibold hover:underline">
+                  {BRAND_INFO.phone}
+                </a>
+              </div>
+            </div>
+
+            <div className="pt-2">
               <button
-                onClick={() => {
-                  setSubmitted(false);
-                  onClose();
-                }}
-                className="px-6 py-2.5 rounded-lg bg-[#0866FF] text-white text-sm font-medium hover:bg-[#168BFF] transition-colors"
+                type="button"
+                onClick={handleReset}
+                className="chine-btn-primary px-8 py-3 rounded-xl text-xs font-semibold tracking-wide text-white cursor-pointer inline-flex items-center gap-2 shadow-lg"
               >
-                Return to Site
+                <span>Done</span>
               </button>
             </div>
           </div>
         ) : (
           <div className="space-y-6">
-            {/* Step 1: Select Service */}
-            <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-[#38BDF8] mb-2">
-                1. Select Digital Service
-              </label>
-              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2">
-                {[
-                  'Website Design & Development',
-                  'AI & Software Solutions',
-                  'E-commerce Solutions',
-                  'Digital Marketing',
-                  'Website Support & Maintenance'
-                ].map((s) => (
-                  <button
-                    key={s}
-                    type="button"
-                    onClick={() => {
-                      setService(s);
-                      setFeatures([]);
-                    }}
-                    className={`p-3 text-left rounded-xl text-xs font-medium border transition-all ${
-                      service === s
-                        ? 'bg-[#0866FF]/20 border-[#168BFF] text-white shadow-sm'
-                        : 'bg-[#05070B]/60 border-white/10 text-[#A8B3C7] hover:border-white/20'
-                    }`}
+            {/* Modal Header */}
+            <div className="space-y-2 pr-8">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#1677FF]/15 border border-[#1677FF]/35 text-[#00D4FF] text-xs font-semibold tracking-wider uppercase">
+                <Sparkles className="w-3.5 h-3.5 text-[#00D4FF]" />
+                <span>Fast 24-Hour Fixed Scope Proposal</span>
+              </div>
+              <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white font-['Outfit']">
+                Get a Free Quote
+              </h2>
+              <p className="text-xs sm:text-sm text-[#AAB5C8] leading-relaxed">
+                Tell us about your project requirements and goals. Our Gold Coast digital engineering team will prepare an upfront, transparent proposal tailored to your needs.
+              </p>
+            </div>
+
+            {/* Quick Guarantees Strip */}
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 p-3 rounded-2xl bg-[#060A17]/80 border border-white/10 text-[11px] text-[#AAB5C8]">
+              <div className="flex items-center gap-2">
+                <ShieldCheck className="w-4 h-4 text-[#00D4FF] shrink-0" />
+                <span>100% Australian Built</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <Clock className="w-4 h-4 text-[#00D4FF] shrink-0" />
+                <span>&lt;24hr Response Time</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <Sparkles className="w-4 h-4 text-[#00D4FF] shrink-0" />
+                <span>Fixed-Price Guarantee</span>
+              </div>
+            </div>
+
+            {/* The Quote Request Form */}
+            <form onSubmit={handleSubmit} className="space-y-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label htmlFor="quote-modal-name" className="block text-xs font-semibold text-[#AAB5C8] mb-1.5">
+                    Your Name *
+                  </label>
+                  <input
+                    id="quote-modal-name"
+                    type="text"
+                    required
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    placeholder="e.g. Jane Smith"
+                    className="w-full px-4 py-2.5 rounded-xl bg-[#0B152A] border border-white/15 text-xs sm:text-sm text-white placeholder-[#AAB5C8]/45 focus:outline-none focus:border-[#00D4FF] transition-colors"
+                  />
+                </div>
+
+                <div>
+                  <label htmlFor="quote-modal-email" className="block text-xs font-semibold text-[#AAB5C8] mb-1.5">
+                    Email *
+                  </label>
+                  <input
+                    id="quote-modal-email"
+                    type="email"
+                    required
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="jane@company.com.au"
+                    className="w-full px-4 py-2.5 rounded-xl bg-[#0B152A] border border-white/15 text-xs sm:text-sm text-white placeholder-[#AAB5C8]/45 focus:outline-none focus:border-[#00D4FF] transition-colors"
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label htmlFor="quote-modal-phone" className="block text-xs font-semibold text-[#AAB5C8] mb-1.5">
+                    Phone No *
+                  </label>
+                  <input
+                    id="quote-modal-phone"
+                    type="tel"
+                    required
+                    value={phone}
+                    onChange={(e) => setPhone(e.target.value)}
+                    placeholder="0485 921 955"
+                    className="w-full px-4 py-2.5 rounded-xl bg-[#0B152A] border border-white/15 text-xs sm:text-sm text-white placeholder-[#AAB5C8]/45 focus:outline-none focus:border-[#00D4FF] transition-colors"
+                  />
+                </div>
+
+                <div>
+                  <label htmlFor="quote-modal-service" className="block text-xs font-semibold text-[#AAB5C8] mb-1.5">
+                    Service Required *
+                  </label>
+                  <select
+                    id="quote-modal-service"
+                    value={service}
+                    onChange={(e) => setService(e.target.value)}
+                    className="w-full px-4 py-2.5 rounded-xl bg-[#0B152A] border border-white/15 text-xs sm:text-sm text-white focus:outline-none focus:border-[#00D4FF] transition-colors cursor-pointer"
                   >
-                    {s}
-                  </button>
-                ))}
+                    {SERVICE_OPTIONS.map((opt) => (
+                      <option key={opt} value={opt} className="bg-[#0B152A] text-white">
+                        {opt}
+                      </option>
+                    ))}
+                  </select>
+                </div>
               </div>
-            </div>
 
-            {/* Step 2: Project Scale */}
-            <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-[#38BDF8] mb-2">
-                2. Project Scale
-              </label>
-              <div className="grid grid-cols-3 gap-3">
-                {[
-                  { id: 'mvp', title: 'Startup / MVP', desc: 'Fast, focused launch' },
-                  { id: 'growth', title: 'Growth Business', desc: 'Scale & optimization' },
-                  { id: 'enterprise', title: 'Enterprise Core', desc: 'Custom high-volume' }
-                ].map((item) => (
-                  <button
-                    key={item.id}
-                    type="button"
-                    onClick={() => setScale(item.id as 'mvp' | 'growth' | 'enterprise')}
-                    className={`p-3 text-left rounded-xl border transition-all ${
-                      scale === item.id
-                        ? 'bg-[#0866FF]/20 border-[#168BFF] text-white'
-                        : 'bg-[#05070B]/60 border-white/10 text-[#A8B3C7] hover:border-white/20'
-                    }`}
-                  >
-                    <div className="text-xs font-bold text-white">{item.title}</div>
-                    <div className="text-[10px] text-[#A8B3C7]">{item.desc}</div>
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            {/* Step 3: Key Features & Modules */}
-            <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-[#38BDF8] mb-2">
-                3. Essential Features & Modules
-              </label>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                {currentFeatureList.map((f) => {
-                  const active = features.includes(f.label);
-                  return (
-                    <button
-                      key={f.id}
-                      type="button"
-                      onClick={() => toggleFeature(f.label)}
-                      className={`flex items-center justify-between p-2.5 rounded-lg border text-xs text-left transition-all ${
-                        active
-                          ? 'bg-[#0866FF]/15 border-[#38BDF8]/60 text-white'
-                          : 'bg-[#05070B]/40 border-white/5 text-[#A8B3C7] hover:border-white/15'
-                      }`}
-                    >
-                      <span className="truncate pr-2">{f.label}</span>
-                      <div
-                        className={`w-4 h-4 rounded shrink-0 flex items-center justify-center border ${
-                          active
-                            ? 'bg-[#0866FF] border-[#38BDF8] text-white'
-                            : 'border-white/20'
-                        }`}
-                      >
-                        {active && <Check className="w-3 h-3" />}
-                      </div>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* Live Estimation Output Banner */}
-            <div className="p-4 rounded-xl bg-gradient-to-r from-[#05070B] via-[#071426] to-[#0866FF]/20 border border-[#168BFF]/40 flex flex-col sm:flex-row items-center justify-between gap-4">
               <div>
-                <div className="text-[11px] uppercase tracking-wider text-[#A8B3C7]">
-                  Estimated Investment Range
-                </div>
-                <div className="text-2xl sm:text-3xl font-extrabold text-white font-['Outfit']">
-                  ${estimatedMin.toLocaleString()} – ${estimatedMax.toLocaleString()}{' '}
-                  <span className="text-xs font-normal text-[#38BDF8]">USD</span>
-                </div>
-                <div className="text-[11px] text-[#A8B3C7] mt-0.5">
-                  Est. delivery: {scale === 'mvp' ? '2–4 weeks' : scale === 'growth' ? '5–8 weeks' : '8–14 weeks'} · Code equity & SLA included
-                </div>
-              </div>
-
-              <div className="flex items-center gap-2 text-xs text-[#A8B3C7]">
-                <ShieldCheck className="w-4 h-4 text-[#38BDF8]" />
-                <span>Established 2017 · Fixed scope guarantee</span>
-              </div>
-            </div>
-
-            {/* Step 4: Contact & Submission Form */}
-            <form onSubmit={handleSubmit} className="space-y-3 pt-2">
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                <input
-                  type="text"
+                <label htmlFor="quote-modal-message" className="block text-xs font-semibold text-[#AAB5C8] mb-1.5">
+                  Message *
+                </label>
+                <textarea
+                  id="quote-modal-message"
                   required
-                  placeholder="Your Full Name"
-                  value={clientName}
-                  onChange={(e) => setClientName(e.target.value)}
-                  className="w-full px-3 py-2 text-xs rounded-lg bg-[#05070B] border border-white/15 text-white placeholder-[#A8B3C7]/60 focus:outline-none focus:border-[#38BDF8]"
-                />
-                <input
-                  type="email"
-                  required
-                  placeholder="Business Email"
-                  value={clientEmail}
-                  onChange={(e) => setClientEmail(e.target.value)}
-                  className="w-full px-3 py-2 text-xs rounded-lg bg-[#05070B] border border-white/15 text-white placeholder-[#A8B3C7]/60 focus:outline-none focus:border-[#38BDF8]"
-                />
-                <input
-                  type="tel"
-                  placeholder="Phone Number (Optional)"
-                  value={clientPhone}
-                  onChange={(e) => setClientPhone(e.target.value)}
-                  className="w-full px-3 py-2 text-xs rounded-lg bg-[#05070B] border border-white/15 text-white placeholder-[#A8B3C7]/60 focus:outline-none focus:border-[#38BDF8]"
+                  rows={3}
+                  value={message}
+                  onChange={(e) => setMessage(e.target.value)}
+                  placeholder="Tell us about your project goals, current platform, timeline, or deliverables..."
+                  className="w-full px-4 py-2.5 rounded-xl bg-[#0B152A] border border-white/15 text-xs sm:text-sm text-white placeholder-[#AAB5C8]/45 focus:outline-none focus:border-[#00D4FF] transition-colors resize-none"
                 />
               </div>
 
-              <div className="flex items-center justify-between pt-2">
-                <div className="text-[11px] text-[#A8B3C7]">
-                  Questions? Direct email: <a href={`mailto:${BRAND_INFO.email}`} className="text-[#38BDF8] hover:underline">{BRAND_INFO.email}</a>
+              {/* Bottom Actions & Support Contact */}
+              <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
+                <div className="flex items-center gap-3 text-xs text-[#AAB5C8]">
+                  <a
+                    href={`tel:${BRAND_INFO.phone.replace(/\s+/g, '')}`}
+                    className="hover:text-[#00D4FF] transition-colors flex items-center gap-1.5"
+                  >
+                    <Phone className="w-3.5 h-3.5 text-[#00D4FF]" />
+                    <span className="tabular-nums font-medium">{BRAND_INFO.phone}</span>
+                  </a>
+                  <span className="text-white/20">·</span>
+                  <a
+                    href={`mailto:${BRAND_INFO.email}`}
+                    className="hover:text-[#00D4FF] transition-colors flex items-center gap-1.5 truncate max-w-[200px]"
+                  >
+                    <Mail className="w-3.5 h-3.5 text-[#00D4FF]" />
+                    <span>{BRAND_INFO.email}</span>
+                  </a>
                 </div>
+
                 <button
                   type="submit"
-                  className="px-6 py-2.5 rounded-lg bg-[#0866FF] hover:bg-[#168BFF] text-white text-xs font-semibold flex items-center gap-2 transition-all shadow-md shadow-[#0866FF]/30 whitespace-nowrap"
+                  className="chine-btn-primary w-full sm:w-auto px-7 py-3 rounded-xl text-xs sm:text-sm font-semibold tracking-wide text-white inline-flex items-center justify-center gap-2 cursor-pointer shadow-lg hover:scale-[1.02] transition-transform duration-200"
                 >
-                  <span>Submit Estimate Request</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
+                  <span>Get a Free Quote</span>
+                  <ArrowRight className="w-4 h-4" />
                 </button>
               </div>
             </form>

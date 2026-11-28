@@ -232,7 +232,7 @@ export const PricingTiersSection: React.FC<PricingTiersSectionProps> = ({
           onClick={onOpenEstimator}
           className="text-xs sm:text-sm font-semibold text-[#38BDF8] hover:underline whitespace-nowrap shrink-0 cursor-pointer"
         >
-          Launch Cost Calculator →
+          Get a Free Quote →
         </button>
       </div>
     </div>

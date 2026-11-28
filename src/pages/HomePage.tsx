@@ -225,6 +225,7 @@ export const HomePage: React.FC<HomePageProps> = ({
   // Quick Consultation Form State
   const [leadName, setLeadName] = useState('');
   const [leadEmail, setLeadEmail] = useState('');
+  const [leadPhone, setLeadPhone] = useState('');
   const [leadService, setLeadService] = useState('Website Design & Development');
   const [leadNotes, setLeadNotes] = useState('');
   const [leadSubmitted, setLeadSubmitted] = useState(false);
@@ -990,7 +991,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                   onClick={onOpenEstimator}
                   className="px-5 py-2.5 rounded-xl border border-[#1677FF]/45 bg-[#0D1424] hover:border-[#00D4FF] text-xs sm:text-sm font-semibold text-white transition-colors cursor-pointer"
                 >
-                  Open Cost Calculator
+                  Get a Free Quote
                 </button>
                 <button
                   type="button"
@@ -1025,6 +1026,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                       setLeadSubmitted(false);
                       setLeadName('');
                       setLeadEmail('');
+                      setLeadPhone('');
                       setLeadNotes('');
                     }}
                     className="px-5 py-2.5 rounded-xl border border-white/15 text-xs font-semibold text-white hover:border-[#00D4FF] transition-colors cursor-pointer"
@@ -1057,7 +1059,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                         htmlFor="home-lead-email"
                         className="block text-xs font-semibold text-[#AAB5C8] mb-1.5"
                       >
-                        Work Email *
+                        Email *
                       </label>
                       <input
                         id="home-lead-email"
@@ -1071,32 +1073,51 @@ export const HomePage: React.FC<HomePageProps> = ({
                     </div>
                   </div>
 
-                  <div>
-                    <label
-                      htmlFor="home-lead-service"
-                      className="block text-xs font-semibold text-[#AAB5C8] mb-1.5"
-                    >
-                      Primary Service
-                    </label>
-                    <select
-                      id="home-lead-service"
-                      value={leadService}
-                      onChange={(e) => setLeadService(e.target.value)}
-                      className="w-full px-4 py-3 rounded-xl bg-[#0D1424] border border-white/15 text-sm text-white focus:outline-none focus:border-[#00D4FF]"
-                    >
-                      <option value="Website Design & Development">
-                        Website Design &amp; Development
-                      </option>
-                      <option value="E-commerce Online Store">E-commerce Online Store</option>
-                      <option value="AI Automation & Chatbots">AI Automation &amp; Chatbots</option>
-                      <option value="Custom Software / Mobile App">
-                        Custom Software / Mobile App
-                      </option>
-                      <option value="SEO & Google Ads">SEO &amp; Google Ads</option>
-                      <option value="Hosting, Domains & Maintenance">
-                        Hosting, Domains &amp; Maintenance
-                      </option>
-                    </select>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label
+                        htmlFor="home-lead-phone"
+                        className="block text-xs font-semibold text-[#AAB5C8] mb-1.5"
+                      >
+                        Phone No *
+                      </label>
+                      <input
+                        id="home-lead-phone"
+                        type="tel"
+                        required
+                        value={leadPhone}
+                        onChange={(e) => setLeadPhone(e.target.value)}
+                        placeholder="0485 921 955"
+                        className="w-full px-4 py-3 rounded-xl bg-[#0D1424] border border-white/15 text-sm text-white placeholder-[#AAB5C8]/50 focus:outline-none focus:border-[#00D4FF]"
+                      />
+                    </div>
+                    <div>
+                      <label
+                        htmlFor="home-lead-service"
+                        className="block text-xs font-semibold text-[#AAB5C8] mb-1.5"
+                      >
+                        Service Required *
+                      </label>
+                      <select
+                        id="home-lead-service"
+                        value={leadService}
+                        onChange={(e) => setLeadService(e.target.value)}
+                        className="w-full px-4 py-3 rounded-xl bg-[#0D1424] border border-white/15 text-sm text-white focus:outline-none focus:border-[#00D4FF]"
+                      >
+                        <option value="Website Design & Development">
+                          Website Design &amp; Development
+                        </option>
+                        <option value="E-commerce Online Store">E-commerce Online Store</option>
+                        <option value="AI Automation & Chatbots">AI Automation &amp; Chatbots</option>
+                        <option value="Custom Software / Mobile App">
+                          Custom Software / Mobile App
+                        </option>
+                        <option value="SEO & Google Ads">SEO &amp; Google Ads</option>
+                        <option value="Hosting, Domains & Maintenance">
+                          Hosting, Domains &amp; Maintenance
+                        </option>
+                      </select>
+                    </div>
                   </div>
 
                   <div>
@@ -1104,14 +1125,15 @@ export const HomePage: React.FC<HomePageProps> = ({
                       htmlFor="home-lead-notes"
                       className="block text-xs font-semibold text-[#AAB5C8] mb-1.5"
                     >
-                      Project Goals
+                      Message *
                     </label>
                     <textarea
                       id="home-lead-notes"
+                      required
                       rows={3}
                       value={leadNotes}
                       onChange={(e) => setLeadNotes(e.target.value)}
-                      placeholder="Share your goals, timeline, or current website URL..."
+                      placeholder="Share your goals, requirements, timeline, or current website URL..."
                       className="w-full px-4 py-3 rounded-xl bg-[#0D1424] border border-white/15 text-sm text-white placeholder-[#AAB5C8]/50 focus:outline-none focus:border-[#00D4FF] resize-none"
                     />
                   </div>

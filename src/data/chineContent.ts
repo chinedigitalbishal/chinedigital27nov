@@ -25,8 +25,8 @@ export const BRAND_INFO = {
   phone: '0485 921 955',
   phoneDisplay: '0485 921 955',
   contactNotice: 'CONTACT US DAILY',
-  location: 'Gold Coast, QLD, Australia',
-  hq: 'Gold Coast, QLD · Serving Australia & Global Businesses Worldwide',
+  location: '1 Mitchell Ct, Carrara QLD 4211',
+  hq: '1 Mitchell Ct, Carrara QLD 4211',
   hours: 'Mon – Sun: Daily Support & Consultations (0485 921 955)',
   primaryKeyword: 'Digital Agency Gold Coast',
   supportingKeywords: [

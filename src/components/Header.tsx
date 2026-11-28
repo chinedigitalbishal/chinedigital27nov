@@ -13,7 +13,6 @@ import {
   Globe,
   Wrench,
   BookOpen,
-  FileText,
   Package,
   Sparkles,
   Code2,
@@ -242,20 +241,7 @@ export const Header: React.FC<HeaderProps> = ({
               Home
             </button>
 
-            {/* 2. About */}
-            <button
-              type="button"
-              onClick={() => handleNavClick('about')}
-              className={`transition-colors cursor-pointer py-1.5 px-2 rounded-lg whitespace-nowrap ${
-                currentRoute === 'about'
-                  ? 'text-white font-semibold bg-white/5'
-                  : 'hover:text-white hover:bg-white/5'
-              }`}
-            >
-              About
-            </button>
-
-            {/* 3. AI Solutions (Dropdown) */}
+            {/* 2. AI Solutions (Dropdown) */}
             <div
               className="relative"
               onMouseEnter={() => openDropdown('ai')}
@@ -673,7 +659,7 @@ export const Header: React.FC<HeaderProps> = ({
                             }}
                             className="font-semibold cursor-pointer text-[#00D4FF] hover:text-white transition-colors"
                           >
-                            Launch Scope Estimator →
+                            Get a Free Quote →
                           </button>
                         </div>
                       </div>
@@ -783,20 +769,6 @@ export const Header: React.FC<HeaderProps> = ({
               >
                 <Home className="w-4 h-4 text-[#00D4FF]" />
                 <span>Home</span>
-              </button>
-
-              {/* About */}
-              <button
-                type="button"
-                onClick={() => handleNavClick('about')}
-                className={`w-full text-left px-3 py-2 rounded-lg flex items-center gap-2 cursor-pointer ${
-                  currentRoute === 'about'
-                    ? 'bg-[#1677FF]/20 text-[#00D4FF] font-semibold'
-                    : 'text-white hover:bg-white/5'
-                }`}
-              >
-                <FileText className="w-4 h-4 text-[#00D4FF]" />
-                <span>About</span>
               </button>
 
               {/* Mobile Accordion: AI Solutions */}
@@ -1099,7 +1071,7 @@ export const Header: React.FC<HeaderProps> = ({
                 }}
                 className="w-full py-2.5 text-center text-xs font-semibold rounded-xl border text-[#00D4FF] bg-[#0D1424] border-[#00D4FF]/30 cursor-pointer"
               >
-                Calculate Project Scope
+                Get a Free Quote
               </button>
               <button
                 type="button"

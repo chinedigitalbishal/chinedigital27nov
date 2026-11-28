@@ -7,7 +7,6 @@ import {
   Mail,
   MapPin,
   Phone,
-  Calculator,
 } from 'lucide-react';
 import { ChineLogo } from './ChineLogo';
 import { BRAND_INFO } from '../data/chineContent';
@@ -149,73 +148,7 @@ export const Footer: React.FC<FooterProps> = ({
 
       <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 pt-14 sm:pt-16 pb-10 relative z-10">
         {/* =========================================================================
-            1. PRE-FOOTER: EXECUTIVE INDUSTRIAL ENGINEERING ACTION BANNER
-           ========================================================================= */}
-        <div className="relative rounded-2xl border border-[#1677FF]/30 bg-gradient-to-r from-[#070D1F]/95 via-[#0A142E]/90 to-[#070D1F]/95 p-6 sm:p-8 lg:p-10 mb-14 overflow-hidden backdrop-blur-2xl shadow-[0_24px_60px_-15px_rgba(0,0,0,0.9)]">
-          {/* Top highlight glow */}
-          <div className="pointer-events-none absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-[#00D4FF] to-transparent" />
-
-          {/* Background subtle radial beam */}
-          <div className="pointer-events-none absolute -right-20 -bottom-20 w-80 h-80 bg-[#00D4FF]/10 blur-[90px] rounded-full" />
-
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-8 relative z-10">
-            {/* Left Content */}
-            <div className="max-w-2xl space-y-3">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#1677FF]/15 border border-[#1677FF]/35 text-[#00D4FF] text-xs font-semibold tracking-wider uppercase">
-                <span className="relative flex h-2 w-2">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#00D4FF] opacity-75" />
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-[#00D4FF]" />
-                </span>
-                <span>Industrial-Grade Digital Engineering · Est. 2017</span>
-              </div>
-
-              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight font-['Outfit']">
-                Ready to Architect Your{' '}
-                <span className="bg-gradient-to-r from-[#00D4FF] via-[#38BDF8] to-[#1677FF] bg-clip-text text-transparent">
-                  Digital Infrastructure?
-                </span>
-              </h2>
-
-              <p className="text-sm text-[#AAB5C8] leading-relaxed max-w-xl">
-                From high-performing web platforms and custom business software to AI
-                automation pipelines and specialized industrial sector solutions—we build
-                scalable digital assets that deliver measurable growth.
-              </p>
-            </div>
-
-            {/* Right Action Buttons */}
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0">
-              {onOpenEstimator && (
-                <button
-                  type="button"
-                  onClick={onOpenEstimator}
-                  className="px-5 py-3 rounded-xl bg-[#00D4FF]/10 hover:bg-[#00D4FF]/20 border border-[#00D4FF]/40 text-[#00D4FF] hover:text-white font-semibold text-xs tracking-wide transition-all duration-200 inline-flex items-center justify-center gap-2 cursor-pointer shadow-[0_0_24px_-4px_rgba(0,212,255,0.25)] hover:scale-[1.02]"
-                >
-                  <Calculator className="w-4 h-4 text-[#00D4FF]" />
-                  <span>Launch Scope Estimator</span>
-                </button>
-              )}
-
-              <button
-                type="button"
-                onClick={() => {
-                  onNavigate('home');
-                  window.setTimeout(() => {
-                    const el = document.getElementById('contact-section');
-                    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                  }, 120);
-                }}
-                className="chine-btn-primary px-6 py-3 rounded-xl font-semibold text-xs tracking-wide text-white inline-flex items-center justify-center gap-2 cursor-pointer hover:scale-[1.02] transition-transform duration-200"
-              >
-                <span>Start a Project</span>
-                <ArrowUpRight className="w-4 h-4" />
-              </button>
-            </div>
-          </div>
-        </div>
-
-        {/* =========================================================================
-            2. MAIN STRUCTURED TECHNICAL 4-COLUMN FOOTER GRID
+            MAIN STRUCTURED TECHNICAL 4-COLUMN FOOTER GRID
            ========================================================================= */}
         <div
           className={`grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-8 pb-14 border-b ${
