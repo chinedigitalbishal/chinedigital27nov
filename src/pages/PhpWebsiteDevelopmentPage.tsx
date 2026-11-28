@@ -57,6 +57,11 @@ import visual08SecurityCloud from '../assets/images/php_security_database_arch_1
 import visual09DigitalMarketing from '../assets/images/service_work_seo_marketing_1795758142652.jpg';
 import visual10DevWorkflow from '../assets/images/digital_services_software_craft_1794825795527.jpg';
 import goldCoastImg from '../assets/images/digital_services_gold_coast_1794825795304.jpg';
+import service03LaravelFrameworkImg from '../assets/images/saas_platform_hero_1795069340003.jpg';
+import service07LegacyMigrationImg from '../assets/images/wdr_redesign_hero_1795170928704.jpg';
+import hostingSecurityImg from '../assets/images/hosting_security_performance_1795409490324.jpg';
+import portfolioAbundantHotWaterImg from '../assets/images/portfolio_abundanthotwater.jpg';
+import portfolioDougsFencingImg from '../assets/images/portfolio_dougsfencing.jpg';
 
 interface PhpWebsiteDevelopmentPageProps {
   onNavigate: (route: PageRoute) => void;
@@ -857,59 +862,70 @@ export const PhpWebsiteDevelopmentPage: React.FC<PhpWebsiteDevelopmentPageProps>
               </article>
 
               {/* Service 03 — Laravel and PHP Framework Development (Code Blueprint Bay) */}
-              <article className="lg:col-span-4 group rounded-2xl overflow-hidden php-ct-surface border border-white/10 hover:border-[#8055F6]/50 transition-colors flex flex-col justify-between p-6 sm:p-7 gap-6">
-                <div className="space-y-4">
-                  <div className="flex items-center justify-between">
-                    <span className="w-10 h-10 rounded-xl bg-[#8055F6]/15 border border-[#8055F6]/35 flex items-center justify-center text-[#B56BFF]">
-                      <Layers className="w-5 h-5" />
-                    </span>
-                    <span className="font-mono text-xs text-[#B56BFF] tabular-nums">
-                      03
-                    </span>
-                  </div>
-                  <h3 className="text-xl font-bold text-[#F5F7FF] leading-snug">
-                    Laravel and PHP Framework Development
-                  </h3>
-                  <p className="text-sm sm:text-[15px] text-[#C5D0E4] leading-relaxed">
-                    We use modern PHP frameworks such as Laravel for structured, maintainable and secure code. This approach suits larger builds,{' '}
-                    <button
-                      type="button"
-                      onClick={() => onNavigate('saas-development')}
-                      className={inlineLinkClass}
-                    >
-                      SaaS development
-                    </button>{' '}
-                    and{' '}
-                    <button
-                      type="button"
-                      onClick={() => onNavigate('crm-software-development')}
-                      className={inlineLinkClass}
-                    >
-                      CRM software development
-                    </button>
-                    .
-                  </p>
+              <article className="lg:col-span-4 group rounded-2xl overflow-hidden php-ct-surface border border-white/10 hover:border-[#8055F6]/50 transition-colors flex flex-col justify-between">
+                <div className="relative aspect-[4/3] bg-[#070910] overflow-hidden">
+                  <ResilientVisual
+                    src={service03LaravelFrameworkImg}
+                    alt="Laravel and PHP framework development"
+                    fallbackIcon={Layers}
+                    fallbackTitle="Laravel and PHP Framework Development"
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
                 </div>
-
-                {/* Syntax-styled Laravel architecture preview */}
-                <div className="rounded-xl bg-[#070910] border border-white/10 p-4 font-mono text-xs leading-6 overflow-x-auto">
-                  <div>
-                    <span className="text-[#B56BFF]">Route</span>
-                    <span className="text-[#94A3B8]">::</span>
-                    <span className="text-[#20D5FF]">middleware</span>
-                    <span className="text-[#94A3B8]">([</span>
-                    <span className="text-[#20D5B5]">&apos;auth:sanctum&apos;</span>
-                    <span className="text-[#94A3B8]">])</span>
+                <div className="p-6 sm:p-7 space-y-4 flex-1 flex flex-col justify-between">
+                  <div className="space-y-4">
+                    <div className="flex items-center justify-between">
+                      <span className="w-10 h-10 rounded-xl bg-[#8055F6]/15 border border-[#8055F6]/35 flex items-center justify-center text-[#B56BFF]">
+                        <Layers className="w-5 h-5" />
+                      </span>
+                      <span className="font-mono text-xs text-[#B56BFF] tabular-nums">
+                        03
+                      </span>
+                    </div>
+                    <h3 className="text-xl font-bold text-[#F5F7FF] leading-snug">
+                      Laravel and PHP Framework Development
+                    </h3>
+                    <p className="text-sm sm:text-[15px] text-[#C5D0E4] leading-relaxed">
+                      We use modern PHP frameworks such as Laravel for structured, maintainable and secure code. This approach suits larger builds,{' '}
+                      <button
+                        type="button"
+                        onClick={() => onNavigate('saas-development')}
+                        className={inlineLinkClass}
+                      >
+                        SaaS development
+                      </button>{' '}
+                      and{' '}
+                      <button
+                        type="button"
+                        onClick={() => onNavigate('crm-software-development')}
+                        className={inlineLinkClass}
+                      >
+                        CRM software development
+                      </button>
+                      .
+                    </p>
                   </div>
-                  <div className="pl-3">
-                    <span className="text-[#94A3B8]">-&gt;</span>
-                    <span className="text-[#367BFF]">prefix</span>
-                    <span className="text-[#94A3B8]">(</span>
-                    <span className="text-[#FFB547]">&apos;portal&apos;</span>
-                    <span className="text-[#94A3B8]">)</span>
-                    <span className="text-[#94A3B8]">-&gt;</span>
-                    <span className="text-[#20D5FF]">group</span>
-                    <span className="text-[#94A3B8]">(...);</span>
+
+                  {/* Syntax-styled Laravel architecture preview */}
+                  <div className="rounded-xl bg-[#070910] border border-white/10 p-4 font-mono text-xs leading-6 overflow-x-auto">
+                    <div>
+                      <span className="text-[#B56BFF]">Route</span>
+                      <span className="text-[#94A3B8]">::</span>
+                      <span className="text-[#20D5FF]">middleware</span>
+                      <span className="text-[#94A3B8]">([</span>
+                      <span className="text-[#20D5B5]">&apos;auth:sanctum&apos;</span>
+                      <span className="text-[#94A3B8]">])</span>
+                    </div>
+                    <div className="pl-3">
+                      <span className="text-[#94A3B8]">-&gt;</span>
+                      <span className="text-[#367BFF]">prefix</span>
+                      <span className="text-[#94A3B8]">(</span>
+                      <span className="text-[#FFB547]">&apos;portal&apos;</span>
+                      <span className="text-[#94A3B8]">)</span>
+                      <span className="text-[#94A3B8]">-&gt;</span>
+                      <span className="text-[#20D5FF]">group</span>
+                      <span className="text-[#94A3B8]">(...);</span>
+                    </div>
                   </div>
                 </div>
               </article>
@@ -1020,55 +1036,66 @@ export const PhpWebsiteDevelopmentPage: React.FC<PhpWebsiteDevelopmentPageProps>
               </article>
 
               {/* Service 07 — Legacy PHP Upgrades and Migration (PHP Lifecycle Visual) */}
-              <article className="lg:col-span-5 rounded-2xl php-ct-surface border border-[#ED63CB]/25 hover:border-[#ED63CB]/50 transition-colors p-6 sm:p-8 flex flex-col justify-between gap-6">
-                <div className="space-y-4">
-                  <div className="flex items-center justify-between">
-                    <span className="w-10 h-10 rounded-xl bg-[#ED63CB]/15 border border-[#ED63CB]/35 flex items-center justify-center text-[#ED63CB]">
-                      <RefreshCw className="w-5 h-5" />
-                    </span>
-                    <span className="font-mono text-xs text-[#ED63CB] tabular-nums">
-                      07
-                    </span>
-                  </div>
-                  <h3 className="text-xl sm:text-2xl font-bold text-[#F5F7FF] leading-snug">
-                    Legacy PHP Upgrades and Migration
-                  </h3>
-                  <p className="text-sm sm:text-[15px] text-[#C5D0E4] leading-relaxed">
-                    Sites running outdated PHP versions no longer receive security patches. The official{' '}
-                    <a
-                      href="https://www.php.net/supported-versions.php"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={extLinkClass}
-                    >
-                      <span>PHP supported versions</span>
-                      <ExternalLink className="w-3.5 h-3.5 shrink-0 self-center" />
-                    </a>{' '}
-                    page lists PHP 8.1 and earlier as end of life, and PHP 8.2 gets security fixes only until 31 December 2026. We audit, update and migrate legacy code to a supported PHP 8.x release. Where the old site can’t be saved, we plan a complete{' '}
-                    <button
-                      type="button"
-                      onClick={() => onNavigate('website-redesign')}
-                      className={inlineLinkClass}
-                    >
-                      website redesign
-                    </button>
-                    .
-                  </p>
+              <article className="lg:col-span-5 rounded-2xl overflow-hidden php-ct-surface border border-[#ED63CB]/25 hover:border-[#ED63CB]/50 transition-colors flex flex-col justify-between">
+                <div className="relative aspect-[16/9] bg-[#070910] overflow-hidden">
+                  <ResilientVisual
+                    src={service07LegacyMigrationImg}
+                    alt="Legacy PHP upgrades and version migration"
+                    fallbackIcon={RefreshCw}
+                    fallbackTitle="Legacy PHP Upgrades and Migration"
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
                 </div>
+                <div className="p-6 sm:p-8 flex-1 flex flex-col justify-between gap-6">
+                  <div className="space-y-4">
+                    <div className="flex items-center justify-between">
+                      <span className="w-10 h-10 rounded-xl bg-[#ED63CB]/15 border border-[#ED63CB]/35 flex items-center justify-center text-[#ED63CB]">
+                        <RefreshCw className="w-5 h-5" />
+                      </span>
+                      <span className="font-mono text-xs text-[#ED63CB] tabular-nums">
+                        07
+                      </span>
+                    </div>
+                    <h3 className="text-xl sm:text-2xl font-bold text-[#F5F7FF] leading-snug">
+                      Legacy PHP Upgrades and Migration
+                    </h3>
+                    <p className="text-sm sm:text-[15px] text-[#C5D0E4] leading-relaxed">
+                      Sites running outdated PHP versions no longer receive security patches. The official{' '}
+                      <a
+                        href="https://www.php.net/supported-versions.php"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={extLinkClass}
+                      >
+                        <span>PHP supported versions</span>
+                        <ExternalLink className="w-3.5 h-3.5 shrink-0 self-center" />
+                      </a>{' '}
+                      page lists PHP 8.1 and earlier as end of life, and PHP 8.2 gets security fixes only until 31 December 2026. We audit, update and migrate legacy code to a supported PHP 8.x release. Where the old site can’t be saved, we plan a complete{' '}
+                      <button
+                        type="button"
+                        onClick={() => onNavigate('website-redesign')}
+                        className={inlineLinkClass}
+                      >
+                        website redesign
+                      </button>
+                      .
+                    </p>
+                  </div>
 
-                {/* Clean visual lifecycle bar directly reflecting php.net facts */}
-                <div className="grid grid-cols-3 gap-2 pt-4 border-t border-white/10 font-mono text-[11px]">
-                  <div className="rounded-lg bg-[#070910] border border-white/10 p-2.5">
-                    <div className="text-[#AAB5C7]">PHP ≤ 8.1</div>
-                    <div className="text-[#ED63CB] font-semibold mt-0.5">End of Life</div>
-                  </div>
-                  <div className="rounded-lg bg-[#070910] border border-white/10 p-2.5">
-                    <div className="text-[#AAB5C7]">PHP 8.2</div>
-                    <div className="text-[#FFB547] font-semibold mt-0.5">Sec. Only</div>
-                  </div>
-                  <div className="rounded-lg bg-[#070910] border border-[#20D5B5]/35 p-2.5">
-                    <div className="text-[#F5F7FF]">PHP 8.4 / 8.5</div>
-                    <div className="text-[#20D5B5] font-semibold mt-0.5">Active</div>
+                  {/* Clean visual lifecycle bar directly reflecting php.net facts */}
+                  <div className="grid grid-cols-3 gap-2 pt-4 border-t border-white/10 font-mono text-[11px]">
+                    <div className="rounded-lg bg-[#070910] border border-white/10 p-2.5">
+                      <div className="text-[#AAB5C7]">PHP ≤ 8.1</div>
+                      <div className="text-[#ED63CB] font-semibold mt-0.5">End of Life</div>
+                    </div>
+                    <div className="rounded-lg bg-[#070910] border border-white/10 p-2.5">
+                      <div className="text-[#AAB5C7]">PHP 8.2</div>
+                      <div className="text-[#FFB547] font-semibold mt-0.5">Sec. Only</div>
+                    </div>
+                    <div className="rounded-lg bg-[#070910] border border-[#20D5B5]/35 p-2.5">
+                      <div className="text-[#F5F7FF]">PHP 8.4 / 8.5</div>
+                      <div className="text-[#20D5B5] font-semibold mt-0.5">Active</div>
+                    </div>
                   </div>
                 </div>
               </article>
@@ -1206,44 +1233,56 @@ export const PhpWebsiteDevelopmentPage: React.FC<PhpWebsiteDevelopmentPageProps>
                 </p>
               </div>
 
-              <div className="lg:col-span-5 grid grid-cols-3 gap-3">
-                {[
-                  {
-                    icon: ShieldCheck,
-                    label: 'Patched Core',
-                    route: 'website-maintenance' as PageRoute,
-                    color: '#20D5B5',
-                  },
-                  {
-                    icon: Server,
-                    label: 'Managed Hosting',
-                    route: 'website-hosting' as PageRoute,
-                    color: '#367BFF',
-                  },
-                  {
-                    icon: Rocket,
-                    label: 'Speed Tuned',
-                    route: 'website-speed-optimisation' as PageRoute,
-                    color: '#20D5FF',
-                  },
-                ].map((item) => {
-                  const Icon = item.icon;
-                  return (
-                    <button
-                      key={item.label}
-                      type="button"
-                      onClick={() => onNavigate(item.route)}
-                      className="group rounded-xl bg-[#101827]/85 backdrop-blur-md border border-white/10 hover:border-[#20D5FF]/50 p-4 text-left space-y-3 transition-colors cursor-pointer"
-                    >
-                      <span style={{ color: item.color }} className="block">
-                        <Icon className="w-5 h-5" />
-                      </span>
-                      <span className="block text-xs sm:text-sm font-semibold text-[#F5F7FF] group-hover:text-[#20D5FF] transition-colors">
-                        {item.label}
-                      </span>
-                    </button>
-                  );
-                })}
+              <div className="lg:col-span-5 space-y-3">
+                <div className="grid grid-cols-3 gap-3">
+                  {[
+                    {
+                      icon: ShieldCheck,
+                      label: 'Patched Core',
+                      route: 'website-maintenance' as PageRoute,
+                      color: '#20D5B5',
+                    },
+                    {
+                      icon: Server,
+                      label: 'Managed Hosting',
+                      route: 'website-hosting' as PageRoute,
+                      color: '#367BFF',
+                    },
+                    {
+                      icon: Rocket,
+                      label: 'Speed Tuned',
+                      route: 'website-speed-optimisation' as PageRoute,
+                      color: '#20D5FF',
+                    },
+                  ].map((item) => {
+                    const Icon = item.icon;
+                    return (
+                      <button
+                        key={item.label}
+                        type="button"
+                        onClick={() => onNavigate(item.route)}
+                        className="group rounded-xl bg-[#101827]/85 backdrop-blur-md border border-white/10 hover:border-[#20D5FF]/50 p-4 text-left space-y-3 transition-colors cursor-pointer"
+                      >
+                        <span style={{ color: item.color }} className="block">
+                          <Icon className="w-5 h-5" />
+                        </span>
+                        <span className="block text-xs sm:text-sm font-semibold text-[#F5F7FF] group-hover:text-[#20D5FF] transition-colors">
+                          {item.label}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <div className="rounded-xl overflow-hidden border border-white/10 bg-[#070910]">
+                  <ResilientVisual
+                    src={hostingSecurityImg}
+                    alt="Managed PHP hosting, infrastructure speed tuning and automated core maintenance"
+                    fallbackIcon={Server}
+                    fallbackTitle="PHP Managed Hosting & Maintenance"
+                    className="w-full aspect-[16/9] object-cover"
+                  />
+                </div>
               </div>
             </div>
           </div>
@@ -1344,6 +1383,55 @@ export const PhpWebsiteDevelopmentPage: React.FC<PhpWebsiteDevelopmentPageProps>
                     </button>{' '}
                     and case studies.
                   </p>
+
+                  {/* Real Live PHP Client Website Projects */}
+                  <div className="grid grid-cols-2 gap-3 pt-1">
+                    <button
+                      type="button"
+                      onClick={() => onNavigate('portfolio')}
+                      className="group rounded-xl overflow-hidden border border-white/10 hover:border-[#20D5FF]/60 bg-[#070910] text-left transition-colors cursor-pointer"
+                    >
+                      <div className="relative aspect-[16/10] overflow-hidden">
+                        <img
+                          src={portfolioAbundantHotWaterImg}
+                          alt="Abundant Hot Water custom PHP and HTML website"
+                          loading="lazy"
+                          className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                        />
+                      </div>
+                      <div className="p-2.5">
+                        <span className="block text-xs font-semibold text-[#F5F7FF] group-hover:text-[#20D5FF] transition-colors truncate">
+                          Abundant Hot Water
+                        </span>
+                        <span className="block text-[11px] font-mono text-[#20D5FF]">
+                          Custom PHP / HTML
+                        </span>
+                      </div>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => onNavigate('portfolio')}
+                      className="group rounded-xl overflow-hidden border border-white/10 hover:border-[#FFB547]/60 bg-[#070910] text-left transition-colors cursor-pointer"
+                    >
+                      <div className="relative aspect-[16/10] overflow-hidden">
+                        <img
+                          src={portfolioDougsFencingImg}
+                          alt="Doug's Fencing custom PHP website"
+                          loading="lazy"
+                          className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                        />
+                      </div>
+                      <div className="p-2.5">
+                        <span className="block text-xs font-semibold text-[#F5F7FF] group-hover:text-[#FFB547] transition-colors truncate">
+                          Doug’s Fencing
+                        </span>
+                        <span className="block text-[11px] font-mono text-[#FFB547]">
+                          Custom PHP / HTML
+                        </span>
+                      </div>
+                    </button>
+                  </div>
                 </div>
 
                 {/* Visual 09 — Digital Marketing & SEO Analytics Artwork */}
