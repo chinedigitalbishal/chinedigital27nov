@@ -17,52 +17,53 @@ import {
   getSubServiceBySlug,
 } from '../data/servicesCatalog';
 import { PageRoute } from '../types';
-import { DigitalMarketingPage } from './DigitalMarketingPage';
-import { EcommerceSeoPage } from './EcommerceSeoPage';
-import { GoogleAdsPage } from './GoogleAdsPage';
-import { GoogleBusinessProfilePage } from './GoogleBusinessProfilePage';
-import { LocalSeoPage } from './LocalSeoPage';
-import { SeoPage } from './SeoPage';
-import { SocialMediaMarketingPage } from './SocialMediaMarketingPage';
-import { CustomEcommerceDevelopmentPage } from './CustomEcommerceDevelopmentPage';
-import { ShopifyWebsiteDevelopmentPage } from './ShopifyWebsiteDevelopmentPage';
-import { EcommerceWebsiteDesignPage } from './EcommerceWebsiteDesignPage';
-import { LandingPageDesignPage } from './LandingPageDesignPage';
-import { ApiIntegrationPage } from './ApiIntegrationPage';
-import { BusinessManagementSoftwarePage } from './BusinessManagementSoftwarePage';
-import { CrmSoftwareDevelopmentPage } from './CrmSoftwareDevelopmentPage';
-import { CustomSoftwareDevelopmentPage } from './CustomSoftwareDevelopmentPage';
-import { MobileAppDevelopmentPage } from './MobileAppDevelopmentPage';
-import { SaasDevelopmentPage } from './SaasDevelopmentPage';
-import { WebApplicationDevelopmentPage } from './WebApplicationDevelopmentPage';
-import { PhpWebsiteDevelopmentPage } from './PhpWebsiteDevelopmentPage';
-import { SmallBusinessWebsiteDesignPage } from './SmallBusinessWebsiteDesignPage';
-import { UiUxDesignPage } from './UiUxDesignPage';
-import { WebsiteDesignPage } from './WebsiteDesignPage';
-import { WebsiteDevelopmentPage } from './WebsiteDevelopmentPage';
-import { WebsiteRedesignPage } from './WebsiteRedesignPage';
-import { WebsiteSpeedOptimisationPage } from './WebsiteSpeedOptimisationPage';
-import { WordpressWebsiteDevelopmentPage } from './WordpressWebsiteDevelopmentPage';
-import { AiAgentDevelopmentPage } from './AiAgentDevelopmentPage';
-import { AiAutomationPage } from './AiAutomationPage';
-import { AiBusinessAssistantsPage } from './AiBusinessAssistantsPage';
-import { AiChatbotDevelopmentPage } from './AiChatbotDevelopmentPage';
-import { AiSolutionsPage } from './AiSolutionsPage';
-import { DomainManagementPage } from './DomainManagementPage';
-import { WebsiteHostingPage } from './WebsiteHostingPage';
-import { WebsiteMaintenancePage } from './WebsiteMaintenancePage';
-import { BusinessWorkflowAutomationPage } from './BusinessWorkflowAutomationPage';
-import { CleaningIndustryWebsiteDesignPage } from './CleaningIndustryWebsiteDesignPage';
-import { ConstructionIndustryWebsiteDesignPage } from './ConstructionIndustryWebsiteDesignPage';
-import { FitnessIndustryWebsiteDesignPage } from './FitnessIndustryWebsiteDesignPage';
-import { HealthcareIndustryWebsiteDesignPage } from './HealthcareIndustryWebsiteDesignPage';
-import { IndustriesWeServicePage } from './IndustriesWeServicePage';
-import { RealEstateIndustryWebsiteDesignPage } from './RealEstateIndustryWebsiteDesignPage';
-import { RemovalistIndustryWebsiteDesignPage } from './RemovalistIndustryWebsiteDesignPage';
-import { RestaurantIndustryWebsiteDesignPage } from './RestaurantIndustryWebsiteDesignPage';
-import { RetailIndustryWebsiteDesignPage } from './RetailIndustryWebsiteDesignPage';
-import { TourismIndustryWebsiteDesignPage } from './TourismIndustryWebsiteDesignPage';
-import { TradiesIndustryWebsiteDesignPage } from './TradiesIndustryWebsiteDesignPage';
+
+const DigitalMarketingPage = React.lazy(() => import('./DigitalMarketingPage').then((m) => ({ default: m.DigitalMarketingPage })));
+const EcommerceSeoPage = React.lazy(() => import('./EcommerceSeoPage').then((m) => ({ default: m.EcommerceSeoPage })));
+const GoogleAdsPage = React.lazy(() => import('./GoogleAdsPage').then((m) => ({ default: m.GoogleAdsPage })));
+const GoogleBusinessProfilePage = React.lazy(() => import('./GoogleBusinessProfilePage').then((m) => ({ default: m.GoogleBusinessProfilePage })));
+const LocalSeoPage = React.lazy(() => import('./LocalSeoPage').then((m) => ({ default: m.LocalSeoPage })));
+const SeoPage = React.lazy(() => import('./SeoPage').then((m) => ({ default: m.SeoPage })));
+const SocialMediaMarketingPage = React.lazy(() => import('./SocialMediaMarketingPage').then((m) => ({ default: m.SocialMediaMarketingPage })));
+const CustomEcommerceDevelopmentPage = React.lazy(() => import('./CustomEcommerceDevelopmentPage').then((m) => ({ default: m.CustomEcommerceDevelopmentPage })));
+const ShopifyWebsiteDevelopmentPage = React.lazy(() => import('./ShopifyWebsiteDevelopmentPage').then((m) => ({ default: m.ShopifyWebsiteDevelopmentPage })));
+const EcommerceWebsiteDesignPage = React.lazy(() => import('./EcommerceWebsiteDesignPage').then((m) => ({ default: m.EcommerceWebsiteDesignPage })));
+const LandingPageDesignPage = React.lazy(() => import('./LandingPageDesignPage').then((m) => ({ default: m.LandingPageDesignPage })));
+const ApiIntegrationPage = React.lazy(() => import('./ApiIntegrationPage').then((m) => ({ default: m.ApiIntegrationPage })));
+const BusinessManagementSoftwarePage = React.lazy(() => import('./BusinessManagementSoftwarePage').then((m) => ({ default: m.BusinessManagementSoftwarePage })));
+const CrmSoftwareDevelopmentPage = React.lazy(() => import('./CrmSoftwareDevelopmentPage').then((m) => ({ default: m.CrmSoftwareDevelopmentPage })));
+const CustomSoftwareDevelopmentPage = React.lazy(() => import('./CustomSoftwareDevelopmentPage').then((m) => ({ default: m.CustomSoftwareDevelopmentPage })));
+const MobileAppDevelopmentPage = React.lazy(() => import('./MobileAppDevelopmentPage').then((m) => ({ default: m.MobileAppDevelopmentPage })));
+const SaasDevelopmentPage = React.lazy(() => import('./SaasDevelopmentPage').then((m) => ({ default: m.SaasDevelopmentPage })));
+const WebApplicationDevelopmentPage = React.lazy(() => import('./WebApplicationDevelopmentPage').then((m) => ({ default: m.WebApplicationDevelopmentPage })));
+const PhpWebsiteDevelopmentPage = React.lazy(() => import('./PhpWebsiteDevelopmentPage').then((m) => ({ default: m.PhpWebsiteDevelopmentPage })));
+const SmallBusinessWebsiteDesignPage = React.lazy(() => import('./SmallBusinessWebsiteDesignPage').then((m) => ({ default: m.SmallBusinessWebsiteDesignPage })));
+const UiUxDesignPage = React.lazy(() => import('./UiUxDesignPage').then((m) => ({ default: m.UiUxDesignPage })));
+const WebsiteDesignPage = React.lazy(() => import('./WebsiteDesignPage').then((m) => ({ default: m.WebsiteDesignPage })));
+const WebsiteDevelopmentPage = React.lazy(() => import('./WebsiteDevelopmentPage').then((m) => ({ default: m.WebsiteDevelopmentPage })));
+const WebsiteRedesignPage = React.lazy(() => import('./WebsiteRedesignPage').then((m) => ({ default: m.WebsiteRedesignPage })));
+const WebsiteSpeedOptimisationPage = React.lazy(() => import('./WebsiteSpeedOptimisationPage').then((m) => ({ default: m.WebsiteSpeedOptimisationPage })));
+const WordpressWebsiteDevelopmentPage = React.lazy(() => import('./WordpressWebsiteDevelopmentPage').then((m) => ({ default: m.WordpressWebsiteDevelopmentPage })));
+const AiAgentDevelopmentPage = React.lazy(() => import('./AiAgentDevelopmentPage').then((m) => ({ default: m.AiAgentDevelopmentPage })));
+const AiAutomationPage = React.lazy(() => import('./AiAutomationPage').then((m) => ({ default: m.AiAutomationPage })));
+const AiBusinessAssistantsPage = React.lazy(() => import('./AiBusinessAssistantsPage').then((m) => ({ default: m.AiBusinessAssistantsPage })));
+const AiChatbotDevelopmentPage = React.lazy(() => import('./AiChatbotDevelopmentPage').then((m) => ({ default: m.AiChatbotDevelopmentPage })));
+const AiSolutionsPage = React.lazy(() => import('./AiSolutionsPage').then((m) => ({ default: m.AiSolutionsPage })));
+const DomainManagementPage = React.lazy(() => import('./DomainManagementPage').then((m) => ({ default: m.DomainManagementPage })));
+const WebsiteHostingPage = React.lazy(() => import('./WebsiteHostingPage').then((m) => ({ default: m.WebsiteHostingPage })));
+const WebsiteMaintenancePage = React.lazy(() => import('./WebsiteMaintenancePage').then((m) => ({ default: m.WebsiteMaintenancePage })));
+const BusinessWorkflowAutomationPage = React.lazy(() => import('./BusinessWorkflowAutomationPage').then((m) => ({ default: m.BusinessWorkflowAutomationPage })));
+const CleaningIndustryWebsiteDesignPage = React.lazy(() => import('./CleaningIndustryWebsiteDesignPage').then((m) => ({ default: m.CleaningIndustryWebsiteDesignPage })));
+const ConstructionIndustryWebsiteDesignPage = React.lazy(() => import('./ConstructionIndustryWebsiteDesignPage').then((m) => ({ default: m.ConstructionIndustryWebsiteDesignPage })));
+const FitnessIndustryWebsiteDesignPage = React.lazy(() => import('./FitnessIndustryWebsiteDesignPage').then((m) => ({ default: m.FitnessIndustryWebsiteDesignPage })));
+const HealthcareIndustryWebsiteDesignPage = React.lazy(() => import('./HealthcareIndustryWebsiteDesignPage').then((m) => ({ default: m.HealthcareIndustryWebsiteDesignPage })));
+const IndustriesWeServicePage = React.lazy(() => import('./IndustriesWeServicePage').then((m) => ({ default: m.IndustriesWeServicePage })));
+const RealEstateIndustryWebsiteDesignPage = React.lazy(() => import('./RealEstateIndustryWebsiteDesignPage').then((m) => ({ default: m.RealEstateIndustryWebsiteDesignPage })));
+const RemovalistIndustryWebsiteDesignPage = React.lazy(() => import('./RemovalistIndustryWebsiteDesignPage').then((m) => ({ default: m.RemovalistIndustryWebsiteDesignPage })));
+const RestaurantIndustryWebsiteDesignPage = React.lazy(() => import('./RestaurantIndustryWebsiteDesignPage').then((m) => ({ default: m.RestaurantIndustryWebsiteDesignPage })));
+const RetailIndustryWebsiteDesignPage = React.lazy(() => import('./RetailIndustryWebsiteDesignPage').then((m) => ({ default: m.RetailIndustryWebsiteDesignPage })));
+const TourismIndustryWebsiteDesignPage = React.lazy(() => import('./TourismIndustryWebsiteDesignPage').then((m) => ({ default: m.TourismIndustryWebsiteDesignPage })));
+const TradiesIndustryWebsiteDesignPage = React.lazy(() => import('./TradiesIndustryWebsiteDesignPage').then((m) => ({ default: m.TradiesIndustryWebsiteDesignPage })));
 
 interface ServiceDetailPageProps {
   slug: PageRoute;
@@ -75,6 +76,15 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({
   onNavigate,
   onOpenEstimator,
 }) => {
+  return (
+    <React.Suspense
+      fallback={
+        <div className="min-h-[50vh] flex flex-col items-center justify-center gap-3 py-20">
+          <div className="w-8 h-8 rounded-full border-2 border-[#1677FF]/30 border-t-[#00D4FF] animate-spin" />
+        </div>
+      }
+    >
+      {(() => {
   if (slug === 'digital-marketing') {
     return (
       <DigitalMarketingPage
@@ -943,5 +953,8 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({
         </div>
       </section>
     </div>
+  );
+      })()}
+    </React.Suspense>
   );
 };

@@ -232,11 +232,10 @@ export const Header: React.FC<HeaderProps> = ({
             <button
               type="button"
               onClick={() => handleNavClick('home')}
-              className={`transition-colors cursor-pointer py-1.5 px-2 rounded-lg whitespace-nowrap ${
-                currentRoute === 'home'
-                  ? 'text-white font-semibold bg-white/5'
-                  : 'hover:text-white hover:bg-white/5'
-              }`}
+              className={`transition-colors cursor-pointer py-1.5 px-2 rounded-lg whitespace-nowrap ${currentRoute === 'home'
+                ? 'text-white font-semibold bg-white/5'
+                : 'hover:text-white hover:bg-white/5'
+                }`}
             >
               Home
             </button>
@@ -253,18 +252,16 @@ export const Header: React.FC<HeaderProps> = ({
                   clearCloseTimer();
                   setOpenDropdownKey((prev) => (prev === 'ai' ? null : 'ai'));
                 }}
-                className={`flex items-center gap-1 transition-colors cursor-pointer py-1.5 px-2 rounded-lg whitespace-nowrap ${
-                  isAiActive || openDropdownKey === 'ai'
-                    ? 'text-[#00D4FF] font-semibold bg-[#1677FF]/15'
-                    : 'hover:text-white hover:bg-white/5'
-                }`}
+                className={`flex items-center gap-1 transition-colors cursor-pointer py-1.5 px-2 rounded-lg whitespace-nowrap ${isAiActive || openDropdownKey === 'ai'
+                  ? 'text-[#00D4FF] font-semibold bg-[#1677FF]/15'
+                  : 'hover:text-white hover:bg-white/5'
+                  }`}
                 aria-expanded={openDropdownKey === 'ai'}
               >
                 <span>AI Solutions</span>
                 <ChevronDown
-                  className={`w-3.5 h-3.5 shrink-0 transition-transform duration-200 ${
-                    openDropdownKey === 'ai' ? 'rotate-180 text-[#00D4FF]' : 'opacity-60'
-                  }`}
+                  className={`w-3.5 h-3.5 shrink-0 transition-transform duration-200 ${openDropdownKey === 'ai' ? 'rotate-180 text-[#00D4FF]' : 'opacity-60'
+                    }`}
                 />
               </button>
 
@@ -282,11 +279,10 @@ export const Header: React.FC<HeaderProps> = ({
                           type="button"
                           key={sub.slug}
                           onClick={() => handleNavClick(sub.slug)}
-                          className={`w-full text-left px-3 py-2 rounded-lg text-xs transition-colors cursor-pointer flex items-center justify-between group ${
-                            currentRoute === sub.slug
-                              ? 'bg-[#1677FF]/25 text-[#00D4FF] font-semibold'
-                              : 'text-[#AAB5C8] hover:text-white hover:bg-white/5'
-                          }`}
+                          className={`w-full text-left px-3 py-2 rounded-lg text-xs transition-colors cursor-pointer flex items-center justify-between group ${currentRoute === sub.slug
+                            ? 'bg-[#1677FF]/25 text-[#00D4FF] font-semibold'
+                            : 'text-[#AAB5C8] hover:text-white hover:bg-white/5'
+                            }`}
                         >
                           <span className="truncate">{sub.name}</span>
                           <ChevronRight className="w-3 h-3 opacity-0 group-hover:opacity-100 text-[#00D4FF] transition-opacity shrink-0 ml-1" />
@@ -310,18 +306,16 @@ export const Header: React.FC<HeaderProps> = ({
                   clearCloseTimer();
                   setOpenDropdownKey((prev) => (prev === 'web' ? null : 'web'));
                 }}
-                className={`flex items-center gap-1 transition-colors cursor-pointer py-1.5 px-2 rounded-lg whitespace-nowrap ${
-                  isWebActive || openDropdownKey === 'web'
-                    ? 'text-[#00D4FF] font-semibold bg-[#1677FF]/15'
-                    : 'hover:text-white hover:bg-white/5'
-                }`}
+                className={`flex items-center gap-1 transition-colors cursor-pointer py-1.5 px-2 rounded-lg whitespace-nowrap ${isWebActive || openDropdownKey === 'web'
+                  ? 'text-[#00D4FF] font-semibold bg-[#1677FF]/15'
+                  : 'hover:text-white hover:bg-white/5'
+                  }`}
                 aria-expanded={openDropdownKey === 'web'}
               >
                 <span>Web Design</span>
                 <ChevronDown
-                  className={`w-3.5 h-3.5 shrink-0 transition-transform duration-200 ${
-                    openDropdownKey === 'web' ? 'rotate-180 text-[#00D4FF]' : 'opacity-60'
-                  }`}
+                  className={`w-3.5 h-3.5 shrink-0 transition-transform duration-200 ${openDropdownKey === 'web' ? 'rotate-180 text-[#00D4FF]' : 'opacity-60'
+                    }`}
                 />
               </button>
 
@@ -340,21 +334,19 @@ export const Header: React.FC<HeaderProps> = ({
                           type="button"
                           key={sub.slug}
                           onClick={() => handleNavClick(sub.slug)}
-                          className={`w-full text-left px-3 py-2 rounded-lg text-xs transition-colors cursor-pointer flex items-center justify-between group ${
-                            currentRoute === sub.slug
-                              ? 'bg-[#1677FF]/25 text-[#00D4FF] font-semibold'
-                              : 'text-[#AAB5C8] hover:text-white hover:bg-white/5'
-                          }`}
+                          className={`w-full text-left px-3 py-2 rounded-lg text-xs transition-colors cursor-pointer flex items-center justify-between group ${currentRoute === sub.slug
+                            ? 'bg-[#1677FF]/25 text-[#00D4FF] font-semibold'
+                            : 'text-[#AAB5C8] hover:text-white hover:bg-white/5'
+                            }`}
                         >
                           <div className="flex items-center gap-2 min-w-0">
                             <span
-                              className={`w-5 h-5 rounded-md flex items-center justify-center text-[10px] font-mono shrink-0 ${
-                                idx === 0
-                                  ? 'bg-[#00D4FF]/20 text-[#00D4FF] font-bold border border-[#00D4FF]/40'
-                                  : idx === (webCategory.subServices.length - 1)
-                                    ? 'bg-purple-500/20 text-purple-300 font-bold border border-purple-500/40'
-                                    : 'bg-white/5 text-[#AAB5C8]'
-                              }`}
+                              className={`w-5 h-5 rounded-md flex items-center justify-center text-[10px] font-mono shrink-0 ${idx === 0
+                                ? 'bg-[#00D4FF]/20 text-[#00D4FF] font-bold border border-[#00D4FF]/40'
+                                : idx === (webCategory.subServices.length - 1)
+                                  ? 'bg-purple-500/20 text-purple-300 font-bold border border-purple-500/40'
+                                  : 'bg-white/5 text-[#AAB5C8]'
+                                }`}
                             >
                               {idx + 1}
                             </span>
@@ -381,18 +373,16 @@ export const Header: React.FC<HeaderProps> = ({
                   clearCloseTimer();
                   setOpenDropdownKey((prev) => (prev === 'ecommerce' ? null : 'ecommerce'));
                 }}
-                className={`flex items-center gap-1 transition-colors cursor-pointer py-1.5 px-2 rounded-lg whitespace-nowrap ${
-                  isEcommerceActive || openDropdownKey === 'ecommerce'
-                    ? 'text-[#00D4FF] font-semibold bg-[#1677FF]/15'
-                    : 'hover:text-white hover:bg-white/5'
-                }`}
+                className={`flex items-center gap-1 transition-colors cursor-pointer py-1.5 px-2 rounded-lg whitespace-nowrap ${isEcommerceActive || openDropdownKey === 'ecommerce'
+                  ? 'text-[#00D4FF] font-semibold bg-[#1677FF]/15'
+                  : 'hover:text-white hover:bg-white/5'
+                  }`}
                 aria-expanded={openDropdownKey === 'ecommerce'}
               >
                 <span>E-commerce</span>
                 <ChevronDown
-                  className={`w-3.5 h-3.5 shrink-0 transition-transform duration-200 ${
-                    openDropdownKey === 'ecommerce' ? 'rotate-180 text-[#00D4FF]' : 'opacity-60'
-                  }`}
+                  className={`w-3.5 h-3.5 shrink-0 transition-transform duration-200 ${openDropdownKey === 'ecommerce' ? 'rotate-180 text-[#00D4FF]' : 'opacity-60'
+                    }`}
                 />
               </button>
 
@@ -410,11 +400,10 @@ export const Header: React.FC<HeaderProps> = ({
                           type="button"
                           key={sub.slug}
                           onClick={() => handleNavClick(sub.slug)}
-                          className={`w-full text-left px-3 py-2 rounded-lg text-xs transition-colors cursor-pointer flex items-center justify-between group ${
-                            currentRoute === sub.slug
-                              ? 'bg-[#1677FF]/25 text-[#00D4FF] font-semibold'
-                              : 'text-[#AAB5C8] hover:text-white hover:bg-white/5'
-                          }`}
+                          className={`w-full text-left px-3 py-2 rounded-lg text-xs transition-colors cursor-pointer flex items-center justify-between group ${currentRoute === sub.slug
+                            ? 'bg-[#1677FF]/25 text-[#00D4FF] font-semibold'
+                            : 'text-[#AAB5C8] hover:text-white hover:bg-white/5'
+                            }`}
                         >
                           <span className="truncate">{sub.name}</span>
                           <ChevronRight className="w-3 h-3 opacity-0 group-hover:opacity-100 text-[#00D4FF] transition-opacity shrink-0 ml-1" />
@@ -438,18 +427,16 @@ export const Header: React.FC<HeaderProps> = ({
                   clearCloseTimer();
                   setOpenDropdownKey((prev) => (prev === 'marketing' ? null : 'marketing'));
                 }}
-                className={`flex items-center gap-1 transition-colors cursor-pointer py-1.5 px-2 rounded-lg whitespace-nowrap ${
-                  isMarketingActive || openDropdownKey === 'marketing'
-                    ? 'text-[#00D4FF] font-semibold bg-[#1677FF]/15'
-                    : 'hover:text-white hover:bg-white/5'
-                }`}
+                className={`flex items-center gap-1 transition-colors cursor-pointer py-1.5 px-2 rounded-lg whitespace-nowrap ${isMarketingActive || openDropdownKey === 'marketing'
+                  ? 'text-[#00D4FF] font-semibold bg-[#1677FF]/15'
+                  : 'hover:text-white hover:bg-white/5'
+                  }`}
                 aria-expanded={openDropdownKey === 'marketing'}
               >
                 <span>Digital Marketing</span>
                 <ChevronDown
-                  className={`w-3.5 h-3.5 shrink-0 transition-transform duration-200 ${
-                    openDropdownKey === 'marketing' ? 'rotate-180 text-[#00D4FF]' : 'opacity-60'
-                  }`}
+                  className={`w-3.5 h-3.5 shrink-0 transition-transform duration-200 ${openDropdownKey === 'marketing' ? 'rotate-180 text-[#00D4FF]' : 'opacity-60'
+                    }`}
                 />
               </button>
 
@@ -467,11 +454,10 @@ export const Header: React.FC<HeaderProps> = ({
                           type="button"
                           key={sub.slug}
                           onClick={() => handleNavClick(sub.slug)}
-                          className={`w-full text-left px-3 py-2 rounded-lg text-xs transition-colors cursor-pointer flex items-center justify-between group ${
-                            currentRoute === sub.slug
-                              ? 'bg-[#1677FF]/25 text-[#00D4FF] font-semibold'
-                              : 'text-[#AAB5C8] hover:text-white hover:bg-white/5'
-                          }`}
+                          className={`w-full text-left px-3 py-2 rounded-lg text-xs transition-colors cursor-pointer flex items-center justify-between group ${currentRoute === sub.slug
+                            ? 'bg-[#1677FF]/25 text-[#00D4FF] font-semibold'
+                            : 'text-[#AAB5C8] hover:text-white hover:bg-white/5'
+                            }`}
                         >
                           <span className="truncate">{sub.name}</span>
                           <ChevronRight className="w-3 h-3 opacity-0 group-hover:opacity-100 text-[#00D4FF] transition-opacity shrink-0 ml-1" />
@@ -495,18 +481,16 @@ export const Header: React.FC<HeaderProps> = ({
                   clearCloseTimer();
                   setOpenDropdownKey((prev) => (prev === 'services' ? null : 'services'));
                 }}
-                className={`flex items-center gap-1 transition-colors cursor-pointer py-1.5 px-2 rounded-lg whitespace-nowrap ${
-                  isServicesActive || openDropdownKey === 'services'
-                    ? 'text-[#00D4FF] font-semibold bg-[#1677FF]/15'
-                    : 'hover:text-white hover:bg-white/5'
-                }`}
+                className={`flex items-center gap-1 transition-colors cursor-pointer py-1.5 px-2 rounded-lg whitespace-nowrap ${isServicesActive || openDropdownKey === 'services'
+                  ? 'text-[#00D4FF] font-semibold bg-[#1677FF]/15'
+                  : 'hover:text-white hover:bg-white/5'
+                  }`}
                 aria-expanded={openDropdownKey === 'services'}
               >
                 <span>Services</span>
                 <ChevronDown
-                  className={`w-3.5 h-3.5 shrink-0 transition-transform duration-200 ${
-                    openDropdownKey === 'services' ? 'rotate-180 text-[#00D4FF]' : 'opacity-60'
-                  }`}
+                  className={`w-3.5 h-3.5 shrink-0 transition-transform duration-200 ${openDropdownKey === 'services' ? 'rotate-180 text-[#00D4FF]' : 'opacity-60'
+                    }`}
                 />
               </button>
 
@@ -560,19 +544,17 @@ export const Header: React.FC<HeaderProps> = ({
                               }}
                               onFocus={() => setActiveHoverCategory(cat.slug)}
                               onClick={() => handleNavClick(cat.slug)}
-                              className={`w-full flex items-center justify-between p-3 rounded-xl text-left transition-all cursor-pointer ${
-                                isHovered || isCurrent
-                                  ? 'bg-[#1677FF]/18 border border-[#00D4FF]/35 text-white'
-                                  : 'hover:bg-white/5 border border-transparent text-[#AAB5C8] hover:text-white'
-                              }`}
+                              className={`w-full flex items-center justify-between p-3 rounded-xl text-left transition-all cursor-pointer ${isHovered || isCurrent
+                                ? 'bg-[#1677FF]/18 border border-[#00D4FF]/35 text-white'
+                                : 'hover:bg-white/5 border border-transparent text-[#AAB5C8] hover:text-white'
+                                }`}
                             >
                               <div className="flex items-center gap-3 min-w-0">
                                 <div
-                                  className={`w-9 h-9 rounded-lg flex items-center justify-center shrink-0 ${
-                                    isHovered || isCurrent
-                                      ? 'bg-[#1677FF] text-white'
-                                      : 'bg-[#111C30] text-[#00D4FF] border border-white/10'
-                                  }`}
+                                  className={`w-9 h-9 rounded-lg flex items-center justify-center shrink-0 ${isHovered || isCurrent
+                                    ? 'bg-[#1677FF] text-white'
+                                    : 'bg-[#111C30] text-[#00D4FF] border border-white/10'
+                                    }`}
                                 >
                                   {Icon && <Icon className="w-4 h-4" />}
                                 </div>
@@ -586,11 +568,10 @@ export const Header: React.FC<HeaderProps> = ({
                                 </div>
                               </div>
                               <ChevronRight
-                                className={`w-4 h-4 shrink-0 transition-transform ${
-                                  isHovered
-                                    ? 'text-[#00D4FF] translate-x-0.5'
-                                    : 'opacity-40'
-                                }`}
+                                className={`w-4 h-4 shrink-0 transition-transform ${isHovered
+                                  ? 'text-[#00D4FF] translate-x-0.5'
+                                  : 'opacity-40'
+                                  }`}
                               />
                             </button>
                           );
@@ -625,11 +606,10 @@ export const Header: React.FC<HeaderProps> = ({
                                   type="button"
                                   key={sub.slug}
                                   onClick={() => handleNavClick(sub.slug)}
-                                  className={`p-3 rounded-xl text-left border transition-all cursor-pointer group ${
-                                    isActiveSub
-                                      ? 'bg-[#1677FF]/22 border-[#00D4FF] text-white'
-                                      : 'bg-[#111C30]/80 hover:bg-[#162542] border-white/10 hover:border-[#00D4FF]/45 text-[#AAB5C8] hover:text-white'
-                                  }`}
+                                  className={`p-3 rounded-xl text-left border transition-all cursor-pointer group ${isActiveSub
+                                    ? 'bg-[#1677FF]/22 border-[#00D4FF] text-white'
+                                    : 'bg-[#111C30]/80 hover:bg-[#162542] border-white/10 hover:border-[#00D4FF]/45 text-[#AAB5C8] hover:text-white'
+                                    }`}
                                 >
                                   <div className="flex items-center justify-between gap-2">
                                     <span className="text-xs font-semibold transition-colors truncate text-white group-hover:text-[#00D4FF]">
@@ -673,11 +653,10 @@ export const Header: React.FC<HeaderProps> = ({
             <button
               type="button"
               onClick={() => handleNavClick('portfolio')}
-              className={`transition-colors cursor-pointer py-1.5 px-2 rounded-lg whitespace-nowrap ${
-                currentRoute === 'portfolio'
-                  ? 'text-white font-semibold bg-white/5'
-                  : 'hover:text-white hover:bg-white/5'
-              }`}
+              className={`transition-colors cursor-pointer py-1.5 px-2 rounded-lg whitespace-nowrap ${currentRoute === 'portfolio'
+                ? 'text-white font-semibold bg-white/5'
+                : 'hover:text-white hover:bg-white/5'
+                }`}
             >
               Portfolio
             </button>
@@ -686,11 +665,10 @@ export const Header: React.FC<HeaderProps> = ({
             <button
               type="button"
               onClick={() => handleNavClick('case-studies')}
-              className={`transition-colors cursor-pointer py-1.5 px-2 rounded-lg whitespace-nowrap ${
-                currentRoute === 'case-studies'
-                  ? 'text-white font-semibold bg-white/5'
-                  : 'hover:text-white hover:bg-white/5'
-              }`}
+              className={`transition-colors cursor-pointer py-1.5 px-2 rounded-lg whitespace-nowrap ${currentRoute === 'case-studies'
+                ? 'text-white font-semibold bg-white/5'
+                : 'hover:text-white hover:bg-white/5'
+                }`}
             >
               Case Studies
             </button>
@@ -708,11 +686,10 @@ export const Header: React.FC<HeaderProps> = ({
             <button
               type="button"
               onClick={() => handleNavClick('contact')}
-              className={`transition-colors cursor-pointer py-1.5 px-2 rounded-lg whitespace-nowrap ${
-                currentRoute === 'contact'
-                  ? 'text-white font-semibold bg-white/5'
-                  : 'hover:text-white hover:bg-white/5'
-              }`}
+              className={`transition-colors cursor-pointer py-1.5 px-2 rounded-lg whitespace-nowrap ${currentRoute === 'contact'
+                ? 'text-white font-semibold bg-white/5'
+                : 'hover:text-white hover:bg-white/5'
+                }`}
             >
               Contact
             </button>
@@ -761,11 +738,10 @@ export const Header: React.FC<HeaderProps> = ({
               <button
                 type="button"
                 onClick={() => handleNavClick('home')}
-                className={`w-full text-left px-3 py-2 rounded-lg flex items-center gap-2 cursor-pointer ${
-                  currentRoute === 'home'
-                    ? 'bg-[#1677FF]/20 text-[#00D4FF] font-semibold'
-                    : 'text-white hover:bg-white/5'
-                }`}
+                className={`w-full text-left px-3 py-2 rounded-lg flex items-center gap-2 cursor-pointer ${currentRoute === 'home'
+                  ? 'bg-[#1677FF]/20 text-[#00D4FF] font-semibold'
+                  : 'text-white hover:bg-white/5'
+                  }`}
               >
                 <Home className="w-4 h-4 text-[#00D4FF]" />
                 <span>Home</span>
@@ -778,20 +754,18 @@ export const Header: React.FC<HeaderProps> = ({
                   onClick={() =>
                     setExpandedMobileKey(expandedMobileKey === 'ai' ? null : 'ai')
                   }
-                  className={`w-full text-left px-3 py-2 rounded-lg flex items-center justify-between cursor-pointer font-semibold ${
-                    expandedMobileKey === 'ai' || isAiActive
-                      ? 'bg-white/5 text-[#38BDF8]'
-                      : 'text-white hover:bg-white/5'
-                  }`}
+                  className={`w-full text-left px-3 py-2 rounded-lg flex items-center justify-between cursor-pointer font-semibold ${expandedMobileKey === 'ai' || isAiActive
+                    ? 'bg-white/5 text-[#38BDF8]'
+                    : 'text-white hover:bg-white/5'
+                    }`}
                 >
                   <span className="flex items-center gap-2">
                     <Cpu className="w-4 h-4 text-[#00D4FF]" />
                     <span>AI Solutions</span>
                   </span>
                   <ChevronDown
-                    className={`w-4 h-4 transition-transform ${
-                      expandedMobileKey === 'ai' ? 'rotate-180 text-[#00D4FF]' : 'opacity-60'
-                    }`}
+                    className={`w-4 h-4 transition-transform ${expandedMobileKey === 'ai' ? 'rotate-180 text-[#00D4FF]' : 'opacity-60'
+                      }`}
                   />
                 </button>
                 {expandedMobileKey === 'ai' && (
@@ -801,11 +775,10 @@ export const Header: React.FC<HeaderProps> = ({
                         type="button"
                         key={sub.slug}
                         onClick={() => handleNavClick(sub.slug)}
-                        className={`w-full text-left px-2 py-1 rounded text-[11px] cursor-pointer block truncate ${
-                          currentRoute === sub.slug
-                            ? 'text-[#00D4FF] font-semibold'
-                            : 'text-[#AAB5C8] hover:text-white'
-                        }`}
+                        className={`w-full text-left px-2 py-1 rounded text-[11px] cursor-pointer block truncate ${currentRoute === sub.slug
+                          ? 'text-[#00D4FF] font-semibold'
+                          : 'text-[#AAB5C8] hover:text-white'
+                          }`}
                       >
                         {sub.name}
                       </button>
@@ -821,20 +794,18 @@ export const Header: React.FC<HeaderProps> = ({
                   onClick={() =>
                     setExpandedMobileKey(expandedMobileKey === 'web' ? null : 'web')
                   }
-                  className={`w-full text-left px-3 py-2 rounded-lg flex items-center justify-between cursor-pointer font-semibold ${
-                    expandedMobileKey === 'web' || isWebActive
-                      ? 'bg-white/5 text-[#38BDF8]'
-                      : 'text-white hover:bg-white/5'
-                  }`}
+                  className={`w-full text-left px-3 py-2 rounded-lg flex items-center justify-between cursor-pointer font-semibold ${expandedMobileKey === 'web' || isWebActive
+                    ? 'bg-white/5 text-[#38BDF8]'
+                    : 'text-white hover:bg-white/5'
+                    }`}
                 >
                   <span className="flex items-center gap-2">
                     <Globe className="w-4 h-4 text-[#00D4FF]" />
                     <span>Web Design</span>
                   </span>
                   <ChevronDown
-                    className={`w-4 h-4 transition-transform ${
-                      expandedMobileKey === 'web' ? 'rotate-180 text-[#00D4FF]' : 'opacity-60'
-                    }`}
+                    className={`w-4 h-4 transition-transform ${expandedMobileKey === 'web' ? 'rotate-180 text-[#00D4FF]' : 'opacity-60'
+                      }`}
                   />
                 </button>
                 {expandedMobileKey === 'web' && (
@@ -844,11 +815,10 @@ export const Header: React.FC<HeaderProps> = ({
                         type="button"
                         key={sub.slug}
                         onClick={() => handleNavClick(sub.slug)}
-                        className={`w-full text-left px-2 py-1 rounded text-[11px] cursor-pointer block truncate ${
-                          currentRoute === sub.slug
-                            ? 'text-[#00D4FF] font-semibold'
-                            : 'text-[#AAB5C8] hover:text-white'
-                        }`}
+                        className={`w-full text-left px-2 py-1 rounded text-[11px] cursor-pointer block truncate ${currentRoute === sub.slug
+                          ? 'text-[#00D4FF] font-semibold'
+                          : 'text-[#AAB5C8] hover:text-white'
+                          }`}
                       >
                         {sub.name}
                       </button>
@@ -864,20 +834,18 @@ export const Header: React.FC<HeaderProps> = ({
                   onClick={() =>
                     setExpandedMobileKey(expandedMobileKey === 'ecommerce' ? null : 'ecommerce')
                   }
-                  className={`w-full text-left px-3 py-2 rounded-lg flex items-center justify-between cursor-pointer font-semibold ${
-                    expandedMobileKey === 'ecommerce' || isEcommerceActive
-                      ? 'bg-white/5 text-[#38BDF8]'
-                      : 'text-white hover:bg-white/5'
-                  }`}
+                  className={`w-full text-left px-3 py-2 rounded-lg flex items-center justify-between cursor-pointer font-semibold ${expandedMobileKey === 'ecommerce' || isEcommerceActive
+                    ? 'bg-white/5 text-[#38BDF8]'
+                    : 'text-white hover:bg-white/5'
+                    }`}
                 >
                   <span className="flex items-center gap-2">
                     <ShoppingBag className="w-4 h-4 text-[#00D4FF]" />
                     <span>E-commerce</span>
                   </span>
                   <ChevronDown
-                    className={`w-4 h-4 transition-transform ${
-                      expandedMobileKey === 'ecommerce' ? 'rotate-180 text-[#00D4FF]' : 'opacity-60'
-                    }`}
+                    className={`w-4 h-4 transition-transform ${expandedMobileKey === 'ecommerce' ? 'rotate-180 text-[#00D4FF]' : 'opacity-60'
+                      }`}
                   />
                 </button>
                 {expandedMobileKey === 'ecommerce' && (
@@ -887,11 +855,10 @@ export const Header: React.FC<HeaderProps> = ({
                         type="button"
                         key={sub.slug}
                         onClick={() => handleNavClick(sub.slug)}
-                        className={`w-full text-left px-2 py-1 rounded text-[11px] cursor-pointer block truncate ${
-                          currentRoute === sub.slug
-                            ? 'text-[#00D4FF] font-semibold'
-                            : 'text-[#AAB5C8] hover:text-white'
-                        }`}
+                        className={`w-full text-left px-2 py-1 rounded text-[11px] cursor-pointer block truncate ${currentRoute === sub.slug
+                          ? 'text-[#00D4FF] font-semibold'
+                          : 'text-[#AAB5C8] hover:text-white'
+                          }`}
                       >
                         {sub.name}
                       </button>
@@ -907,20 +874,18 @@ export const Header: React.FC<HeaderProps> = ({
                   onClick={() =>
                     setExpandedMobileKey(expandedMobileKey === 'marketing' ? null : 'marketing')
                   }
-                  className={`w-full text-left px-3 py-2 rounded-lg flex items-center justify-between cursor-pointer font-semibold ${
-                    expandedMobileKey === 'marketing' || isMarketingActive
-                      ? 'bg-white/5 text-[#38BDF8]'
-                      : 'text-white hover:bg-white/5'
-                  }`}
+                  className={`w-full text-left px-3 py-2 rounded-lg flex items-center justify-between cursor-pointer font-semibold ${expandedMobileKey === 'marketing' || isMarketingActive
+                    ? 'bg-white/5 text-[#38BDF8]'
+                    : 'text-white hover:bg-white/5'
+                    }`}
                 >
                   <span className="flex items-center gap-2">
                     <TrendingUp className="w-4 h-4 text-[#00D4FF]" />
                     <span>Digital Marketing</span>
                   </span>
                   <ChevronDown
-                    className={`w-4 h-4 transition-transform ${
-                      expandedMobileKey === 'marketing' ? 'rotate-180 text-[#00D4FF]' : 'opacity-60'
-                    }`}
+                    className={`w-4 h-4 transition-transform ${expandedMobileKey === 'marketing' ? 'rotate-180 text-[#00D4FF]' : 'opacity-60'
+                      }`}
                   />
                 </button>
                 {expandedMobileKey === 'marketing' && (
@@ -930,11 +895,10 @@ export const Header: React.FC<HeaderProps> = ({
                         type="button"
                         key={sub.slug}
                         onClick={() => handleNavClick(sub.slug)}
-                        className={`w-full text-left px-2 py-1 rounded text-[11px] cursor-pointer block truncate ${
-                          currentRoute === sub.slug
-                            ? 'text-[#00D4FF] font-semibold'
-                            : 'text-[#AAB5C8] hover:text-white'
-                        }`}
+                        className={`w-full text-left px-2 py-1 rounded text-[11px] cursor-pointer block truncate ${currentRoute === sub.slug
+                          ? 'text-[#00D4FF] font-semibold'
+                          : 'text-[#AAB5C8] hover:text-white'
+                          }`}
                       >
                         {sub.name}
                       </button>
@@ -950,20 +914,18 @@ export const Header: React.FC<HeaderProps> = ({
                   onClick={() =>
                     setExpandedMobileKey(expandedMobileKey === 'services' ? null : 'services')
                   }
-                  className={`w-full text-left px-3 py-2 rounded-lg flex items-center justify-between cursor-pointer font-semibold ${
-                    expandedMobileKey === 'services' || isServicesActive
-                      ? 'bg-white/5 text-[#38BDF8]'
-                      : 'text-white hover:bg-white/5'
-                  }`}
+                  className={`w-full text-left px-3 py-2 rounded-lg flex items-center justify-between cursor-pointer font-semibold ${expandedMobileKey === 'services' || isServicesActive
+                    ? 'bg-white/5 text-[#38BDF8]'
+                    : 'text-white hover:bg-white/5'
+                    }`}
                 >
                   <span className="flex items-center gap-2">
                     <Layers className="w-4 h-4 text-[#00D4FF]" />
                     <span>All Services Directory</span>
                   </span>
                   <ChevronDown
-                    className={`w-4 h-4 transition-transform ${
-                      expandedMobileKey === 'services' ? 'rotate-180 text-[#00D4FF]' : 'opacity-60'
-                    }`}
+                    className={`w-4 h-4 transition-transform ${expandedMobileKey === 'services' ? 'rotate-180 text-[#00D4FF]' : 'opacity-60'
+                      }`}
                   />
                 </button>
                 {expandedMobileKey === 'services' && (
@@ -992,11 +954,10 @@ export const Header: React.FC<HeaderProps> = ({
                               type="button"
                               key={sub.slug}
                               onClick={() => handleNavClick(sub.slug)}
-                              className={`w-full text-left px-2 py-0.5 rounded text-[10.5px] cursor-pointer block truncate ${
-                                currentRoute === sub.slug
-                                  ? 'text-[#00D4FF] font-semibold'
-                                  : 'text-[#AAB5C8] hover:text-white'
-                              }`}
+                              className={`w-full text-left px-2 py-0.5 rounded text-[10.5px] cursor-pointer block truncate ${currentRoute === sub.slug
+                                ? 'text-[#00D4FF] font-semibold'
+                                : 'text-[#AAB5C8] hover:text-white'
+                                }`}
                             >
                               {sub.name}
                             </button>
@@ -1012,11 +973,10 @@ export const Header: React.FC<HeaderProps> = ({
               <button
                 type="button"
                 onClick={() => handleNavClick('portfolio')}
-                className={`w-full text-left px-3 py-2 rounded-lg flex items-center gap-2 cursor-pointer ${
-                  currentRoute === 'portfolio'
-                    ? 'bg-[#1677FF]/20 text-[#00D4FF] font-semibold'
-                    : 'text-white hover:bg-white/5'
-                }`}
+                className={`w-full text-left px-3 py-2 rounded-lg flex items-center gap-2 cursor-pointer ${currentRoute === 'portfolio'
+                  ? 'bg-[#1677FF]/20 text-[#00D4FF] font-semibold'
+                  : 'text-white hover:bg-white/5'
+                  }`}
               >
                 <Package className="w-4 h-4 text-[#00D4FF]" />
                 <span>Portfolio</span>
@@ -1026,11 +986,10 @@ export const Header: React.FC<HeaderProps> = ({
               <button
                 type="button"
                 onClick={() => handleNavClick('case-studies')}
-                className={`w-full text-left px-3 py-2 rounded-lg flex items-center gap-2 cursor-pointer ${
-                  currentRoute === 'case-studies'
-                    ? 'bg-[#1677FF]/20 text-[#00D4FF] font-semibold'
-                    : 'text-white hover:bg-white/5'
-                }`}
+                className={`w-full text-left px-3 py-2 rounded-lg flex items-center gap-2 cursor-pointer ${currentRoute === 'case-studies'
+                  ? 'bg-[#1677FF]/20 text-[#00D4FF] font-semibold'
+                  : 'text-white hover:bg-white/5'
+                  }`}
               >
                 <BookOpen className="w-4 h-4 text-[#00D4FF]" />
                 <span>Case Studies</span>
@@ -1050,11 +1009,10 @@ export const Header: React.FC<HeaderProps> = ({
               <button
                 type="button"
                 onClick={() => handleNavClick('contact')}
-                className={`w-full text-left px-3 py-2 rounded-lg flex items-center gap-2 cursor-pointer ${
-                  currentRoute === 'contact'
-                    ? 'bg-[#1677FF]/20 text-[#00D4FF] font-semibold'
-                    : 'text-white hover:bg-white/5'
-                }`}
+                className={`w-full text-left px-3 py-2 rounded-lg flex items-center gap-2 cursor-pointer ${currentRoute === 'contact'
+                  ? 'bg-[#1677FF]/20 text-[#00D4FF] font-semibold'
+                  : 'text-white hover:bg-white/5'
+                  }`}
               >
                 <Mail className="w-4 h-4 text-[#00D4FF]" />
                 <span>Contact</span>

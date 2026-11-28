@@ -2,13 +2,6 @@ import React, { useState, useEffect } from 'react';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
 import { PageBanner } from './components/PageBanner';
-import { HomePage } from './pages/HomePage';
-import { AboutPage } from './pages/AboutPage';
-import { ServicesPage } from './pages/ServicesPage';
-import { ServiceDetailPage } from './pages/ServiceDetailPage';
-import { PortfolioPage } from './pages/PortfolioPage';
-import { CaseStudiesPage } from './pages/CaseStudiesPage';
-import { ContactPage } from './pages/ContactPage';
 import { ProjectEstimatorModal } from './components/ProjectEstimatorModal';
 import { ProjectDetailModal } from './components/ProjectDetailModal';
 import { LegalAndSitemapModals } from './components/LegalAndSitemapModals';
@@ -21,8 +14,266 @@ import {
   getSubServiceBySlug,
 } from './data/servicesCatalog';
 
+const HomePage = React.lazy(() => import('./pages/HomePage').then((m) => ({ default: m.HomePage })));
+const AboutPage = React.lazy(() => import('./pages/AboutPage').then((m) => ({ default: m.AboutPage })));
+const ServicesPage = React.lazy(() => import('./pages/ServicesPage').then((m) => ({ default: m.ServicesPage })));
+const ServiceDetailPage = React.lazy(() => import('./pages/ServiceDetailPage').then((m) => ({ default: m.ServiceDetailPage })));
+const PortfolioPage = React.lazy(() => import('./pages/PortfolioPage').then((m) => ({ default: m.PortfolioPage })));
+const CaseStudiesPage = React.lazy(() => import('./pages/CaseStudiesPage').then((m) => ({ default: m.CaseStudiesPage })));
+const ContactPage = React.lazy(() => import('./pages/ContactPage').then((m) => ({ default: m.ContactPage })));
+
+const VALID_ROUTES: string[] = [
+  'home',
+  'about',
+  'services',
+  'portfolio',
+  'case-studies',
+  'contact',
+  ...ALL_SERVICE_CATEGORY_ROUTES,
+  ...ALL_SUB_SERVICE_ROUTES,
+];
+
+function resolveRouteAlias(rawSlug: string): string {
+  if (rawSlug === 'google-ads-gold-coast') return 'google-ads';
+  if (rawSlug === 'digital-services-gold-coast') return 'services';
+  if (rawSlug === 'custom-software-development-gold-coast') {
+    return 'custom-software-development';
+  }
+  if (rawSlug === 'business-management-software-gold-coast') {
+    return 'business-management-software';
+  }
+  if (rawSlug === 'crm-software-development-gold-coast') {
+    return 'crm-software-development';
+  }
+  if (rawSlug === 'mobile-app-development-gold-coast') {
+    return 'mobile-app-development';
+  }
+  if (rawSlug === 'saas-development-gold-coast') {
+    return 'saas-development';
+  }
+  if (rawSlug === 'web-application-development-gold-coast') {
+    return 'web-application-development';
+  }
+  if (rawSlug === 'php-website-development-gold-coast') {
+    return 'php-website-development';
+  }
+  if (rawSlug === 'small-business-website-design-gold-coast') {
+    return 'small-business-website-design';
+  }
+  if (rawSlug === 'ui-ux-design-gold-coast') {
+    return 'ui-ux-design';
+  }
+  if (rawSlug === 'website-design-gold-coast') {
+    return 'website-design';
+  }
+  if (rawSlug === 'website-development-gold-coast') {
+    return 'website-development';
+  }
+  if (rawSlug === 'website-redesign-gold-coast') {
+    return 'website-redesign';
+  }
+  if (rawSlug === 'website-speed-optimisation-gold-coast') {
+    return 'website-speed-optimisation';
+  }
+  if (rawSlug === 'wordpress-website-development-gold-coast') {
+    return 'wordpress-website-development';
+  }
+  if (
+    rawSlug === 'shopify-website-development' ||
+    rawSlug === 'shopify-website-development-gold-coast'
+  ) {
+    return 'shopify-website-development';
+  }
+  if (
+    rawSlug === 'ecommerce-website-design' ||
+    rawSlug === 'ecommerce-website-design-gold-coast'
+  ) {
+    return 'ecommerce-website-design';
+  }
+  if (rawSlug === 'ai-agent-development-gold-coast') {
+    return 'ai-agent-development';
+  }
+  if (rawSlug === 'ai-automation-gold-coast') {
+    return 'ai-automation';
+  }
+  if (rawSlug === 'ai-business-assistants-gold-coast') {
+    return 'ai-business-assistants';
+  }
+  if (rawSlug === 'ai-chatbot-development-gold-coast') {
+    return 'ai-chatbot-development';
+  }
+  if (rawSlug === 'ai-solutions-gold-coast') {
+    return 'ai-solutions';
+  }
+  if (rawSlug === 'domain-management-gold-coast') {
+    return 'domain-management';
+  }
+  if (rawSlug === 'website-hosting-gold-coast') {
+    return 'website-hosting';
+  }
+  if (rawSlug === 'website-maintenance-gold-coast') {
+    return 'website-maintenance';
+  }
+  if (rawSlug === 'business-workflow-automation-gold-coast') {
+    return 'business-workflow-automation';
+  }
+  if (
+    rawSlug === 'industries' ||
+    rawSlug === 'industries-we-serve' ||
+    rawSlug === 'industries-we-service' ||
+    rawSlug === 'industries-we-service-gold-coast'
+  ) {
+    return 'service-industries';
+  }
+  if (
+    rawSlug === 'industries/cleaning' ||
+    rawSlug === 'industries-cleaning' ||
+    rawSlug === 'cleaning-company-website-design' ||
+    rawSlug === 'cleaning-company-website-design-gold-coast'
+  ) {
+    return 'industries-cleaning';
+  }
+  if (
+    rawSlug === 'industries/construction' ||
+    rawSlug === 'industries-construction' ||
+    rawSlug === 'construction-company-website-design' ||
+    rawSlug === 'construction-company-website-design-gold-coast'
+  ) {
+    return 'industries-construction';
+  }
+  if (
+    rawSlug === 'industries/fitness' ||
+    rawSlug === 'industries-fitness' ||
+    rawSlug === 'fitness-industry-website-design' ||
+    rawSlug === 'fitness-industry-website-design-gold-coast'
+  ) {
+    return 'industries-fitness';
+  }
+  if (
+    rawSlug === 'industries/healthcare' ||
+    rawSlug === 'industries-healthcare' ||
+    rawSlug === 'healthcare-website-design' ||
+    rawSlug === 'healthcare-website-design-gold-coast'
+  ) {
+    return 'industries-healthcare';
+  }
+  if (
+    rawSlug === 'industries/real-estate' ||
+    rawSlug === 'industries-real-estate' ||
+    rawSlug === 'real-estate-website-design' ||
+    rawSlug === 'real-estate-website-design-gold-coast'
+  ) {
+    return 'industries-real-estate';
+  }
+  if (
+    rawSlug === 'industries/removalist' ||
+    rawSlug === 'industries/removalists' ||
+    rawSlug === 'industries-removalist' ||
+    rawSlug === 'removalist-website-design' ||
+    rawSlug === 'removalist-website-design-gold-coast'
+  ) {
+    return 'industries-removalist';
+  }
+  if (
+    rawSlug === 'industries/restaurants' ||
+    rawSlug === 'industries/restaurant' ||
+    rawSlug === 'industries-restaurant' ||
+    rawSlug === 'industries-restaurants' ||
+    rawSlug === 'restaurant-website-design' ||
+    rawSlug === 'restaurant-website-design-gold-coast'
+  ) {
+    return 'industries-restaurant';
+  }
+  if (
+    rawSlug === 'industries/retail' ||
+    rawSlug === 'industries-retail' ||
+    rawSlug === 'retail-website-design' ||
+    rawSlug === 'retail-website-design-gold-coast'
+  ) {
+    return 'industries-retail';
+  }
+  if (
+    rawSlug === 'industries/tourism' ||
+    rawSlug === 'industries-tourism' ||
+    rawSlug === 'tourism-website-design' ||
+    rawSlug === 'tourism-industry-website-design' ||
+    rawSlug === 'tourism-industry-website-design-gold-coast'
+  ) {
+    return 'industries-tourism';
+  }
+  if (
+    rawSlug === 'industries/tradies' ||
+    rawSlug === 'industries-tradies' ||
+    rawSlug === 'tradies-website-design' ||
+    rawSlug === 'tradie-website-design' ||
+    rawSlug === 'tradies-website-design-gold-coast'
+  ) {
+    return 'industries-tradies';
+  }
+  if (rawSlug.startsWith('industries/')) {
+    const industrySlug = `industries-${rawSlug.replace('industries/', '')}`;
+    if (VALID_ROUTES.includes(industrySlug)) return industrySlug;
+  }
+  return rawSlug;
+}
+
+function getRoutePath(route: PageRoute): string {
+  if (route === 'home') return '/';
+  if (route === 'website-design') return '/website-design-gold-coast/';
+  if (route === 'website-development') {
+    return '/website-development-gold-coast/';
+  }
+  if (route === 'wordpress-website-development') {
+    return '/wordpress-website-development-gold-coast/';
+  }
+  if (route === 'shopify-website-development') {
+    return '/shopify-website-development/';
+  }
+  if (route === 'ecommerce-website-design') {
+    return '/ecommerce-website-design-gold-coast/';
+  }
+  if (route === 'small-business-website-design') {
+    return '/small-business-website-design-gold-coast/';
+  }
+  if (route === 'ai-solutions') {
+    return '/ai-solutions-gold-coast/';
+  }
+  if (route === 'business-workflow-automation') {
+    return '/business-workflow-automation-gold-coast/';
+  }
+  if (route === 'case-studies') {
+    return '/case-studies/';
+  }
+  if (route === 'service-industries') {
+    return '/industries/';
+  }
+  if (route === 'industries-restaurant') {
+    return '/industries/restaurants/';
+  }
+  if (route.startsWith('industries-')) {
+    return `/industries/${route.replace('industries-', '')}/`;
+  }
+  return `/${route}`;
+}
+
+function getInitialRoute(): PageRoute {
+  if (typeof window === 'undefined') return 'home';
+  const rawHash = window.location.hash
+    .replace('#/', '')
+    .replace('#', '')
+    .replace(/\/+$/, '');
+  const rawPath = window.location.pathname
+    .replace(/^\/+/, '')
+    .replace(/\/+$/, '');
+  const candidate = resolveRouteAlias(rawPath || rawHash);
+  if (candidate && VALID_ROUTES.includes(candidate)) {
+    return candidate as PageRoute;
+  }
+  return 'home';
+}
+
 export default function App() {
-  const [currentRoute, setCurrentRoute] = useState<PageRoute>('home');
+  const [currentRoute, setCurrentRoute] = useState<PageRoute>(getInitialRoute);
   const [isEstimatorOpen, setIsEstimatorOpen] = useState(false);
   const [selectedProject, setSelectedProject] = useState<PortfolioProject | null>(null);
   const [legalModalType, setLegalModalType] = useState<'privacy' | 'terms' | 'sitemap' | null>(null);
@@ -36,272 +287,25 @@ export default function App() {
 
   // Sync clean path-based URLs (no #) for deep-linking across all routes & sub-pages
   useEffect(() => {
-    const validRoutes: string[] = [
-      'home',
-      'about',
-      'services',
-      'portfolio',
-      'case-studies',
-      'contact',
-      ...ALL_SERVICE_CATEGORY_ROUTES,
-      ...ALL_SUB_SERVICE_ROUTES,
-    ];
-
-    const resolveRouteAlias = (rawSlug: string) => {
-      if (rawSlug === 'google-ads-gold-coast') return 'google-ads';
-      if (rawSlug === 'digital-services-gold-coast') return 'services';
-      if (rawSlug === 'custom-software-development-gold-coast') {
-        return 'custom-software-development';
-      }
-      if (rawSlug === 'business-management-software-gold-coast') {
-        return 'business-management-software';
-      }
-      if (rawSlug === 'crm-software-development-gold-coast') {
-        return 'crm-software-development';
-      }
-      if (rawSlug === 'mobile-app-development-gold-coast') {
-        return 'mobile-app-development';
-      }
-      if (rawSlug === 'saas-development-gold-coast') {
-        return 'saas-development';
-      }
-      if (rawSlug === 'web-application-development-gold-coast') {
-        return 'web-application-development';
-      }
-      if (rawSlug === 'php-website-development-gold-coast') {
-        return 'php-website-development';
-      }
-      if (rawSlug === 'small-business-website-design-gold-coast') {
-        return 'small-business-website-design';
-      }
-      if (rawSlug === 'ui-ux-design-gold-coast') {
-        return 'ui-ux-design';
-      }
-      if (rawSlug === 'website-design-gold-coast') {
-        return 'website-design';
-      }
-      if (rawSlug === 'website-development-gold-coast') {
-        return 'website-development';
-      }
-      if (rawSlug === 'website-redesign-gold-coast') {
-        return 'website-redesign';
-      }
-      if (rawSlug === 'website-speed-optimisation-gold-coast') {
-        return 'website-speed-optimisation';
-      }
-      if (rawSlug === 'wordpress-website-development-gold-coast') {
-        return 'wordpress-website-development';
-      }
-      if (
-        rawSlug === 'shopify-website-development' ||
-        rawSlug === 'shopify-website-development-gold-coast'
-      ) {
-        return 'shopify-website-development';
-      }
-      if (
-        rawSlug === 'ecommerce-website-design' ||
-        rawSlug === 'ecommerce-website-design-gold-coast'
-      ) {
-        return 'ecommerce-website-design';
-      }
-      if (rawSlug === 'ai-agent-development-gold-coast') {
-        return 'ai-agent-development';
-      }
-      if (rawSlug === 'ai-automation-gold-coast') {
-        return 'ai-automation';
-      }
-      if (rawSlug === 'ai-business-assistants-gold-coast') {
-        return 'ai-business-assistants';
-      }
-      if (rawSlug === 'ai-chatbot-development-gold-coast') {
-        return 'ai-chatbot-development';
-      }
-      if (rawSlug === 'ai-solutions-gold-coast') {
-        return 'ai-solutions';
-      }
-      if (rawSlug === 'domain-management-gold-coast') {
-        return 'domain-management';
-      }
-      if (rawSlug === 'website-hosting-gold-coast') {
-        return 'website-hosting';
-      }
-      if (rawSlug === 'website-maintenance-gold-coast') {
-        return 'website-maintenance';
-      }
-      if (rawSlug === 'business-workflow-automation-gold-coast') {
-        return 'business-workflow-automation';
-      }
-      if (
-        rawSlug === 'industries' ||
-        rawSlug === 'industries-we-serve' ||
-        rawSlug === 'industries-we-service' ||
-        rawSlug === 'industries-we-service-gold-coast'
-      ) {
-        return 'service-industries';
-      }
-      if (
-        rawSlug === 'industries/cleaning' ||
-        rawSlug === 'industries-cleaning' ||
-        rawSlug === 'cleaning-company-website-design' ||
-        rawSlug === 'cleaning-company-website-design-gold-coast'
-      ) {
-        return 'industries-cleaning';
-      }
-      if (
-        rawSlug === 'industries/construction' ||
-        rawSlug === 'industries-construction' ||
-        rawSlug === 'construction-company-website-design' ||
-        rawSlug === 'construction-company-website-design-gold-coast'
-      ) {
-        return 'industries-construction';
-      }
-      if (
-        rawSlug === 'industries/fitness' ||
-        rawSlug === 'industries-fitness' ||
-        rawSlug === 'fitness-industry-website-design' ||
-        rawSlug === 'fitness-industry-website-design-gold-coast'
-      ) {
-        return 'industries-fitness';
-      }
-      if (
-        rawSlug === 'industries/healthcare' ||
-        rawSlug === 'industries-healthcare' ||
-        rawSlug === 'healthcare-website-design' ||
-        rawSlug === 'healthcare-website-design-gold-coast'
-      ) {
-        return 'industries-healthcare';
-      }
-      if (
-        rawSlug === 'industries/real-estate' ||
-        rawSlug === 'industries-real-estate' ||
-        rawSlug === 'real-estate-website-design' ||
-        rawSlug === 'real-estate-website-design-gold-coast'
-      ) {
-        return 'industries-real-estate';
-      }
-      if (
-        rawSlug === 'industries/removalist' ||
-        rawSlug === 'industries/removalists' ||
-        rawSlug === 'industries-removalist' ||
-        rawSlug === 'removalist-website-design' ||
-        rawSlug === 'removalist-website-design-gold-coast'
-      ) {
-        return 'industries-removalist';
-      }
-      if (
-        rawSlug === 'industries/restaurants' ||
-        rawSlug === 'industries/restaurant' ||
-        rawSlug === 'industries-restaurant' ||
-        rawSlug === 'industries-restaurants' ||
-        rawSlug === 'restaurant-website-design' ||
-        rawSlug === 'restaurant-website-design-gold-coast'
-      ) {
-        return 'industries-restaurant';
-      }
-      if (
-        rawSlug === 'industries/retail' ||
-        rawSlug === 'industries-retail' ||
-        rawSlug === 'retail-website-design' ||
-        rawSlug === 'retail-website-design-gold-coast'
-      ) {
-        return 'industries-retail';
-      }
-      if (
-        rawSlug === 'industries/tourism' ||
-        rawSlug === 'industries-tourism' ||
-        rawSlug === 'tourism-website-design' ||
-        rawSlug === 'tourism-industry-website-design' ||
-        rawSlug === 'tourism-industry-website-design-gold-coast'
-      ) {
-        return 'industries-tourism';
-      }
-      if (
-        rawSlug === 'industries/tradies' ||
-        rawSlug === 'industries-tradies' ||
-        rawSlug === 'tradies-website-design' ||
-        rawSlug === 'tradie-website-design' ||
-        rawSlug === 'tradies-website-design-gold-coast'
-      ) {
-        return 'industries-tradies';
-      }
-      if (rawSlug.startsWith('industries/')) {
-        const industrySlug = `industries-${rawSlug.replace('industries/', '')}`;
-        if (validRoutes.includes(industrySlug)) return industrySlug;
-      }
-      return rawSlug;
-    };
-
-    const getRoutePath = (route: PageRoute): string => {
-      if (route === 'home') return '/';
-      if (route === 'website-design') return '/website-design-gold-coast/';
-      if (route === 'website-development') {
-        return '/website-development-gold-coast/';
-      }
-      if (route === 'wordpress-website-development') {
-        return '/wordpress-website-development-gold-coast/';
-      }
-      if (route === 'shopify-website-development') {
-        return '/shopify-website-development/';
-      }
-      if (route === 'ecommerce-website-design') {
-        return '/ecommerce-website-design-gold-coast/';
-      }
-      if (route === 'small-business-website-design') {
-        return '/small-business-website-design-gold-coast/';
-      }
-      if (route === 'ai-solutions') {
-        return '/ai-solutions-gold-coast/';
-      }
-      if (route === 'business-workflow-automation') {
-        return '/business-workflow-automation-gold-coast/';
-      }
-      if (route === 'case-studies') {
-        return '/case-studies/';
-      }
-      if (route === 'service-industries') {
-        return '/industries/';
-      }
-      if (route === 'industries-restaurant') {
-        return '/industries/restaurants/';
-      }
-      if (route.startsWith('industries-')) {
-        return `/industries/${route.replace('industries-', '')}/`;
-      }
-      return `/${route}`;
-    };
-
-    const parseRouteFromUrl = () => {
-      const rawHash = window.location.hash
-        .replace('#/', '')
-        .replace('#', '')
-        .replace(/\/+$/, '');
-      const rawPath = window.location.pathname
-        .replace(/^\/+/, '')
-        .replace(/\/+$/, '');
-      const candidate = resolveRouteAlias(rawPath || rawHash);
-      if (!candidate) {
-        setCurrentRoute('home');
-        if (window.location.hash) {
-          window.history.replaceState({}, '', '/');
-        }
-        return;
-      }
-      if (validRoutes.includes(candidate)) {
-        const targetRoute = candidate as PageRoute;
-        setCurrentRoute(targetRoute);
-        const cleanPath = getRoutePath(targetRoute);
-        if (window.location.hash || window.location.pathname !== cleanPath) {
-          window.history.replaceState({}, '', cleanPath);
-        }
+    const handleLocationChange = () => {
+      const targetRoute = getInitialRoute();
+      setCurrentRoute(targetRoute);
+      const cleanPath = getRoutePath(targetRoute);
+      if (window.location.hash || window.location.pathname !== cleanPath) {
+        window.history.replaceState({}, '', cleanPath);
       }
     };
 
-    parseRouteFromUrl();
-    window.addEventListener('hashchange', parseRouteFromUrl);
-    window.addEventListener('popstate', parseRouteFromUrl);
+    const cleanPath = getRoutePath(currentRoute);
+    if (window.location.hash || window.location.pathname !== cleanPath) {
+      window.history.replaceState({}, '', cleanPath);
+    }
+
+    window.addEventListener('hashchange', handleLocationChange);
+    window.addEventListener('popstate', handleLocationChange);
     return () => {
-      window.removeEventListener('hashchange', parseRouteFromUrl);
-      window.removeEventListener('popstate', parseRouteFromUrl);
+      window.removeEventListener('hashchange', handleLocationChange);
+      window.removeEventListener('popstate', handleLocationChange);
     };
   }, []);
 
@@ -837,34 +841,7 @@ export default function App() {
   }, [currentRoute]);
 
   const handleNavigate = (route: PageRoute) => {
-    const targetPath =
-      route === 'home'
-        ? '/'
-        : route === 'website-design'
-          ? '/website-design-gold-coast/'
-          : route === 'website-development'
-            ? '/website-development-gold-coast/'
-            : route === 'wordpress-website-development'
-              ? '/wordpress-website-development-gold-coast/'
-              : route === 'shopify-website-development'
-                ? '/shopify-website-development/'
-              : route === 'ecommerce-website-design'
-                ? '/ecommerce-website-design-gold-coast/'
-              : route === 'small-business-website-design'
-                ? '/small-business-website-design-gold-coast/'
-                : route === 'ai-solutions'
-                  ? '/ai-solutions-gold-coast/'
-                  : route === 'business-workflow-automation'
-                    ? '/business-workflow-automation-gold-coast/'
-                    : route === 'case-studies'
-                      ? '/case-studies/'
-                      : route === 'service-industries'
-                        ? '/industries/'
-                        : route === 'industries-restaurant'
-                          ? '/industries/restaurants/'
-                          : route.startsWith('industries-')
-                            ? `/industries/${route.replace('industries-', '')}/`
-                            : `/${route}`;
+    const targetPath = getRoutePath(route);
     setCurrentRoute(route);
     if (window.location.pathname !== targetPath || window.location.hash) {
       window.history.pushState({}, '', targetPath);
@@ -910,6 +887,7 @@ export default function App() {
             isDarkMode={isDarkMode}
           />
         )}
+        <React.Suspense fallback={<div className="min-h-[50vh] flex flex-col items-center justify-center gap-3 py-20"><div className="w-8 h-8 rounded-full border-2 border-[#1677FF]/30 border-t-[#00D4FF] animate-spin" /></div>}>
         {currentRoute === 'home' && (
           <HomePage
             onNavigate={handleNavigate}
@@ -958,6 +936,7 @@ export default function App() {
         {currentRoute === 'contact' && (
           <ContactPage initialService={contactInitialService} />
         )}
+        </React.Suspense>
       </main>
 
       {/* Executive Footer */}

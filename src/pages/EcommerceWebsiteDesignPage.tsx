@@ -1692,7 +1692,13 @@ export const EcommerceWebsiteDesignPage: React.FC<
                   page or read our{' '}
                   <button
                     type="button"
-                    onClick={() => onNavigate('blog')}
+                    onClick={() => {
+                      onNavigate('home');
+                      window.setTimeout(() => {
+                        const el = document.getElementById('insights-section');
+                        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                      }, 100);
+                    }}
                     className="text-[#00D4FF] hover:underline font-semibold cursor-pointer inline"
                   >
                     blog
