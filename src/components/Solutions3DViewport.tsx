@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { RectAreaLightUniformsLib } from 'three/addons/lights/RectAreaLightUniformsLib.js';
 import { Pause, Play, RotateCcw } from 'lucide-react';
-import fallbackCoreImg from '../assets/images/home_3d_ai_automation_core_1795612246092.jpg';
+import fallbackCoreImg from '../assets/images/home_3d_ai_automation_core_1795612246092.webp';
 
 interface Solutions3DViewportProps {
   activeTabId: string;

@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { Eye, Layers, Pause, Play, RotateCcw } from 'lucide-react';
-import heroBackdropImg from '../assets/images/home_3d_hero_backdrop_1795612243897.jpg';
+import heroBackdropImg from '../assets/images/home_3d_hero_backdrop_1795612243897.webp';
 
 type CameraPreset = 'overview' | 'core' | 'orbit';
 

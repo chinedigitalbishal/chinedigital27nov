@@ -1,19 +1,19 @@
 import { ServiceItem, PortfolioProject, PageRoute } from '../types';
-import portfolioGoldCoastCctvImg from '../assets/images/portfolio_goldcoastcctvsec.jpg';
-import portfolioSolarcellImg from '../assets/images/portfolio_solarcell.jpg';
-import portfolioGoldCoast2PacImg from '../assets/images/portfolio_goldcoast2pac.jpg';
-import portfolioThePuppyPopImg from '../assets/images/portfolio_thepuppypop.jpg';
-import portfolioClPoolsImg from '../assets/images/portfolio_clpools.jpg';
-import portfolioAbundantHotWaterImg from '../assets/images/portfolio_abundanthotwater.jpg';
-import portfolioSsHouseWashingImg from '../assets/images/portfolio_sshousewashing.jpg';
-import portfolioUnifyCleaningImg from '../assets/images/portfolio_unifycleaning.jpg';
-import portfolioDestinConstructionsImg from '../assets/images/portfolio_destinconstructions.jpg';
-import portfolioDougsFencingImg from '../assets/images/portfolio_dougsfencing.jpg';
-import portfolioAllSideRoofingImg from '../assets/images/portfolio_allsideroofing.jpg';
-import portfolioMichaelRowellImg from '../assets/images/portfolio_michaelrowell.jpg';
-import portfolioRightFitnessImg from '../assets/images/portfolio_rightfitness.jpg';
-import portfolioCarScratchPerthImg from '../assets/images/portfolio_carscratchperth.jpg';
-import portfolioSmMechanicalImg from '../assets/images/portfolio_smmechanical.jpg';
+import portfolioGoldCoastCctvImg from '../assets/images/portfolio_goldcoastcctvsec.webp';
+import portfolioSolarcellImg from '../assets/images/portfolio_solarcell.webp';
+import portfolioGoldCoast2PacImg from '../assets/images/portfolio_goldcoast2pac.webp';
+import portfolioThePuppyPopImg from '../assets/images/portfolio_thepuppypop.webp';
+import portfolioClPoolsImg from '../assets/images/portfolio_clpools.webp';
+import portfolioAbundantHotWaterImg from '../assets/images/portfolio_abundanthotwater.webp';
+import portfolioSsHouseWashingImg from '../assets/images/portfolio_sshousewashing.webp';
+import portfolioUnifyCleaningImg from '../assets/images/portfolio_unifycleaning.webp';
+import portfolioDestinConstructionsImg from '../assets/images/portfolio_destinconstructions.webp';
+import portfolioDougsFencingImg from '../assets/images/portfolio_dougsfencing.webp';
+import portfolioAllSideRoofingImg from '../assets/images/portfolio_allsideroofing.webp';
+import portfolioMichaelRowellImg from '../assets/images/portfolio_michaelrowell.webp';
+import portfolioRightFitnessImg from '../assets/images/portfolio_rightfitness.webp';
+import portfolioCarScratchPerthImg from '../assets/images/portfolio_carscratchperth.webp';
+import portfolioSmMechanicalImg from '../assets/images/portfolio_smmechanical.webp';
 
 export const BRAND_INFO = {
   name: 'CHINE DIGITAL',
@@ -240,7 +240,7 @@ export const SERVICES_DATA: ServiceItem[] = [
     title: 'Web Application Design and Development',
     shortDesc: 'Bespoke, high-performing web applications engineered with cross-device compatibility, lightning speeds, and conversion-focused UX.',
     fullDesc: 'At Chine Digital, based in Gold Coast, QLD, we specialize in creating custom web applications and websites that don’t just look great but also drive real results. Built with cutting-edge frameworks, robust databases, and SEO foundations, our web platforms turn visitors into paying customers.',
-    image: '/src/assets/images/futuristic_web_development_matrix_1794400721762.jpg',
+    image: '/src/assets/images/futuristic_web_development_matrix_1794400721762.webp',
     features: [
       'Web Application Design and Development',
       'E-commerce Websites with streamlined checkout',
@@ -266,7 +266,7 @@ export const SERVICES_DATA: ServiceItem[] = [
     title: 'Custom Software Development & Management Systems',
     shortDesc: 'Purpose-built business platforms, Billing & Management, School Management, Restaurant Management, and System Integration.',
     fullDesc: 'We develop custom software solutions tailored to meet your unique goals. Whether you require bespoke ERP tools, automated billing, school administration software, or restaurant POS/table management systems, we integrate all your tools into a seamless operational platform.',
-    image: '/src/assets/images/futuristic_ai_command_center_1794400719976.jpg',
+    image: '/src/assets/images/futuristic_ai_command_center_1794400719976.webp',
     features: [
       'Custom Software Development tailored to your business',
       'Billing & Management Platforms with automated invoicing',
@@ -292,7 +292,7 @@ export const SERVICES_DATA: ServiceItem[] = [
     title: 'Software Development Gold Coast',
     shortDesc: 'Custom software, CRM platforms, business management systems, SaaS products, web applications, API integrations, and iOS & Android mobile apps.',
     fullDesc: 'We design and engineer custom software tailored around how your business operates—connecting CRM platforms, billing and management systems, customer portals, API integrations, SaaS products, and iOS & Android mobile apps.',
-    image: '/src/assets/images/api_integration_hero_systems_1794897582496.jpg',
+    image: '/src/assets/images/api_integration_hero_systems_1794897582496.webp',
     features: [
       'API Integration connecting CRM, accounting, E-commerce & ops tools',
       'Business Management & Custom CRM Software Development',
@@ -318,7 +318,7 @@ export const SERVICES_DATA: ServiceItem[] = [
     title: 'Digital Marketing, SEO & Pay Per Click (PPC)',
     shortDesc: 'Strategic marketing tailored to your most profitable customers: SEO, PPC Google Ads, Social Media Marketing, and Affiliate channels.',
     fullDesc: 'Every website we design is backed by an exceptional marketing approach. We analyze competitors and industry trends to create targeted acquisition funnels, drive organic search rankings, and deploy high-ROI paid media campaigns that generate revenue quickly.',
-    image: '/src/assets/images/futuristic_marketing_cyber_sphere_1794400722691.jpg',
+    image: '/src/assets/images/futuristic_marketing_cyber_sphere_1794400722691.webp',
     features: [
       'Pay Per Click (PPC) Campaign Architecture',
       'High-Impact SEO (Search Engine Optimization)',
@@ -344,7 +344,7 @@ export const SERVICES_DATA: ServiceItem[] = [
     title: 'E-commerce Website Development',
     shortDesc: 'Streamlined online stores built with cutting-edge e-commerce capabilities to accelerate sales and maximize transaction values.',
     fullDesc: 'We build websites with cutting-edge e-commerce capabilities to streamline your sales process and generate revenue quickly. By prioritizing an optimized user experience, we ensure your customers enjoy seamless navigation, making it easier for them to take action.',
-    image: '/src/assets/images/futuristic_ecommerce_metaverse_1794400722619.jpg',
+    image: '/src/assets/images/futuristic_ecommerce_metaverse_1794400722619.webp',
     features: [
       'Frictionless Checkout & Multi-Payment Gateways',
       'Product Catalog Management with Instant Search',
@@ -370,7 +370,7 @@ export const SERVICES_DATA: ServiceItem[] = [
     title: 'Website Support, Maintenance & Optimization',
     shortDesc: 'Dedicated in-house team offering 24/7 reliability, daily contact assistance, performance optimization, and regular security updates.',
     fullDesc: 'A website is like an employee that works for your business 24/7. Our dedicated team of web developers and digital marketers based in Gold Coast ensures your digital platform continues to operate smoothly, load fast, and stay safe against cyber threats.',
-    image: '/src/assets/images/service_ai_software_1794386954554.jpg',
+    image: '/src/assets/images/service_ai_software_1794386954554.webp',
     features: [
       'Daily Contact Line: 0485 921 955',
       'Proactive Security & Dependency Updates',

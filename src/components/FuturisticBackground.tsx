@@ -15,7 +15,11 @@ export const FuturisticBackground: React.FC<FuturisticBackgroundProps> = ({
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    let animId: number;
+    const prefersReducedMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    let animId = 0;
     let width = (canvas.width = window.innerWidth);
     let height = (canvas.height = window.innerHeight);
 
@@ -24,10 +28,10 @@ export const FuturisticBackground: React.FC<FuturisticBackgroundProps> = ({
       width = canvas.width = window.innerWidth;
       height = canvas.height = window.innerHeight;
     };
-    window.addEventListener('resize', handleResize);
+    window.addEventListener('resize', handleResize, { passive: true });
 
-    // Deep space / clean daylight constellation particle mesh
-    const particleCount = 55;
+    // Deep space / clean daylight constellation particle mesh (capped for low CPU/GPU overhead)
+    const particleCount = width < 768 ? 16 : 28;
     const particles = Array.from({ length: particleCount }).map(() => ({
       x: Math.random() * width,
       y: Math.random() * height,
@@ -44,7 +48,7 @@ export const FuturisticBackground: React.FC<FuturisticBackgroundProps> = ({
           : 'rgba(14, 165, 233,',
     }));
 
-    const draw = () => {
+    const renderFrame = () => {
       ctx.clearRect(0, 0, width, height);
 
       for (let i = 0; i < particles.length; i++) {
@@ -66,9 +70,10 @@ export const FuturisticBackground: React.FC<FuturisticBackgroundProps> = ({
           const p2 = particles[j];
           const dx = p.x - p2.x;
           const dy = p.y - p2.y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
+          const distSq = dx * dx + dy * dy;
 
-          if (dist < 125) {
+          if (distSq < 15625) {
+            const dist = Math.sqrt(distSq);
             const lineAlpha = (1 - dist / 125) * (isDarkMode ? 0.16 : 0.12);
             ctx.beginPath();
             ctx.moveTo(p.x, p.y);
@@ -81,11 +86,24 @@ export const FuturisticBackground: React.FC<FuturisticBackgroundProps> = ({
           }
         }
       }
-
-      animId = requestAnimationFrame(draw);
     };
 
-    draw();
+    renderFrame();
+    if (prefersReducedMotion) {
+      return () => {
+        window.removeEventListener('resize', handleResize);
+      };
+    }
+
+    let lastTime = 0;
+    const draw = (now: number) => {
+      animId = requestAnimationFrame(draw);
+      if (document.hidden || now - lastTime < 33) return;
+      lastTime = now;
+      renderFrame();
+    };
+
+    animId = requestAnimationFrame(draw);
 
     return () => {
       cancelAnimationFrame(animId);
@@ -94,7 +112,11 @@ export const FuturisticBackground: React.FC<FuturisticBackgroundProps> = ({
   }, [isDarkMode]);
 
   return (
-    <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden" aria-hidden="true">
+    <div
+      className="fixed inset-0 pointer-events-none z-0 overflow-hidden"
+      style={{ contain: 'strict', transform: 'translateZ(0)' }}
+      aria-hidden="true"
+    >
       {/* 1. Ambient Radiance (Midnight Navy in Dark Mode / Crisp Soft Ice-White in Light Mode) */}
       <div
         className="absolute inset-0 transition-opacity duration-300"
@@ -105,23 +127,22 @@ export const FuturisticBackground: React.FC<FuturisticBackgroundProps> = ({
         }}
       />
 
-      {/* 2. Floating Cobalt & Indigo Glow Spheres */}
+      {/* 2. Floating Cobalt & Indigo Glow Spheres (rendered via pure radial gradients without heavy GPU blur passes) */}
       <div
-        className={`absolute top-[15%] left-1/2 -translate-x-1/2 w-[900px] h-[550px] rounded-full blur-[140px] ${
-          isDarkMode
-            ? 'bg-gradient-to-b from-[#1E3A8A]/25 via-[#2563EB]/15 to-transparent'
-            : 'bg-gradient-to-b from-[#38BDF8]/20 via-[#0866FF]/10 to-transparent'
-        }`}
-      />
-      <div
-        className={`absolute top-[45%] left-1/4 w-[600px] h-[600px] rounded-full blur-[160px] ${
-          isDarkMode ? 'bg-[#1E40AF]/15' : 'bg-[#93C5FD]/25'
-        }`}
-      />
-      <div
-        className={`absolute top-[70%] right-1/4 w-[650px] h-[650px] rounded-full blur-[170px] ${
-          isDarkMode ? 'bg-[#7C3AED]/10' : 'bg-[#BAE6FD]/25'
-        }`}
+        className="absolute inset-0"
+        style={{
+          background: isDarkMode
+            ? [
+                'radial-gradient(450px 275px at 50% 25%, rgba(37, 99, 235, 0.16), transparent 72%)',
+                'radial-gradient(320px 320px at 32% 58%, rgba(30, 64, 175, 0.14), transparent 72%)',
+                'radial-gradient(340px 340px at 72% 82%, rgba(124, 58, 237, 0.10), transparent 72%)',
+              ].join(', ')
+            : [
+                'radial-gradient(450px 275px at 50% 25%, rgba(56, 189, 248, 0.16), transparent 72%)',
+                'radial-gradient(320px 320px at 32% 58%, rgba(147, 197, 253, 0.22), transparent 72%)',
+                'radial-gradient(340px 340px at 72% 82%, rgba(186, 230, 253, 0.22), transparent 72%)',
+              ].join(', '),
+        }}
       />
 
       {/* 3. Subtle Cybernetic Wireframe Grid */}

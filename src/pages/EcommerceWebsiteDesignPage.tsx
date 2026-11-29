@@ -35,18 +35,18 @@ import { BRAND_INFO } from '../data/chineContent';
 import { PageRoute } from '../types';
 
 // High-resolution relatable images for E-commerce website design
-import customEcomHeroImg from '../assets/images/custom_ecom_hero_architecture_1794658364091.jpg';
-import retailBoutiqueImg from '../assets/images/retail_boutique_goldcoast_1795588400269.jpg';
-import retailEcommerce3dImg from '../assets/images/retail_3d_ecommerce_suite_1795588401894.jpg';
-import agencyHqImg from '../assets/images/about_goldcoast_agency_hq_1795606343771.jpg';
-import shopifyShowcaseImg from '../assets/images/retail_web_hero_3d_1795588399135.jpg';
-import wooCommerceImg from '../assets/images/wp_woocommerce_dashboard_1795172355532.jpg';
-import customCodeImg from '../assets/images/custom_ecom_code_craft_1794658363944.jpg';
-import redesignMigrationImg from '../assets/images/wdr_redesign_hero_1795170928704.jpg';
-import ecommerceAiDiscoveryImg from '../assets/images/ecommerce_ai_discovery_1794572698311.jpg';
-import industrySolutionsImg from '../assets/images/retail_3d_seo_growth_hub_1795588402894.jpg';
-import goldCoastSkylineImg from '../assets/images/industries_gc_skyline_1795521676383.jpg';
-import hostingMaintenanceImg from '../assets/images/service_work_cloud_hosting_1795758151060.jpg';
+import customEcomHeroImg from '../assets/images/custom_ecom_hero_architecture_1794658364091.webp';
+import retailBoutiqueImg from '../assets/images/retail_boutique_goldcoast_1795588400269.webp';
+import retailEcommerce3dImg from '../assets/images/retail_3d_ecommerce_suite_1795588401894.webp';
+import agencyHqImg from '../assets/images/about_goldcoast_agency_hq_1795606343771.webp';
+import shopifyShowcaseImg from '../assets/images/retail_web_hero_3d_1795588399135.webp';
+import wooCommerceImg from '../assets/images/wp_woocommerce_dashboard_1795172355532.webp';
+import customCodeImg from '../assets/images/custom_ecom_code_craft_1794658363944.webp';
+import redesignMigrationImg from '../assets/images/wdr_redesign_hero_1795170928704.webp';
+import ecommerceAiDiscoveryImg from '../assets/images/ecommerce_ai_discovery_1794572698311.webp';
+import industrySolutionsImg from '../assets/images/retail_3d_seo_growth_hub_1795588402894.webp';
+import goldCoastSkylineImg from '../assets/images/industries_gc_skyline_1795521676383.webp';
+import hostingMaintenanceImg from '../assets/images/service_work_cloud_hosting_1795758151060.webp';
 
 interface EcommerceWebsiteDesignPageProps {
   onNavigate: (route: PageRoute) => void;

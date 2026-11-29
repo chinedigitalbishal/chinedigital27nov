@@ -24,8 +24,8 @@ import {
 } from 'lucide-react';
 import { BRAND_INFO } from '../data/chineContent';
 import { PageRoute } from '../types';
-import aboutAgencyHqImg from '../assets/images/about_goldcoast_agency_hq_1795606343771.jpg';
-import aboutVideoReviewImg from '../assets/images/about_client_video_review_1795606345097.jpg';
+import aboutAgencyHqImg from '../assets/images/about_goldcoast_agency_hq_1795606343771.webp';
+import aboutVideoReviewImg from '../assets/images/about_client_video_review_1795606345097.webp';
 
 interface AboutPageProps {
   onNavigate: (route: PageRoute) => void;

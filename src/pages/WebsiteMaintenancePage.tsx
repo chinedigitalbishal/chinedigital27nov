@@ -18,11 +18,11 @@ import {
 } from 'lucide-react';
 import { PageRoute } from '../types';
 import { BRAND_INFO } from '../data/chineContent';
-import heroMaintImg from '../assets/images/maint_hero_dashboard_1795411956997.jpg';
-import platformArchImg from '../assets/images/maint_platform_architecture_1795411955658.jpg';
-import supportTeamImg from '../assets/images/maint_gc_support_team_1795411893800.jpg';
-import seoBackdropImg from '../assets/images/wd_seo_ai_backdrop_1795164200286.jpg';
-import goldCoastBgImg from '../assets/images/sb_goldcoast_studio_bg_1795092015111.jpg';
+import heroMaintImg from '../assets/images/maint_hero_dashboard_1795411956997.webp';
+import platformArchImg from '../assets/images/maint_platform_architecture_1795411955658.webp';
+import supportTeamImg from '../assets/images/maint_gc_support_team_1795411893800.webp';
+import seoBackdropImg from '../assets/images/wd_seo_ai_backdrop_1795164200286.webp';
+import goldCoastBgImg from '../assets/images/sb_goldcoast_studio_bg_1795092015111.webp';
 
 interface WebsiteMaintenancePageProps {
   onNavigate: (route: PageRoute) => void;

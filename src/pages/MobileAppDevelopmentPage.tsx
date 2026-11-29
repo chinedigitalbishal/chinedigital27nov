@@ -576,13 +576,20 @@ export const MobileAppDevelopmentPage: React.FC<
               <div className="flex items-center justify-between gap-3 border-b border-white/10 pb-3.5">
                 <div className="flex items-center gap-3 min-w-0">
                   <img
-                    src="/assets/aistudio/chine-digital-logo-transparent-dark.png"
+                    src="/assets/aistudio/chine-digital-logo-transparent-dark.webp"
                     alt="Chine Digital original Gold Coast agency emblem since 2017"
+                    width={500}
+                    height={114}
+                    decoding="async"
                     className="chine-logo-dark h-7 w-auto object-contain shrink-0"
                   />
                   <img
-                    src="/assets/aistudio/chine-digital-logo-transparent.png"
+                    src="/assets/aistudio/chine-digital-logo-transparent.webp"
                     alt="Chine Digital original Gold Coast agency emblem since 2017"
+                    width={500}
+                    height={114}
+                    loading="lazy"
+                    decoding="async"
                     className="chine-logo-light h-7 w-auto object-contain shrink-0"
                   />
                   <div className="min-w-0">

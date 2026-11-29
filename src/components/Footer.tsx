@@ -97,6 +97,7 @@ const IMPORTANT_LINKS: { label: string; route?: PageRoute; sectionId?: string; b
   { label: 'Services Directory', route: 'services' },
   { label: 'Client Portfolio', route: 'portfolio' },
   { label: 'Case Studies', route: 'case-studies', badge: 'Proof' },
+  { label: 'FAQs', route: 'faqs' },
   { label: 'Blog & Insights', sectionId: 'insights-section' },
   { label: 'Contact Us', route: 'contact' },
 ];

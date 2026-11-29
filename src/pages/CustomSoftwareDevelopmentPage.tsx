@@ -14,9 +14,9 @@ import {
 import { BRAND_INFO } from '../data/chineContent';
 import { getServiceCategoryBySlug } from '../data/servicesCatalog';
 import { PageRoute } from '../types';
-import heroCustomDevPhoto from '../assets/images/custom_ecom_code_craft_1794658363944.jpg';
-import securityArchPhoto from '../assets/images/api_integration_security_ops_1794897584327.jpg';
-import goldCoastRegionPhoto from '../assets/images/digital_services_gold_coast_1794825795304.jpg';
+import heroCustomDevPhoto from '../assets/images/custom_ecom_code_craft_1794658363944.webp';
+import securityArchPhoto from '../assets/images/api_integration_security_ops_1794897584327.webp';
+import goldCoastRegionPhoto from '../assets/images/digital_services_gold_coast_1794825795304.webp';
 
 interface CustomSoftwareDevelopmentPageProps {
   onNavigate: (route: PageRoute) => void;

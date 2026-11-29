@@ -22,9 +22,9 @@ import {
 import { BRAND_INFO } from '../data/chineContent';
 import { getServiceCategoryBySlug } from '../data/servicesCatalog';
 import { PageRoute } from '../types';
-import seoHeroStrategyPhoto from '../assets/images/seo_hero_strategy_1794655970121.jpg';
-import seoTechnicalWorkspacePhoto from '../assets/images/seo_technical_workspace_1794655973364.jpg';
-import seoGoldCoastCommercePhoto from '../assets/images/seo_gold_coast_commerce_1794655972125.jpg';
+import seoHeroStrategyPhoto from '../assets/images/seo_hero_strategy_1794655970121.webp';
+import seoTechnicalWorkspacePhoto from '../assets/images/seo_technical_workspace_1794655973364.webp';
+import seoGoldCoastCommercePhoto from '../assets/images/seo_gold_coast_commerce_1794655972125.webp';
 
 interface SeoPageProps {
   onNavigate: (route: PageRoute) => void;

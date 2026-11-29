@@ -14,9 +14,9 @@ import {
 import { BRAND_INFO } from '../data/chineContent';
 import { getServiceCategoryBySlug } from '../data/servicesCatalog';
 import { PageRoute } from '../types';
-import heroCrmStudioPhoto from '../assets/images/digital_services_hero_studio_1794825793751.jpg';
-import connectedCrmOpsPhoto from '../assets/images/api_integration_workflow_sync_1794897584336.jpg';
-import customCrmEngineeringPhoto from '../assets/images/digital_services_software_craft_1794825795527.jpg';
+import heroCrmStudioPhoto from '../assets/images/digital_services_hero_studio_1794825793751.webp';
+import connectedCrmOpsPhoto from '../assets/images/api_integration_workflow_sync_1794897584336.webp';
+import customCrmEngineeringPhoto from '../assets/images/digital_services_software_craft_1794825795527.webp';
 
 interface CrmSoftwareDevelopmentPageProps {
   onNavigate: (route: PageRoute) => void;

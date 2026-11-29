@@ -12,10 +12,10 @@ import {
   Target,
 } from 'lucide-react';
 import { PageRoute } from '../types';
-import heroShowcaseImg from '../assets/images/lp_cinematic_hero_1795086238387.jpg';
-import desktopMobileImg from '../assets/images/lp_desktop_mobile_showcase_1795086180688.jpg';
-import visitorJourneyImg from '../assets/images/lp_visitor_journey_flow_1795086207600.jpg';
-import adsSeoAiImg from '../assets/images/lp_ads_seo_ai_workstation_1795086292877.jpg';
+import heroShowcaseImg from '../assets/images/lp_cinematic_hero_1795086238387.webp';
+import desktopMobileImg from '../assets/images/lp_desktop_mobile_showcase_1795086180688.webp';
+import visitorJourneyImg from '../assets/images/lp_visitor_journey_flow_1795086207600.webp';
+import adsSeoAiImg from '../assets/images/lp_ads_seo_ai_workstation_1795086292877.webp';
 
 interface LandingPageDesignPageProps {
   onNavigate: (route: PageRoute) => void;

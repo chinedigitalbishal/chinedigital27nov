@@ -25,9 +25,9 @@ import {
 import { BRAND_INFO } from '../data/chineContent';
 import { getServiceCategoryBySlug } from '../data/servicesCatalog';
 import { PageRoute } from '../types';
-import localSeoHeroPhoto from '../assets/images/local_seo_hero_photo_1794645550175.jpg';
-import localSeoGoldCoastPhoto from '../assets/images/local_seo_gold_coast_photo_1794645549709.jpg';
-import localSeoTeamCollabPhoto from '../assets/images/local_seo_team_collab_photo_1794645549904.jpg';
+import localSeoHeroPhoto from '../assets/images/local_seo_hero_photo_1794645550175.webp';
+import localSeoGoldCoastPhoto from '../assets/images/local_seo_gold_coast_photo_1794645549709.webp';
+import localSeoTeamCollabPhoto from '../assets/images/local_seo_team_collab_photo_1794645549904.webp';
 
 interface LocalSeoPageProps {
   onNavigate: (route: PageRoute) => void;

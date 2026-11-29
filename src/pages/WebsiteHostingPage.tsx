@@ -18,11 +18,11 @@ import {
 } from 'lucide-react';
 import { PageRoute } from '../types';
 import { BRAND_INFO } from '../data/chineContent';
-import heroHostingImg from '../assets/images/hosting_hero_infrastructure_1795409489998.jpg';
-import securityPerfImg from '../assets/images/hosting_security_performance_1795409490324.jpg';
-import seoTeamImg from '../assets/images/hosting_seo_team_review_1795409783003.jpg';
-import seoBackdropImg from '../assets/images/wd_seo_ai_backdrop_1795164200286.jpg';
-import goldCoastBgImg from '../assets/images/sb_goldcoast_studio_bg_1795092015111.jpg';
+import heroHostingImg from '../assets/images/hosting_hero_infrastructure_1795409489998.webp';
+import securityPerfImg from '../assets/images/hosting_security_performance_1795409490324.webp';
+import seoTeamImg from '../assets/images/hosting_seo_team_review_1795409783003.webp';
+import seoBackdropImg from '../assets/images/wd_seo_ai_backdrop_1795164200286.webp';
+import goldCoastBgImg from '../assets/images/sb_goldcoast_studio_bg_1795092015111.webp';
 
 interface WebsiteHostingPageProps {
   onNavigate: (route: PageRoute) => void;

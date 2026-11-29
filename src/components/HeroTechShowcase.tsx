@@ -33,13 +33,13 @@ export const HeroTechShowcase: React.FC<HeroTechShowcaseProps> = ({
 
   return (
     <div className="relative w-full">
-      {/* Controlled Blue-Cyan Atmospheric Lighting Behind Showcase */}
+      {/* Controlled Blue-Cyan Atmospheric Lighting Behind Showcase (radial gradient without heavy GPU blur pass) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 sm:-inset-4 rounded-3xl opacity-60 blur-2xl sm:blur-3xl"
+        className="pointer-events-none absolute inset-0 sm:-inset-4 rounded-3xl opacity-75"
         style={{
           background:
-            'radial-gradient(60% 55% at 65% 30%, rgba(22, 119, 255, 0.34), transparent 72%), radial-gradient(45% 45% at 25% 80%, rgba(0, 212, 255, 0.22), transparent 75%)',
+            'radial-gradient(60% 55% at 65% 30%, rgba(22, 119, 255, 0.24), transparent 72%), radial-gradient(45% 45% at 25% 80%, rgba(0, 212, 255, 0.16), transparent 75%)',
         }}
       />
 
@@ -99,6 +99,8 @@ export const HeroTechShowcase: React.FC<HeroTechShowcaseProps> = ({
               key={activeProject.id}
               src={activeProject.image}
               alt={`${activeProject.title} — ${activeProject.websiteType} built by Chine Digital`}
+              loading="lazy"
+              decoding="async"
               referrerPolicy="no-referrer"
               className="w-full h-full object-cover object-top transition-transform duration-500 hover:scale-[1.03]"
             />

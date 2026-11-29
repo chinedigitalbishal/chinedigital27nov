@@ -28,11 +28,11 @@ import {
   Wrench,
 } from 'lucide-react';
 import { PageRoute } from '../types';
-import restaurantHero3dImg from '../assets/images/restaurant_web_hero_3d_1795586458895.jpg';
-import restaurantDiningImg from '../assets/images/restaurant_dining_goldcoast_1795586460623.jpg';
-import restaurantOrdering3dImg from '../assets/images/restaurant_3d_ordering_iso_1795586461705.jpg';
-import restaurantSeoAi3dImg from '../assets/images/restaurant_3d_seo_ai_hub_1795586471665.jpg';
-import restaurantBackdropImg from '../assets/images/restaurant_seo_backdrop_1795586464679.jpg';
+import restaurantHero3dImg from '../assets/images/restaurant_web_hero_3d_1795586458895.webp';
+import restaurantDiningImg from '../assets/images/restaurant_dining_goldcoast_1795586460623.webp';
+import restaurantOrdering3dImg from '../assets/images/restaurant_3d_ordering_iso_1795586461705.webp';
+import restaurantSeoAi3dImg from '../assets/images/restaurant_3d_seo_ai_hub_1795586471665.webp';
+import restaurantBackdropImg from '../assets/images/restaurant_seo_backdrop_1795586464679.webp';
 
 interface RestaurantIndustryWebsiteDesignPageProps {
   onNavigate: (route: PageRoute) => void;

@@ -27,11 +27,11 @@ import {
 } from 'lucide-react';
 import { PageRoute } from '../types';
 import { BRAND_INFO } from '../data/chineContent';
-import heroWorkflowImg from '../assets/images/workflow_hero_command_1795413630722.jpg';
-import pipelineArchImg from '../assets/images/workflow_pipeline_architecture_1795413741679.jpg';
-import mappingTeamImg from '../assets/images/workflow_gc_mapping_team_1795413638676.jpg';
-import seoBackdropImg from '../assets/images/wd_seo_ai_backdrop_1795164200286.jpg';
-import goldCoastBgImg from '../assets/images/sb_goldcoast_studio_bg_1795092015111.jpg';
+import heroWorkflowImg from '../assets/images/workflow_hero_command_1795413630722.webp';
+import pipelineArchImg from '../assets/images/workflow_pipeline_architecture_1795413741679.webp';
+import mappingTeamImg from '../assets/images/workflow_gc_mapping_team_1795413638676.webp';
+import seoBackdropImg from '../assets/images/wd_seo_ai_backdrop_1795164200286.webp';
+import goldCoastBgImg from '../assets/images/sb_goldcoast_studio_bg_1795092015111.webp';
 
 interface BusinessWorkflowAutomationPageProps {
   onNavigate: (route: PageRoute) => void;

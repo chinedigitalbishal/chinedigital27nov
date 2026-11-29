@@ -12,9 +12,9 @@ import {
 } from 'lucide-react';
 import { getServiceCategoryBySlug } from '../data/servicesCatalog';
 import { PageRoute } from '../types';
-import saasHeroPhoto from '../assets/images/saas_platform_hero_1795069340003.jpg';
-import saasSecurityPhoto from '../assets/images/saas_security_architecture_1795069370892.jpg';
-import saasGoldCoastPhoto from '../assets/images/saas_gold_coast_studio_1795069340523.jpg';
+import saasHeroPhoto from '../assets/images/saas_platform_hero_1795069340003.webp';
+import saasSecurityPhoto from '../assets/images/saas_security_architecture_1795069370892.webp';
+import saasGoldCoastPhoto from '../assets/images/saas_gold_coast_studio_1795069340523.webp';
 
 interface SaasDevelopmentPageProps {
   onNavigate: (route: PageRoute) => void;

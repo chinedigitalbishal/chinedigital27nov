@@ -30,10 +30,10 @@ import {
   Zap,
 } from 'lucide-react';
 import { PageRoute } from '../types';
-import healthcareWebHeroImg from '../assets/images/healthcare_web_hero_1795520956774.jpg';
-import healthcareClinicImg from '../assets/images/healthcare_clinic_interior_1795520932769.jpg';
-import healthcareBackdropImg from '../assets/images/healthcare_seo_backdrop_1795520984400.jpg';
-import healthcareConsultImg from '../assets/images/healthcare_consult_team_1795521002152.jpg';
+import healthcareWebHeroImg from '../assets/images/healthcare_web_hero_1795520956774.webp';
+import healthcareClinicImg from '../assets/images/healthcare_clinic_interior_1795520932769.webp';
+import healthcareBackdropImg from '../assets/images/healthcare_seo_backdrop_1795520984400.webp';
+import healthcareConsultImg from '../assets/images/healthcare_consult_team_1795521002152.webp';
 
 interface HealthcareIndustryWebsiteDesignPageProps {
   onNavigate: (route: PageRoute) => void;

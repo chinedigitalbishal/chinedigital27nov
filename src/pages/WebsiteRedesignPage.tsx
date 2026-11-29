@@ -18,11 +18,11 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { PageRoute } from '../types';
-import redesignHeroImg from '../assets/images/wdr_redesign_hero_1795170928704.jpg';
-import strategyStudioImg from '../assets/images/wdr_strategy_studio_1795170927949.jpg';
-import ecommerceIntegrationsImg from '../assets/images/wdr_ecommerce_integrations_1795170927056.jpg';
-import techBackdropImg from '../assets/images/wdv_tech_backdrop_1795169813345.jpg';
-import goldCoastBgImg from '../assets/images/sb_goldcoast_studio_bg_1795092015111.jpg';
+import redesignHeroImg from '../assets/images/wdr_redesign_hero_1795170928704.webp';
+import strategyStudioImg from '../assets/images/wdr_strategy_studio_1795170927949.webp';
+import ecommerceIntegrationsImg from '../assets/images/wdr_ecommerce_integrations_1795170927056.webp';
+import techBackdropImg from '../assets/images/wdv_tech_backdrop_1795169813345.webp';
+import goldCoastBgImg from '../assets/images/sb_goldcoast_studio_bg_1795092015111.webp';
 
 interface WebsiteRedesignPageProps {
   onNavigate: (route: PageRoute) => void;

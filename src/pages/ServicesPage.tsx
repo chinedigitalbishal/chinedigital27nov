@@ -16,9 +16,9 @@ import { SERVICE_MENU_TREE } from '../data/servicesCatalog';
 import { CORE_SERVICES_6 } from '../data/coreServices';
 import { BRAND_INFO } from '../data/chineContent';
 import { PageRoute, ServiceCategoryRoute } from '../types';
-import heroStudioPhoto from '../assets/images/digital_services_hero_studio_1794825793751.jpg';
-import softwareCraftPhoto from '../assets/images/digital_services_software_craft_1794825795527.jpg';
-import goldCoastPhoto from '../assets/images/digital_services_gold_coast_1794825795304.jpg';
+import heroStudioPhoto from '../assets/images/digital_services_hero_studio_1794825793751.webp';
+import softwareCraftPhoto from '../assets/images/digital_services_software_craft_1794825795527.webp';
+import goldCoastPhoto from '../assets/images/digital_services_gold_coast_1794825795304.webp';
 
 interface ServicesPageProps {
   onNavigate: (route: PageRoute) => void;

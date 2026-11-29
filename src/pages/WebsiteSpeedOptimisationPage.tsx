@@ -15,11 +15,11 @@ import {
   Zap,
 } from 'lucide-react';
 import { PageRoute } from '../types';
-import speedHeroImg from '../assets/images/wsp_speed_hero_1795171818531.jpg';
-import diagnosticsMobileImg from '../assets/images/wsp_diagnostics_mobile_1795171819205.jpg';
-import seoCwvVisualImg from '../assets/images/wsp_seo_cwv_visual_1795171819075.jpg';
-import techBackdropImg from '../assets/images/wdv_tech_backdrop_1795169813345.jpg';
-import goldCoastBgImg from '../assets/images/sb_goldcoast_studio_bg_1795092015111.jpg';
+import speedHeroImg from '../assets/images/wsp_speed_hero_1795171818531.webp';
+import diagnosticsMobileImg from '../assets/images/wsp_diagnostics_mobile_1795171819205.webp';
+import seoCwvVisualImg from '../assets/images/wsp_seo_cwv_visual_1795171819075.webp';
+import techBackdropImg from '../assets/images/wdv_tech_backdrop_1795169813345.webp';
+import goldCoastBgImg from '../assets/images/sb_goldcoast_studio_bg_1795092015111.webp';
 
 interface WebsiteSpeedOptimisationPageProps {
   onNavigate: (route: PageRoute) => void;

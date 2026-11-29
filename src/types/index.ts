@@ -4,6 +4,7 @@ export type CoreRoute =
   | 'services'
   | 'portfolio'
   | 'case-studies'
+  | 'faqs'
   | 'contact';
 
 export type ServiceCategoryRoute =

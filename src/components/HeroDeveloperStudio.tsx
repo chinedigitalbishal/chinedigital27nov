@@ -1,7 +1,7 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, BarChart3, Code2, Palette, TrendingUp } from 'lucide-react';
 import { PageRoute } from '../types';
-import developerCutoutPng from '../assets/images/hero_dev_macbook_cutout.png';
+import developerCutoutPng from '../assets/images/hero_dev_macbook_cutout.webp';
 
 interface HeroDeveloperStudioProps {
   onNavigate: (route: PageRoute) => void;
@@ -467,9 +467,24 @@ const MARKETING_MODES: Array<{
 export const HeroDeveloperStudio: React.FC<HeroDeveloperStudioProps> = ({
   onNavigate,
 }) => {
+  const stageRef = useRef<HTMLDivElement | null>(null);
+  const [inView, setInView] = useState(true);
   const [selectedTechId, setSelectedTechId] = useState<TechId>('laravel');
   const [activePalette, setActivePalette] = useState(DESIGN_PALETTES[0]);
   const [mktModeId, setMktModeId] = useState<'seo' | 'ads' | 'ai'>('seo');
+
+  useEffect(() => {
+    const el = stageRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        setInView(entries.some((e) => e.isIntersecting));
+      },
+      { threshold: 0.01 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   const activeTech =
     FLOATING_TECH_LOGOS.find((t) => t.id === selectedTechId) || FLOATING_TECH_LOGOS[2];
@@ -477,7 +492,12 @@ export const HeroDeveloperStudio: React.FC<HeroDeveloperStudioProps> = ({
     MARKETING_MODES.find((m) => m.id === mktModeId) || MARKETING_MODES[0];
 
   return (
-    <div className="relative w-full min-h-[410px] sm:min-h-[490px] lg:min-h-[560px] flex items-end justify-center pt-16 sm:pt-20 lg:pt-24">
+    <div
+      ref={stageRef}
+      className={`relative w-full min-h-[410px] sm:min-h-[490px] lg:min-h-[560px] flex items-end justify-center pt-16 sm:pt-20 lg:pt-24 ${
+        inView ? '' : 'chine-paused'
+      }`}
+    >
       {/* 1. Luminous Curved Orbital Arc Connecting the Floating 3D Technology Logos */}
       <svg
         viewBox="0 0 720 260"
@@ -530,7 +550,7 @@ export const HeroDeveloperStudio: React.FC<HeroDeveloperStudioProps> = ({
               title={`Preview ${logo.name} code`}
               aria-label={`Preview ${logo.name} engineering snippet`}
               aria-pressed={isSelected}
-              className={`group relative chine-float-3d ${logo.sizeClass} rounded-2xl flex items-center justify-center backdrop-blur-md cursor-pointer transition-all duration-300 hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#18D5FF]`}
+              className={`group relative chine-float-3d ${logo.sizeClass} rounded-2xl flex items-center justify-center cursor-pointer transition-transform duration-300 hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#18D5FF]`}
               style={{
                 animationDelay: logo.floatDelay,
                 background: logo.surfaceBg,
@@ -799,10 +819,14 @@ export const HeroDeveloperStudio: React.FC<HeroDeveloperStudioProps> = ({
           </div>
         </div>
 
-        {/* True Transparent PNG Cutout — Upward-Scrolling Code & Glass Panels Visible Right Behind Boy */}
+        {/* True Transparent WebP Cutout — Upward-Scrolling Code & Glass Panels Visible Right Behind Boy */}
         <img
           src={developerCutoutPng}
           alt="Software developer wearing glasses and headphones actively coding on a MacBook Pro with Apple logo"
+          width={1000}
+          height={747}
+          fetchPriority="high"
+          decoding="async"
           referrerPolicy="no-referrer"
           className="relative z-10 w-full h-auto object-contain block select-none drop-shadow-[0_24px_38px_rgba(0,0,0,0.85)]"
           style={{
@@ -889,10 +913,13 @@ export const HeroDeveloperStudio: React.FC<HeroDeveloperStudioProps> = ({
         }}
       >
         <img
-          src="/assets/aistudio/image_5ed70838.png"
+          src="/assets/aistudio/image_5ed70838.webp"
           alt="Chine Digital brand emblem"
+          width={24}
+          height={24}
           className="w-6 h-6 object-contain rounded-full"
           loading="lazy"
+          decoding="async"
         />
       </button>
     </div>

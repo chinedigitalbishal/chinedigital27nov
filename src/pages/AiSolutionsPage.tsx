@@ -18,11 +18,11 @@ import {
 } from 'lucide-react';
 import { PageRoute } from '../types';
 import { BRAND_INFO } from '../data/chineContent';
-import heroSuiteImg from '../assets/images/ai_solutions_hero_suite_1795177752835.jpg';
-import gcEcosystemImg from '../assets/images/ai_solutions_gc_ecosystem_1795177830794.jpg';
-import privacyShieldImg from '../assets/images/ai_solutions_privacy_shield_1795177760818.jpg';
-import seoBackdropImg from '../assets/images/wd_seo_ai_backdrop_1795164200286.jpg';
-import goldCoastBgImg from '../assets/images/sb_goldcoast_studio_bg_1795092015111.jpg';
+import heroSuiteImg from '../assets/images/ai_solutions_hero_suite_1795177752835.webp';
+import gcEcosystemImg from '../assets/images/ai_solutions_gc_ecosystem_1795177830794.webp';
+import privacyShieldImg from '../assets/images/ai_solutions_privacy_shield_1795177760818.webp';
+import seoBackdropImg from '../assets/images/wd_seo_ai_backdrop_1795164200286.webp';
+import goldCoastBgImg from '../assets/images/sb_goldcoast_studio_bg_1795092015111.webp';
 
 interface AiSolutionsPageProps {
   onNavigate: (route: PageRoute) => void;

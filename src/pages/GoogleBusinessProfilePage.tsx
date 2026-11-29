@@ -18,9 +18,9 @@ import {
 import { BRAND_INFO } from '../data/chineContent';
 import { getServiceCategoryBySlug } from '../data/servicesCatalog';
 import { PageRoute } from '../types';
-import gbpHeroImg from '../assets/images/gbp_profile_hero_1794639795218.jpg';
-import gbpMapsImg from '../assets/images/gbp_maps_gold_coast_1794639796383.jpg';
-import gbpWebsiteSyncImg from '../assets/images/gbp_website_sync_1794639796488.jpg';
+import gbpHeroImg from '../assets/images/gbp_profile_hero_1794639795218.webp';
+import gbpMapsImg from '../assets/images/gbp_maps_gold_coast_1794639796383.webp';
+import gbpWebsiteSyncImg from '../assets/images/gbp_website_sync_1794639796488.webp';
 
 interface GoogleBusinessProfilePageProps {
   onNavigate: (route: PageRoute) => void;

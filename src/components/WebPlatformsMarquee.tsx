@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 
 interface PlatformLogoItem {
   name: string;
@@ -268,10 +268,29 @@ const WEB_DESIGN_PLATFORMS: PlatformLogoItem[] = [
 ];
 
 export const WebPlatformsMarquee: React.FC = () => {
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const [inView, setInView] = useState(true);
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        setInView(entries.some((e) => e.isIntersecting));
+      },
+      { threshold: 0.01 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <section
+      ref={sectionRef}
       aria-label="Web design and development platforms"
-      className="relative border-y border-white/10 bg-[#0A101E] overflow-hidden"
+      className={`relative border-y border-white/10 bg-[#0A101E] overflow-hidden ${
+        inView ? '' : 'chine-paused'
+      }`}
     >
       {/* Edge fade gradients */}
       <div

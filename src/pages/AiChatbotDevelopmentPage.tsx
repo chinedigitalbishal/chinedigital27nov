@@ -27,11 +27,11 @@ import {
 } from 'lucide-react';
 import { PageRoute } from '../types';
 import { BRAND_INFO } from '../data/chineContent';
-import chatbotHeroImg from '../assets/images/ai_chatbot_hero_studio_1795176207441.jpg';
-import integrationsHubImg from '../assets/images/ai_chatbot_integrations_hub_1795176219239.jpg';
-import guardrailsHandoverImg from '../assets/images/ai_chatbot_guardrails_handover_1795176211133.jpg';
-import goldCoastBgImg from '../assets/images/sb_goldcoast_studio_bg_1795092015111.jpg';
-import techBackdropImg from '../assets/images/wdv_tech_backdrop_1795169813345.jpg';
+import chatbotHeroImg from '../assets/images/ai_chatbot_hero_studio_1795176207441.webp';
+import integrationsHubImg from '../assets/images/ai_chatbot_integrations_hub_1795176219239.webp';
+import guardrailsHandoverImg from '../assets/images/ai_chatbot_guardrails_handover_1795176211133.webp';
+import goldCoastBgImg from '../assets/images/sb_goldcoast_studio_bg_1795092015111.webp';
+import techBackdropImg from '../assets/images/wdv_tech_backdrop_1795169813345.webp';
 
 interface AiChatbotDevelopmentPageProps {
   onNavigate: (route: PageRoute) => void;

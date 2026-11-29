@@ -17,11 +17,11 @@ import {
 } from 'lucide-react';
 import { PageRoute } from '../types';
 import { BRAND_INFO } from '../data/chineContent';
-import heroConsoleImg from '../assets/images/domain_mgmt_hero_console_1795180791715.jpg';
-import dnsSecurityImg from '../assets/images/domain_mgmt_dns_security_1795180736730.jpg';
-import agencyTeamImg from '../assets/images/domain_mgmt_agency_team_1795180732753.jpg';
-import seoBackdropImg from '../assets/images/wd_seo_ai_backdrop_1795164200286.jpg';
-import goldCoastBgImg from '../assets/images/sb_goldcoast_studio_bg_1795092015111.jpg';
+import heroConsoleImg from '../assets/images/domain_mgmt_hero_console_1795180791715.webp';
+import dnsSecurityImg from '../assets/images/domain_mgmt_dns_security_1795180736730.webp';
+import agencyTeamImg from '../assets/images/domain_mgmt_agency_team_1795180732753.webp';
+import seoBackdropImg from '../assets/images/wd_seo_ai_backdrop_1795164200286.webp';
+import goldCoastBgImg from '../assets/images/sb_goldcoast_studio_bg_1795092015111.webp';
 
 interface DomainManagementPageProps {
   onNavigate: (route: PageRoute) => void;

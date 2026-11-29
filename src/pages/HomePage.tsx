@@ -1,18 +1,14 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowRight,
   ArrowUpRight,
   Check,
   CheckCircle2,
-  Code2,
-  Cpu,
   ExternalLink,
-  Layers,
   Mail,
   MapPin,
   Phone,
   Rocket,
-  Search,
   Send,
   ShieldCheck,
   Star,
@@ -35,9 +31,14 @@ import {
 import { HeroDeveloperStudio } from '../components/HeroDeveloperStudio';
 import { HeroTechBackdrop } from '../components/HeroTechBackdrop';
 import { HeroTechShowcase } from '../components/HeroTechShowcase';
-import { Solutions3DViewport } from '../components/Solutions3DViewport';
 import { Spatial3DStage } from '../components/Spatial3DStage';
 import { WebPlatformsMarquee } from '../components/WebPlatformsMarquee';
+
+const Solutions3DViewport = React.lazy(() =>
+  import('../components/Solutions3DViewport').then((m) => ({
+    default: m.Solutions3DViewport,
+  }))
+);
 
 interface HomePageProps {
   onNavigate: (route: PageRoute) => void;
@@ -221,6 +222,28 @@ export const HomePage: React.FC<HomePageProps> = ({
     'all'
   );
   const [activeInsight, setActiveInsight] = useState<InsightGuide | null>(null);
+  const [shouldLoad3DStack, setShouldLoad3DStack] = useState(false);
+  const solutionsViewportAnchorRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (shouldLoad3DStack) return;
+    const el = solutionsViewportAnchorRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') {
+      setShouldLoad3DStack(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setShouldLoad3DStack(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: '450px 0px' }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [shouldLoad3DStack]);
 
   // Quick Consultation Form State
   const [leadName, setLeadName] = useState('');
@@ -435,6 +458,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                         src={service.image}
                         alt={service.imageAlt}
                         loading="lazy"
+                        decoding="async"
                         referrerPolicy="no-referrer"
                         className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                       />
@@ -496,7 +520,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       {/* =====================================================================
           4. INTERACTIVE 3D ARCHITECTURAL SOLUTIONS EXPLORER (#solutions-section)
          ===================================================================== */}
-      <section id="solutions-section" className="py-20 sm:py-24 bg-[#070B14] overflow-hidden w-full max-w-full">
+      <section id="solutions-section" className="py-20 sm:py-24 bg-[#070B14] overflow-hidden w-full max-w-full chine-cv-section">
         <div className={SITE_CONTAINER}>
           <div className="max-w-3xl space-y-3 mb-10">
             <div className="text-xs sm:text-sm font-semibold tracking-wider uppercase text-[#00D4FF]">
@@ -535,11 +559,34 @@ export const HomePage: React.FC<HomePageProps> = ({
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             {/* Interactive 3D Exploded Layer Stack */}
-            <div className="lg:col-span-7">
-              <Solutions3DViewport
-                activeTabId={activeSolutionTab}
-                onSelectTab={(id) => setActiveSolutionTab(id as SolutionTabSpec['id'])}
-              />
+            <div ref={solutionsViewportAnchorRef} className="lg:col-span-7">
+              {shouldLoad3DStack ? (
+                <React.Suspense
+                  fallback={
+                    <div className="rounded-2xl border border-white/12 bg-[#060B16] h-[476px] sm:h-[541px] flex items-center justify-center">
+                      <div className="w-8 h-8 rounded-full border-2 border-[#1677FF]/30 border-t-[#00D4FF] animate-spin" />
+                    </div>
+                  }
+                >
+                  <Solutions3DViewport
+                    activeTabId={activeSolutionTab}
+                    onSelectTab={(id) => setActiveSolutionTab(id as SolutionTabSpec['id'])}
+                  />
+                </React.Suspense>
+              ) : (
+                <div
+                  className="rounded-2xl border border-white/12 bg-[#060B16] h-[476px] sm:h-[541px] flex flex-col items-center justify-center gap-3"
+                  style={{
+                    background:
+                      'radial-gradient(ellipse 78% 72% at 50% 44%, #10203E 0%, #081022 56%, #04070F 100%)',
+                  }}
+                >
+                  <div className="w-10 h-10 rounded-full border-2 border-[#1677FF]/30 border-t-[#00D4FF] animate-spin" />
+                  <span className="text-xs font-mono uppercase tracking-wider text-[#8FA0BA]">
+                    Interactive 3D Architecture Stack
+                  </span>
+                </div>
+              )}
             </div>
 
             {/* Synchronized Technical Brief */}
@@ -595,7 +642,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       {/* =====================================================================
           5. LIVE INTERACTIVE BUILD PREVIEW & PORTFOLIO SHOWCASE
          ===================================================================== */}
-      <section className="py-20 sm:py-24 bg-[#0B1120] overflow-hidden w-full max-w-full">
+      <section className="py-20 sm:py-24 bg-[#0B1120] overflow-hidden w-full max-w-full chine-cv-section">
         <div className={SITE_CONTAINER}>
           {/* Interactive Featured Preview Stage */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center mb-20">
@@ -686,6 +733,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                     src={project.image}
                     alt={`${project.title} built by Chine Digital`}
                     loading="lazy"
+                    decoding="async"
                     referrerPolicy="no-referrer"
                     className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
                   />
@@ -744,7 +792,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       {/* =====================================================================
           6. DELIVERY PROCESS & WHY CHOOSE CHINE DIGITAL
          ===================================================================== */}
-      <section className="py-20 sm:py-24 bg-[#070B14] relative overflow-hidden w-full max-w-full">
+      <section className="py-20 sm:py-24 bg-[#070B14] relative overflow-hidden w-full max-w-full chine-cv-section">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 chine-tech-grid opacity-30"
@@ -838,7 +886,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       {/* =====================================================================
           7. CLIENT FEEDBACK & STRATEGIC INSIGHTS (#insights-section)
          ===================================================================== */}
-      <section id="insights-section" className="py-20 sm:py-24 bg-[#0B1120] overflow-hidden w-full max-w-full">
+      <section id="insights-section" className="py-20 sm:py-24 bg-[#0B1120] overflow-hidden w-full max-w-full chine-cv-section">
         <div className={`${SITE_CONTAINER} space-y-20`}>
           {/* Genuine Client Reviews */}
           <div>
@@ -901,6 +949,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                       src={guide.image}
                       alt={guide.title}
                       loading="lazy"
+                      decoding="async"
                       referrerPolicy="no-referrer"
                       className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
@@ -938,7 +987,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       {/* =====================================================================
           8. FINAL CONVERSION & CONSULTATION SECTION (#contact-section)
          ===================================================================== */}
-      <section id="contact-section" className="py-20 sm:py-24 bg-[#070B14] relative overflow-hidden w-full max-w-full">
+      <section id="contact-section" className="py-20 sm:py-24 bg-[#070B14] relative overflow-hidden w-full max-w-full chine-cv-section">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 opacity-60"

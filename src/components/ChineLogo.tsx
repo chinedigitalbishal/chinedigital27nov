@@ -35,16 +35,23 @@ export const ChineLogo: React.FC<ChineLogoProps> = ({
         />
 
         <img
-          src="/assets/aistudio/chine-digital-logo-transparent-dark.png"
+          src="/assets/aistudio/chine-digital-logo-transparent-dark.webp"
           alt="CHINE DIGITAL - Since 2017"
+          width={500}
+          height={114}
           className={`chine-logo-dark relative ${imgClasses} w-auto object-contain filter drop-shadow-[0_2px_12px_rgba(0,212,255,0.35)] brightness-110 contrast-105 transition-all duration-300 group-hover:scale-[1.02] group-hover:drop-shadow-[0_4px_18px_rgba(0,212,255,0.5)]`}
           loading="eager"
+          decoding="async"
+          fetchPriority="high"
         />
         <img
-          src="/assets/aistudio/chine-digital-logo-transparent.png"
+          src="/assets/aistudio/chine-digital-logo-transparent.webp"
           alt="CHINE DIGITAL - Since 2017"
+          width={500}
+          height={114}
           className={`chine-logo-light relative ${imgClasses} w-auto object-contain filter drop-shadow-[0_2px_8px_rgba(22,119,255,0.25)] transition-all duration-300 group-hover:scale-[1.02]`}
-          loading="eager"
+          loading="lazy"
+          decoding="async"
         />
       </div>
 

@@ -19,6 +19,7 @@ import {
 import { BRAND_INFO } from '../data/chineContent';
 import { getServiceCategoryBySlug } from '../data/servicesCatalog';
 import { PageRoute } from '../types';
+import serviceDigitalMarketingImg from '../assets/images/service_digital_marketing_1794386953283.webp';
 
 interface DigitalMarketingPageProps {
   onNavigate: (route: PageRoute) => void;
@@ -248,8 +249,9 @@ export const DigitalMarketingPage: React.FC<DigitalMarketingPageProps> = ({
           <div className="lg:col-span-5">
             <div className="rounded-3xl overflow-hidden border border-[#38BDF8]/40 bg-[#0D162C] p-2.5 nexus-card-active space-y-2.5">
               <img
-                src="/src/assets/images/service_digital_marketing_1794386953283.jpg"
+                src={serviceDigitalMarketingImg}
                 alt="Digital Marketing Gold Coast Businesses Can Measure"
+                decoding="async"
                 referrerPolicy="no-referrer"
                 className="w-full h-64 sm:h-72 lg:h-[310px] object-cover rounded-2xl"
               />

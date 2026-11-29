@@ -66,8 +66,14 @@ export const Header: React.FC<HeaderProps> = ({
   const closeTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
+    let wasScrolled = window.scrollY > 15;
+    setIsScrolled(wasScrolled);
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 15);
+      const next = window.scrollY > 15;
+      if (next !== wasScrolled) {
+        wasScrolled = next;
+        setIsScrolled(next);
+      }
     };
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
@@ -208,13 +214,13 @@ export const Header: React.FC<HeaderProps> = ({
 
   const headerBgClass =
     isScrolled || openDropdownKey !== null || mobileMenuOpen
-      ? 'bg-[#070B14]/94 backdrop-blur-xl border-b border-[#1677FF]/20 shadow-[0_12px_40px_-16px_rgba(0,0,0,0.85)] py-2.5'
+      ? 'bg-[#070B14]/95 backdrop-blur-md border-b border-[#1677FF]/20 shadow-[0_10px_28px_-14px_rgba(0,0,0,0.8)] py-2.5'
       : 'bg-transparent border-b border-white/5 py-3.5';
 
   return (
     <header
       ref={headerRef}
-      className={`sticky top-0 z-50 w-full transition-all duration-300 ${headerBgClass}`}
+      className={`sticky top-0 z-50 w-full transition-[padding,background-color,border-color,box-shadow] duration-200 ${headerBgClass}`}
     >
       <div className="max-w-[1440px] mx-auto px-3 sm:px-6 lg:px-8 relative">
         <div className="flex items-center justify-between gap-3 2xl:gap-6">
@@ -673,6 +679,18 @@ export const Header: React.FC<HeaderProps> = ({
               Case Studies
             </button>
 
+            {/* 10. FAQs */}
+            <button
+              type="button"
+              onClick={() => handleNavClick('faqs')}
+              className={`transition-colors cursor-pointer py-1.5 px-2 rounded-lg whitespace-nowrap ${currentRoute === 'faqs'
+                ? 'text-white font-semibold bg-white/5'
+                : 'hover:text-white hover:bg-white/5'
+                }`}
+            >
+              FAQs
+            </button>
+
             {/* 10. Blog */}
             <button
               type="button"
@@ -993,6 +1011,19 @@ export const Header: React.FC<HeaderProps> = ({
               >
                 <BookOpen className="w-4 h-4 text-[#00D4FF]" />
                 <span>Case Studies</span>
+              </button>
+
+              {/* FAQs */}
+              <button
+                type="button"
+                onClick={() => handleNavClick('faqs')}
+                className={`w-full text-left px-3 py-2 rounded-lg flex items-center gap-2 cursor-pointer ${currentRoute === 'faqs'
+                  ? 'bg-[#1677FF]/20 text-[#00D4FF] font-semibold'
+                  : 'text-white hover:bg-white/5'
+                  }`}
+              >
+                <BookOpen className="w-4 h-4 text-[#00D4FF]" />
+                <span>FAQs</span>
               </button>
 
               {/* Blog */}

@@ -30,11 +30,11 @@ import {
 } from 'lucide-react';
 import { PageRoute } from '../types';
 import { BRAND_INFO } from '../data/chineContent';
-import assistantHeroImg from '../assets/images/ai_assist_hero_workspace_1795174773085.jpg';
-import systemsBridgeImg from '../assets/images/ai_assist_systems_bridge_1795174774199.jpg';
-import humanControlsImg from '../assets/images/ai_assist_human_controls_1795174773134.jpg';
-import goldCoastBgImg from '../assets/images/sb_goldcoast_studio_bg_1795092015111.jpg';
-import techBackdropImg from '../assets/images/wdv_tech_backdrop_1795169813345.jpg';
+import assistantHeroImg from '../assets/images/ai_assist_hero_workspace_1795174773085.webp';
+import systemsBridgeImg from '../assets/images/ai_assist_systems_bridge_1795174774199.webp';
+import humanControlsImg from '../assets/images/ai_assist_human_controls_1795174773134.webp';
+import goldCoastBgImg from '../assets/images/sb_goldcoast_studio_bg_1795092015111.webp';
+import techBackdropImg from '../assets/images/wdv_tech_backdrop_1795169813345.webp';
 
 interface AiBusinessAssistantsPageProps {
   onNavigate: (route: PageRoute) => void;

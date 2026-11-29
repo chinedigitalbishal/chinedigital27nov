@@ -20,10 +20,11 @@ import {
 import { BRAND_INFO } from '../data/chineContent';
 import { getServiceCategoryBySlug } from '../data/servicesCatalog';
 import { PageRoute } from '../types';
-import ecommerceFunnelImg from '../assets/images/ecommerce_seo_funnel_1794572698153.jpg';
-import ecommercePlatformsImg from '../assets/images/ecommerce_platforms_hub_1794572698343.jpg';
-import ecommerceAiDiscoveryImg from '../assets/images/ecommerce_ai_discovery_1794572698311.jpg';
-import serviceEcommercePlatformImg from '../assets/images/service_ecommerce_platform_1794386953896.jpg';
+import ecommerceFunnelImg from '../assets/images/ecommerce_seo_funnel_1794572698153.webp';
+import ecommercePlatformsImg from '../assets/images/ecommerce_platforms_hub_1794572698343.webp';
+import ecommerceAiDiscoveryImg from '../assets/images/ecommerce_ai_discovery_1794572698311.webp';
+import serviceEcommercePlatformImg from '../assets/images/service_ecommerce_platform_1794386953896.webp';
+import ecommerceMetaverseHeroImg from '../assets/images/futuristic_ecommerce_metaverse_1794400722619.webp';
 
 interface EcommerceSeoPageProps {
   onNavigate: (route: PageRoute) => void;
@@ -174,8 +175,9 @@ export const EcommerceSeoPage: React.FC<EcommerceSeoPageProps> = ({
                 </div>
               ) : (
                 <img
-                  src="/src/assets/images/futuristic_ecommerce_metaverse_1794400722619.jpg"
+                  src={ecommerceMetaverseHeroImg}
                   alt="E-commerce SEO Gold Coast That Helps Customers Find Your Products"
+                  decoding="async"
                   referrerPolicy="no-referrer"
                   onError={() => setHeroImgFailed(true)}
                   className="w-full h-64 sm:h-72 lg:h-[310px] object-cover rounded-2xl"

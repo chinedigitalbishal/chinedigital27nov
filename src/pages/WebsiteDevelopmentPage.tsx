@@ -16,11 +16,11 @@ import {
   TrendingUp,
 } from 'lucide-react';
 import { PageRoute } from '../types';
-import heroWorkstationImg from '../assets/images/wdv_custom_code_hero_1795169807571.jpg';
-import architectureStudioImg from '../assets/images/wdv_architecture_studio_1795169807862.jpg';
-import conversionShowcaseImg from '../assets/images/wdv_ecommerce_conversion_1795169810892.jpg';
-import techBackdropImg from '../assets/images/wdv_tech_backdrop_1795169813345.jpg';
-import goldCoastBgImg from '../assets/images/sb_goldcoast_studio_bg_1795092015111.jpg';
+import heroWorkstationImg from '../assets/images/wdv_custom_code_hero_1795169807571.webp';
+import architectureStudioImg from '../assets/images/wdv_architecture_studio_1795169807862.webp';
+import conversionShowcaseImg from '../assets/images/wdv_ecommerce_conversion_1795169810892.webp';
+import techBackdropImg from '../assets/images/wdv_tech_backdrop_1795169813345.webp';
+import goldCoastBgImg from '../assets/images/sb_goldcoast_studio_bg_1795092015111.webp';
 
 interface WebsiteDevelopmentPageProps {
   onNavigate: (route: PageRoute) => void;

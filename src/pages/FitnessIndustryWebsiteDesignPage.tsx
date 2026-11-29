@@ -22,10 +22,10 @@ import {
   Workflow,
 } from 'lucide-react';
 import { PageRoute } from '../types';
-import fitnessWebHeroImg from '../assets/images/fitness_web_hero_1795513925038.jpg';
-import fitnessStudioImg from '../assets/images/fitness_studio_interior_1795513939619.jpg';
-import fitnessBackdropImg from '../assets/images/fitness_seo_backdrop_1795513924275.jpg';
-import fitnessCoachImg from '../assets/images/fitness_coach_session_1795513928897.jpg';
+import fitnessWebHeroImg from '../assets/images/fitness_web_hero_1795513925038.webp';
+import fitnessStudioImg from '../assets/images/fitness_studio_interior_1795513939619.webp';
+import fitnessBackdropImg from '../assets/images/fitness_seo_backdrop_1795513924275.webp';
+import fitnessCoachImg from '../assets/images/fitness_coach_session_1795513928897.webp';
 
 interface FitnessIndustryWebsiteDesignPageProps {
   onNavigate: (route: PageRoute) => void;

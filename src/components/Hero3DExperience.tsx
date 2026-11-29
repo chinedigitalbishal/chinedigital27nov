@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { RectAreaLightUniformsLib } from 'three/addons/lights/RectAreaLightUniformsLib.js';
 import { Layers, RotateCcw } from 'lucide-react';
-import heroFallbackBackdrop from '../assets/images/home_3d_hero_backdrop_1795612243897.jpg';
+import heroFallbackBackdrop from '../assets/images/home_3d_hero_backdrop_1795612243897.webp';
 
 export type Hero3DMode = 'ai' | 'web' | 'commerce' | 'cloud';
 

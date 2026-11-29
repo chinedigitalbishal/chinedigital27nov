@@ -1,10 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
-import { PageBanner } from './components/PageBanner';
-import { ProjectEstimatorModal } from './components/ProjectEstimatorModal';
-import { ProjectDetailModal } from './components/ProjectDetailModal';
-import { LegalAndSitemapModals } from './components/LegalAndSitemapModals';
 import { FuturisticBackground } from './components/FuturisticBackground';
 import { PageRoute, PortfolioProject } from './types';
 import {
@@ -14,12 +10,18 @@ import {
   getSubServiceBySlug,
 } from './data/servicesCatalog';
 
+const PageBanner = React.lazy(() => import('./components/PageBanner').then((m) => ({ default: m.PageBanner })));
+const ProjectEstimatorModal = React.lazy(() => import('./components/ProjectEstimatorModal').then((m) => ({ default: m.ProjectEstimatorModal })));
+const ProjectDetailModal = React.lazy(() => import('./components/ProjectDetailModal').then((m) => ({ default: m.ProjectDetailModal })));
+const LegalAndSitemapModals = React.lazy(() => import('./components/LegalAndSitemapModals').then((m) => ({ default: m.LegalAndSitemapModals })));
+
 const HomePage = React.lazy(() => import('./pages/HomePage').then((m) => ({ default: m.HomePage })));
 const AboutPage = React.lazy(() => import('./pages/AboutPage').then((m) => ({ default: m.AboutPage })));
 const ServicesPage = React.lazy(() => import('./pages/ServicesPage').then((m) => ({ default: m.ServicesPage })));
 const ServiceDetailPage = React.lazy(() => import('./pages/ServiceDetailPage').then((m) => ({ default: m.ServiceDetailPage })));
 const PortfolioPage = React.lazy(() => import('./pages/PortfolioPage').then((m) => ({ default: m.PortfolioPage })));
 const CaseStudiesPage = React.lazy(() => import('./pages/CaseStudiesPage').then((m) => ({ default: m.CaseStudiesPage })));
+const FaqsPage = React.lazy(() => import('./pages/FaqsPage').then((m) => ({ default: m.FaqsPage })));
 const ContactPage = React.lazy(() => import('./pages/ContactPage').then((m) => ({ default: m.ContactPage })));
 
 const VALID_ROUTES: string[] = [
@@ -28,12 +30,14 @@ const VALID_ROUTES: string[] = [
   'services',
   'portfolio',
   'case-studies',
+  'faqs',
   'contact',
   ...ALL_SERVICE_CATEGORY_ROUTES,
   ...ALL_SUB_SERVICE_ROUTES,
 ];
 
 function resolveRouteAlias(rawSlug: string): string {
+  if (rawSlug === 'faq' || rawSlug === 'faqs') return 'faqs';
   if (rawSlug === 'google-ads-gold-coast') return 'google-ads';
   if (rawSlug === 'digital-services-gold-coast') return 'services';
   if (rawSlug === 'custom-software-development-gold-coast') {
@@ -244,6 +248,9 @@ function getRoutePath(route: PageRoute): string {
   if (route === 'case-studies') {
     return '/case-studies/';
   }
+  if (route === 'faqs') {
+    return '/faqs/';
+  }
   if (route === 'service-industries') {
     return '/industries/';
   }
@@ -321,6 +328,7 @@ export default function App() {
       portfolio: 'Web Design Portfolio Gold Coast | Chine Digital',
       'case-studies':
         'Web Design & Digital Marketing Case Studies | Chine Digital',
+      faqs: 'Gold Coast Digital Agency FAQs: Web, SEO & AI | Chine Digital',
       'industries-cleaning':
         'Cleaning Company Website Design Gold Coast | Chine Digital',
       contact: 'Contact Us & Project Estimation | CHINE DIGITAL',
@@ -352,6 +360,11 @@ export default function App() {
         metaDescriptionTag.setAttribute(
           'content',
           "Explore Chine Digital's web design and digital marketing projects across the Gold Coast, Brisbane, Perth and Geelong. See our work for Australian businesses."
+        );
+      } else if (currentRoute === 'faqs') {
+        metaDescriptionTag.setAttribute(
+          'content',
+          'Gold Coast digital agency FAQs answered: website costs, timelines, SEO, AI Overviews, eCommerce and automation. Chine Digital, est. 2017. Request a quote.'
         );
       } else if (currentRoute === 'industries-cleaning') {
         metaDescriptionTag.setAttribute(
@@ -761,6 +774,11 @@ export default function App() {
           'content',
           'tradies website design gold coast, tradie website design Gold Coast, plumber website design Gold Coast, electrician website design Gold Coast, builder website design Gold Coast, local SEO for tradies Gold Coast'
         );
+      } else if (currentRoute === 'faqs') {
+        metaKeywordsTag.setAttribute(
+          'content',
+          'Gold Coast digital agency FAQs, Chine Digital FAQs, Gold Coast web design FAQs, SEO Gold Coast FAQs, AI search optimisation FAQs, eCommerce website FAQs, AI automation FAQs'
+        );
       } else {
         metaKeywordsTag.setAttribute(
           'content',
@@ -879,13 +897,16 @@ export default function App() {
       <main className="flex-1 w-full relative z-10 overflow-x-clip">
         {currentRoute !== 'home' &&
           currentRoute !== 'case-studies' &&
-          currentRoute !== 'service-industries' && (
-          <PageBanner
-            currentRoute={currentRoute}
-            onNavigate={handleNavigate}
-            onOpenEstimator={() => setIsEstimatorOpen(true)}
-            isDarkMode={isDarkMode}
-          />
+          currentRoute !== 'service-industries' &&
+          currentRoute !== 'faqs' && (
+          <React.Suspense fallback={<div className="h-44 sm:h-52 border-b border-white/10 bg-[#070B14]" />}>
+            <PageBanner
+              currentRoute={currentRoute}
+              onNavigate={handleNavigate}
+              onOpenEstimator={() => setIsEstimatorOpen(true)}
+              isDarkMode={isDarkMode}
+            />
+          </React.Suspense>
         )}
         <React.Suspense fallback={<div className="min-h-[50vh] flex flex-col items-center justify-center gap-3 py-20"><div className="w-8 h-8 rounded-full border-2 border-[#1677FF]/30 border-t-[#00D4FF] animate-spin" /></div>}>
         {currentRoute === 'home' && (
@@ -933,6 +954,13 @@ export default function App() {
           />
         )}
 
+        {currentRoute === 'faqs' && (
+          <FaqsPage
+            onNavigate={handleNavigate}
+            onOpenEstimator={() => setIsEstimatorOpen(true)}
+          />
+        )}
+
         {currentRoute === 'contact' && (
           <ContactPage initialService={contactInitialService} />
         )}
@@ -950,22 +978,30 @@ export default function App() {
       />
 
       {/* Interactive Modals */}
-      <ProjectEstimatorModal
-        isOpen={isEstimatorOpen}
-        onClose={() => setIsEstimatorOpen(false)}
-      />
+      <React.Suspense fallback={null}>
+        {isEstimatorOpen && (
+          <ProjectEstimatorModal
+            isOpen={isEstimatorOpen}
+            onClose={() => setIsEstimatorOpen(false)}
+          />
+        )}
 
-      <ProjectDetailModal
-        project={selectedProject}
-        onClose={() => setSelectedProject(null)}
-        onContactForSimilar={handleContactForSimilar}
-      />
+        {selectedProject && (
+          <ProjectDetailModal
+            project={selectedProject}
+            onClose={() => setSelectedProject(null)}
+            onContactForSimilar={handleContactForSimilar}
+          />
+        )}
 
-      <LegalAndSitemapModals
-        type={legalModalType}
-        onClose={() => setLegalModalType(null)}
-        onNavigate={handleNavigate}
-      />
+        {legalModalType && (
+          <LegalAndSitemapModals
+            type={legalModalType}
+            onClose={() => setLegalModalType(null)}
+            onNavigate={handleNavigate}
+          />
+        )}
+      </React.Suspense>
     </div>
   );
 }
