@@ -9,12 +9,12 @@ import {
 } from 'lucide-react';
 import { PageRoute } from '../types';
 
-import webDesignWorkImg from '../assets/images/service_work_web_design_1795758137795.webp';
-import aiAutomationWorkImg from '../assets/images/service_work_ai_automation_1795758139469.webp';
-import ecommerceWorkImg from '../assets/images/service_work_ecommerce_1795758141035.webp';
-import softwareAppsWorkImg from '../assets/images/service_work_software_apps_1795758141407.webp';
-import seoMarketingWorkImg from '../assets/images/service_work_seo_marketing_1795758142652.webp';
-import cloudHostingWorkImg from '../assets/images/service_work_cloud_hosting_1795758151060.webp';
+import webDesignWorkImg from '../assets/images/services-web-design.webp';
+import aiAutomationWorkImg from '../assets/images/services-ai-automation.webp';
+import ecommerceWorkImg from '../assets/images/services-ecommerce.webp';
+import softwareAppsWorkImg from '../assets/images/services-software-apps.webp';
+import seoMarketingWorkImg from '../assets/images/services-seo-marketing.webp';
+import cloudHostingWorkImg from '../assets/images/services-cloud-hosting.webp';
 
 export interface CoreServiceCard {
   id: string;

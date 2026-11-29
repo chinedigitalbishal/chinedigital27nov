@@ -14,9 +14,9 @@ import {
 import { BRAND_INFO } from '../data/chineContent';
 import { getServiceCategoryBySlug } from '../data/servicesCatalog';
 import { PageRoute } from '../types';
-import apiHeroSystemsPhoto from '../assets/images/api_integration_hero_systems_1794897582496.webp';
-import apiSecurityOpsPhoto from '../assets/images/api_integration_security_ops_1794897584327.webp';
-import apiWorkflowSyncPhoto from '../assets/images/api_integration_workflow_sync_1794897584336.webp';
+import apiHeroSystemsPhoto from '../assets/images/api-integration-hero-systems.webp';
+import apiSecurityOpsPhoto from '../assets/images/api-integration-security-ops.webp';
+import apiWorkflowSyncPhoto from '../assets/images/api-integration-workflow-sync.webp';
 
 interface ApiIntegrationPageProps {
   onNavigate: (route: PageRoute) => void;

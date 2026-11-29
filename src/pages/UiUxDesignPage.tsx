@@ -29,10 +29,10 @@ import {
   Wrench,
 } from 'lucide-react';
 import { PageRoute } from '../types';
-import uiuxHeroImg from '../assets/images/uiux_design_hero_1795092863823.webp';
-import uiuxStudioImg from '../assets/images/uiux_wireframe_prototype_1795092833014.webp';
-import uiuxGridBgImg from '../assets/images/uiux_accessibility_bg_1795092838003.webp';
-import goldCoastBgImg from '../assets/images/sb_goldcoast_studio_bg_1795092015111.webp';
+import uiuxHeroImg from '../assets/images/ui-ux-design-hero.webp';
+import uiuxStudioImg from '../assets/images/ui-ux-design-wireframe-prototype.webp';
+import uiuxGridBgImg from '../assets/images/ui-ux-design-accessibility-bg.webp';
+import goldCoastBgImg from '../assets/images/small-business-website-design-goldcoast-studio-bg.webp';
 
 interface UiUxDesignPageProps {
   onNavigate: (route: PageRoute) => void;

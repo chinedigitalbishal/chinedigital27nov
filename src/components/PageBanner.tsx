@@ -625,6 +625,24 @@ function getBannerConfig(currentRoute: PageRoute): BannerConfig {
   }
 
   if (subService) {
+    if (currentRoute === 'php-website-development') {
+      return {
+        eyebrow: subService.categoryName,
+        badgeTag: 'Gold Coast & Australia-Wide',
+        titlePrefix: 'PHP Website Development',
+        titleAccent: 'Gold Coast',
+        subtitle:
+          'Custom PHP websites and web applications that are secure, fast and built around the way your business works.',
+        breadcrumbs: [
+          { label: 'Home', route: 'home' },
+          { label: 'Services', route: 'services' },
+          { label: subService.categoryName, route: subService.categorySlug },
+          { label: subService.name },
+        ],
+        iconSet: categoryIcons,
+      };
+    }
+
     if (currentRoute === 'website-design') {
       return {
         eyebrow: subService.categoryName,
@@ -998,6 +1016,7 @@ export const PageBanner: React.FC<PageBannerProps> = ({
   const isDualColorH1Banner =
     isTitleOnlyBanner ||
     isIndustryBanner ||
+    currentRoute === 'php-website-development' ||
     currentRoute === 'website-design' ||
     currentRoute === 'website-development' ||
     currentRoute === 'website-redesign' ||
@@ -1014,6 +1033,7 @@ export const PageBanner: React.FC<PageBannerProps> = ({
     currentRoute === 'website-hosting' ||
     currentRoute === 'website-maintenance' ||
     currentRoute === 'business-workflow-automation';
+  const isPhpBanner = currentRoute === 'php-website-development';
   const isWebsiteRedesignBanner = currentRoute === 'website-redesign';
   const isWebsiteSpeedBanner = currentRoute === 'website-speed-optimisation';
   const isWordpressBanner = currentRoute === 'wordpress-website-development';
@@ -1193,7 +1213,8 @@ export const PageBanner: React.FC<PageBannerProps> = ({
             <div className="nexus-title-line" />
 
             {Boolean(subtitle) &&
-              (currentRoute === 'website-design' ||
+              (isPhpBanner ||
+                currentRoute === 'website-design' ||
                 isIndustryBanner ||
                 isWebsiteRedesignBanner ||
                 isWebsiteSpeedBanner ||
@@ -1213,6 +1234,16 @@ export const PageBanner: React.FC<PageBannerProps> = ({
                 }`}
               >
                 {subtitle}
+              </p>
+            )}
+
+            {isPhpBanner && (
+              <p
+                className={`text-xs sm:text-sm max-w-2xl mx-auto leading-relaxed ${
+                  isDarkMode ? 'text-[#94A3B8]' : 'text-slate-600'
+                }`}
+              >
+                Chine Digital: Your One-Stop Solutions for All Business Digital Needs.
               </p>
             )}
 
@@ -1442,7 +1473,8 @@ export const PageBanner: React.FC<PageBannerProps> = ({
                       isDomainManagementBanner ||
                       isWebsiteHostingBanner ||
                       isWebsiteMaintenanceBanner ||
-                      isWorkflowAutomationBanner
+                      isWorkflowAutomationBanner ||
+                      isPhpBanner
                     ? `Call ${BRAND_INFO.phone}`
                     : BRAND_INFO.phone}
               </span>

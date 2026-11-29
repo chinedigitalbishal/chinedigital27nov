@@ -15,9 +15,9 @@ import {
 import { BRAND_INFO } from '../data/chineContent';
 import { getServiceCategoryBySlug } from '../data/servicesCatalog';
 import { PageRoute } from '../types';
-import customEcomHeroPhoto from '../assets/images/custom_ecom_hero_architecture_1794658364091.webp';
-import customEcomWarehousePhoto from '../assets/images/custom_ecom_integrations_warehouse_1794658363976.webp';
-import customEcomCodePhoto from '../assets/images/custom_ecom_code_craft_1794658363944.webp';
+import customEcomHeroPhoto from '../assets/images/custom-ecommerce-development-hero-architecture.webp';
+import customEcomWarehousePhoto from '../assets/images/custom-ecommerce-development-integrations-warehouse.webp';
+import customEcomCodePhoto from '../assets/images/custom-ecommerce-development-code-craft.webp';
 
 interface CustomEcommerceDevelopmentPageProps {
   onNavigate: (route: PageRoute) => void;

@@ -19,7 +19,7 @@ import {
 import { BRAND_INFO } from '../data/chineContent';
 import { getServiceCategoryBySlug } from '../data/servicesCatalog';
 import { PageRoute } from '../types';
-import serviceDigitalMarketingImg from '../assets/images/service_digital_marketing_1794386953283.webp';
+import serviceDigitalMarketingImg from '../assets/images/digital-marketing-hero.webp';
 
 interface DigitalMarketingPageProps {
   onNavigate: (route: PageRoute) => void;

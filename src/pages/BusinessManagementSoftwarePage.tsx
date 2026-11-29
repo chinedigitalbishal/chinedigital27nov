@@ -13,9 +13,9 @@ import {
 import { BRAND_INFO } from '../data/chineContent';
 import { getServiceCategoryBySlug } from '../data/servicesCatalog';
 import { PageRoute } from '../types';
-import heroSystemPhoto from '../assets/images/business_mgmt_hero_system_1794912658897.webp';
-import fieldOpsPhoto from '../assets/images/business_mgmt_field_ops_1794912659612.webp';
-import dashboardReviewPhoto from '../assets/images/business_mgmt_dashboard_review_1794912660215.webp';
+import heroSystemPhoto from '../assets/images/business-management-software-hero-system.webp';
+import fieldOpsPhoto from '../assets/images/business-management-software-field-ops.webp';
+import dashboardReviewPhoto from '../assets/images/business-management-software-dashboard-review.webp';
 
 interface BusinessManagementSoftwarePageProps {
   onNavigate: (route: PageRoute) => void;

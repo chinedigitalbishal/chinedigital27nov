@@ -46,22 +46,22 @@ import {
 } from '../components/PhpCreativeVisuals';
 
 // 10 Bespoke Generated Creative-Technology Visuals + Gold Coast Imagery
-import visual01Hero from '../assets/images/php_development_hero_1795088094995.webp';
-import visual02ArchitectureFlow from '../assets/images/php_custom_webapp_workspace_1795088093776.webp';
-import visual03DevStudio from '../assets/images/wdv_custom_code_hero_1795169807571.webp';
-import visual04LaravelApp from '../assets/images/service_work_software_apps_1795758141407.webp';
-import visual05CmsStudio from '../assets/images/wp_seo_cms_studio_1795172356819.webp';
-import visual06Ecommerce from '../assets/images/wdv_ecommerce_conversion_1795169810892.webp';
-import visual07ApiMesh from '../assets/images/api_integration_hero_systems_1794897582496.webp';
-import visual08SecurityCloud from '../assets/images/php_security_database_arch_1795088092274.webp';
-import visual09DigitalMarketing from '../assets/images/service_work_seo_marketing_1795758142652.webp';
-import visual10DevWorkflow from '../assets/images/digital_services_software_craft_1794825795527.webp';
-import goldCoastImg from '../assets/images/php_ct_development_studio_1795672776234.webp';
-import service03LaravelFrameworkImg from '../assets/images/saas_platform_hero_1795069340003.webp';
-import service07LegacyMigrationImg from '../assets/images/wdr_redesign_hero_1795170928704.webp';
-import hostingSecurityImg from '../assets/images/hosting_security_performance_1795409490324.webp';
-import portfolioAbundantHotWaterImg from '../assets/images/portfolio_abundanthotwater.webp';
-import portfolioDougsFencingImg from '../assets/images/portfolio_dougsfencing.webp';
+import visual01Hero from '../assets/images/php-website-development-hero.webp';
+import visual02ArchitectureFlow from '../assets/images/php-website-development-custom-webapp-workspace.webp';
+import visual03DevStudio from '../assets/images/website-development-custom-code-hero.webp';
+import visual04LaravelApp from '../assets/images/services-software-apps.webp';
+import visual05CmsStudio from '../assets/images/wordpress-website-development-seo-cms-studio.webp';
+import visual06Ecommerce from '../assets/images/website-development-ecommerce-conversion.webp';
+import visual07ApiMesh from '../assets/images/api-integration-hero-systems.webp';
+import visual08SecurityCloud from '../assets/images/php-website-development-security-database-arch.webp';
+import visual09DigitalMarketing from '../assets/images/services-seo-marketing.webp';
+import visual10DevWorkflow from '../assets/images/services-software-craft.webp';
+import goldCoastImg from '../assets/images/php-website-development-development-studio.webp';
+import service03LaravelFrameworkImg from '../assets/images/saas-development-platform-hero.webp';
+import service07LegacyMigrationImg from '../assets/images/website-redesign-hero.webp';
+import hostingSecurityImg from '../assets/images/website-hosting-security-performance.webp';
+import portfolioAbundantHotWaterImg from '../assets/images/chine-digital-portfolio-abundanthotwater.webp';
+import portfolioDougsFencingImg from '../assets/images/chine-digital-portfolio-dougsfencing.webp';
 
 interface PhpWebsiteDevelopmentPageProps {
   onNavigate: (route: PageRoute) => void;
@@ -124,6 +124,20 @@ export const PhpWebsiteDevelopmentPage: React.FC<PhpWebsiteDevelopmentPageProps>
   const extLinkClass =
     'text-[#20D5FF] hover:text-[#BDD9FF] underline decoration-[#20D5FF]/45 hover:decoration-[#BDD9FF] underline-offset-4 font-medium inline-flex items-baseline gap-1 transition-colors';
 
+  const navLink = (href: string, route: PageRoute, label: string) => (
+    <a
+      href={href}
+      onClick={(e) => {
+        e.preventDefault();
+        onNavigate(route);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }}
+      className={inlineLinkClass}
+    >
+      {label}
+    </a>
+  );
+
   const whyPhpReasons = [
     {
       num: '01',
@@ -176,15 +190,8 @@ export const PhpWebsiteDevelopmentPage: React.FC<PhpWebsiteDevelopmentPageProps>
       title: 'Gold Coast-based since 2017',
       desc: (
         <>
-          a local agency you can speak with directly. Learn more{' '}
-          <button
-            type="button"
-            onClick={() => onNavigate('about')}
-            className={inlineLinkClass}
-          >
-            about us
-          </button>
-          .
+          a local agency you can speak with directly.{' '}
+          {navLink('https://chinedigital.com.au/about-us/', 'about', 'Learn more about us')}.
         </>
       ),
     },
@@ -203,21 +210,12 @@ export const PhpWebsiteDevelopmentPage: React.FC<PhpWebsiteDevelopmentPageProps>
       desc: (
         <>
           clean code, fast pages, mobile-friendly layouts and structured data, ready for{' '}
-          <button
-            type="button"
-            onClick={() => onNavigate('seo')}
-            className={inlineLinkClass}
-          >
-            SEO Gold Coast
-          </button>{' '}
-          and{' '}
-          <button
-            type="button"
-            onClick={() => onNavigate('ai-search-optimisation')}
-            className={inlineLinkClass}
-          >
-            AI search optimisation
-          </button>
+          {navLink('https://chinedigital.com.au/seo-Gold-coast/', 'seo', 'SEO Gold Coast')} and{' '}
+          {navLink(
+            'https://chinedigital.com.au/ai-search-optimisation/',
+            'ai-search-optimisation',
+            'AI search optimisation'
+          )}
           .
         </>
       ),
@@ -230,29 +228,18 @@ export const PhpWebsiteDevelopmentPage: React.FC<PhpWebsiteDevelopmentPageProps>
       desc: (
         <>
           extend your platform with{' '}
-          <button
-            type="button"
-            onClick={() => onNavigate('ai-automation')}
-            className={inlineLinkClass}
-          >
-            AI automation
-          </button>
-          ,{' '}
-          <button
-            type="button"
-            onClick={() => onNavigate('business-workflow-automation')}
-            className={inlineLinkClass}
-          >
-            business workflow automation
-          </button>{' '}
+          {navLink('https://chinedigital.com.au/ai-automation/', 'ai-automation', 'AI automation')},{' '}
+          {navLink(
+            'https://chinedigital.com.au/business-workflow-automation/',
+            'business-workflow-automation',
+            'business workflow automation'
+          )}{' '}
           or{' '}
-          <button
-            type="button"
-            onClick={() => onNavigate('mobile-app-development')}
-            className={inlineLinkClass}
-          >
-            mobile app development
-          </button>
+          {navLink(
+            'https://chinedigital.com.au/mobile-app-development/',
+            'mobile-app-development',
+            'mobile app development'
+          )}
           .
         </>
       ),
@@ -295,13 +282,7 @@ export const PhpWebsiteDevelopmentPage: React.FC<PhpWebsiteDevelopmentPageProps>
       desc: (
         <>
           wireframes and{' '}
-          <button
-            type="button"
-            onClick={() => onNavigate('ui-ux-design')}
-            className={inlineLinkClass}
-          >
-            UI/UX design
-          </button>{' '}
+          {navLink('https://chinedigital.com.au/ui-ux-design/', 'ui-ux-design', 'UI/UX design')}{' '}
           focused on usability and enquiries.
         </>
       ),
@@ -329,17 +310,23 @@ export const PhpWebsiteDevelopmentPage: React.FC<PhpWebsiteDevelopmentPageProps>
     },
   ];
 
-  const industries = [
-    { icon: Wrench, label: 'Tradies', accent: '#367BFF' },
-    { icon: HardHat, label: 'Construction', accent: '#FFB547' },
-    { icon: Sparkles, label: 'Cleaning', accent: '#20D5FF' },
-    { icon: HeartPulse, label: 'Healthcare', accent: '#20D5B5' },
-    { icon: UtensilsCrossed, label: 'Restaurants', accent: '#ED63CB' },
-    { icon: Home, label: 'Real estate', accent: '#8055F6' },
-    { icon: Store, label: 'Retail', accent: '#B56BFF' },
-    { icon: Dumbbell, label: 'Fitness', accent: '#20D5FF' },
-    { icon: Compass, label: 'Tourism', accent: '#367BFF' },
-    { icon: Truck, label: 'Removalists', accent: '#FFB547' },
+  const industries: {
+    icon: React.ComponentType<{ className?: string }>;
+    label: string;
+    accent: string;
+    route: PageRoute;
+    href: string;
+  }[] = [
+    { icon: Wrench, label: 'Tradies', accent: '#367BFF', route: 'industries-tradies', href: 'https://chinedigital.com.au/industries/tradies/' },
+    { icon: HardHat, label: 'Construction', accent: '#FFB547', route: 'industries-construction', href: 'https://chinedigital.com.au/industries/construction/' },
+    { icon: Sparkles, label: 'Cleaning', accent: '#20D5FF', route: 'industries-cleaning', href: 'https://chinedigital.com.au/industries/cleaning/' },
+    { icon: HeartPulse, label: 'Healthcare', accent: '#20D5B5', route: 'industries-healthcare', href: 'https://chinedigital.com.au/industries/healthcare/' },
+    { icon: UtensilsCrossed, label: 'Restaurants', accent: '#ED63CB', route: 'industries-restaurant', href: 'https://chinedigital.com.au/industries/restaurants/' },
+    { icon: Home, label: 'Real estate', accent: '#8055F6', route: 'industries-real-estate', href: 'https://chinedigital.com.au/industries/real-estate/' },
+    { icon: Store, label: 'Retail', accent: '#B56BFF', route: 'industries-retail', href: 'https://chinedigital.com.au/industries/retail/' },
+    { icon: Dumbbell, label: 'Fitness', accent: '#20D5FF', route: 'industries-fitness', href: 'https://chinedigital.com.au/industries/fitness/' },
+    { icon: Compass, label: 'Tourism', accent: '#367BFF', route: 'industries-tourism', href: 'https://chinedigital.com.au/industries/tourism/' },
+    { icon: Truck, label: 'Removalists', accent: '#FFB547', route: 'industries-removalist', href: 'https://chinedigital.com.au/industries/removalist/' },
   ];
 
   const faqs: { q: string; a: React.ReactNode }[] = [
@@ -386,23 +373,9 @@ export const PhpWebsiteDevelopmentPage: React.FC<PhpWebsiteDevelopmentPageProps>
       a: (
         <>
           Yes. We build with clean URLs, fast-loading pages, mobile-responsive design, a logical heading structure and schema markup. We can also support your growth with ongoing{' '}
-          <button
-            type="button"
-            onClick={() => onNavigate('digital-marketing')}
-            className={inlineLinkClass}
-          >
-            digital marketing
-          </button>
+          {navLink('https://chinedigital.com.au/digital-marketing-Gold-coast/', 'digital-marketing', 'digital marketing')}
           . Have more questions? Visit our{' '}
-          <a
-            href="https://chinedigital.com.au/faqs/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className={extLinkClass}
-          >
-            <span>FAQs</span>
-            <ExternalLink className="w-3.5 h-3.5 shrink-0 self-center" />
-          </a>
+          {navLink('https://chinedigital.com.au/faqs/', 'faqs', 'FAQs')}
           .
         </>
       ),
@@ -413,118 +386,10 @@ export const PhpWebsiteDevelopmentPage: React.FC<PhpWebsiteDevelopmentPageProps>
     <MotionConfig reducedMotion="user">
       <div className="php-page-typography php-ct-canvas relative z-10 overflow-x-clip pb-20 sm:pb-24">
         {/* =====================================================================
-            HERO — COLOURFUL CINEMATIC CREATIVE TECHNOLOGY BANNER (COMPOSITION A)
-        ===================================================================== */}
-        <section className="relative pt-10 sm:pt-14 lg:pt-16 pb-16 sm:pb-24 overflow-hidden">
-          {/* Multicolour atmospheric light architecture */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0"
-            style={{
-              background:
-                'radial-gradient(ellipse 56% 52% at 14% 12%, rgba(54, 123, 255, 0.24), transparent 68%), radial-gradient(ellipse 46% 48% at 86% 18%, rgba(128, 85, 246, 0.26), transparent 66%), radial-gradient(ellipse 42% 40% at 62% 82%, rgba(32, 213, 255, 0.16), transparent 70%), radial-gradient(ellipse 30% 34% at 92% 76%, rgba(237, 99, 203, 0.14), transparent 72%), radial-gradient(ellipse 26% 26% at 32% 88%, rgba(255, 181, 71, 0.09), transparent 72%)',
-            }}
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 php-ct-hero-grid opacity-55"
-            style={{
-              maskImage:
-                'radial-gradient(ellipse 85% 75% at 50% 35%, #000 18%, transparent 82%)',
-              WebkitMaskImage:
-                'radial-gradient(ellipse 85% 75% at 50% 35%, #000 18%, transparent 82%)',
-            }}
-          />
-
-          <div className={`${SITE_CONTAINER} relative`}>
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-              {/* Left Side — Verbatim Hero Content */}
-              <motion.div
-                initial={{ opacity: 0, y: 18 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-                className="lg:col-span-6 space-y-6"
-              >
-                <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs sm:text-[13px] font-medium text-[#AAB5C7]">
-                  <span className="text-[#20D5FF]">Gold Coast</span>
-                  <span aria-hidden="true">·</span>
-                  <span>PHP &amp; Laravel Engineering</span>
-                  <span aria-hidden="true">·</span>
-                  <span className="text-[#B56BFF]">AI &amp; Digital Growth</span>
-                </div>
-
-                <h1 className="php-ct-hero-h1 text-[2.35rem] sm:text-5xl lg:text-[3.55rem] font-bold tracking-tight leading-[1.06]">
-                  PHP Website Development Gold Coast
-                </h1>
-
-                <p className="text-base sm:text-lg text-[#F5F7FF] font-medium leading-relaxed max-w-xl">
-                  Custom PHP websites and web applications that are secure, fast and built around the way your business works.
-                </p>
-
-                <p className="text-sm sm:text-base text-[#AAB5C7] leading-relaxed max-w-xl">
-                  Chine Digital: Your One-Stop Solutions for All Business Digital Needs.
-                </p>
-
-                <div className="flex flex-wrap items-center gap-3.5 pt-2">
-                  <a
-                    href={QUOTE_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="php-ct-cta-primary px-6 py-3.5 rounded-xl text-sm font-semibold inline-flex items-center gap-2.5 whitespace-nowrap shrink-0 group"
-                  >
-                    <span>Get a Free Quote</span>
-                    <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" />
-                  </a>
-
-                  <a
-                    href="tel:0485921955"
-                    className="px-6 py-3.5 rounded-xl bg-[#101827]/85 border border-[#367BFF]/40 hover:border-[#20D5FF] text-[#F5F7FF] text-sm font-semibold inline-flex items-center gap-2.5 transition-colors whitespace-nowrap shrink-0"
-                  >
-                    <Phone className="w-4 h-4 text-[#20D5FF]" />
-                    <span>Call 0485 921 955</span>
-                  </a>
-                </div>
-              </motion.div>
-
-              {/* Right Side — Visual 01: Premium 3D Technology Artwork */}
-              <motion.div
-                initial={{ opacity: 0, y: 22 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.65, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-                className="lg:col-span-6"
-              >
-                <Spatial3DStage maxTilt={7} showPlinthShadow>
-                  <div className="php-float relative rounded-2xl p-[1px] bg-gradient-to-br from-[#20D5FF]/55 via-[#8055F6]/45 to-[#ED63CB]/40 shadow-[0_32px_90px_-24px_rgba(54,123,255,0.45)]">
-                    <div className="relative rounded-2xl overflow-hidden bg-[#070910]">
-                      <ResilientVisual
-                        src={visual01Hero}
-                        alt="Cinematic 3D laptop displaying dark PHP code editor surrounded by Laravel architecture panels, SEO analytics dashboards, database structures and API connections"
-                        fallbackIcon={Code2}
-                        fallbackTitle="PHP Website Development Gold Coast"
-                        loading="eager"
-                        className="w-full aspect-[16/10] object-cover"
-                      />
-                      <div
-                        aria-hidden="true"
-                        className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-[#070910]/35 via-transparent to-[#20D5FF]/10"
-                      />
-                    </div>
-                  </div>
-                </Spatial3DStage>
-              </motion.div>
-            </div>
-          </div>
-        </section>
-
-        {/* =====================================================================
             SECTION 01 — CUSTOM PHP DEVELOPERS ON THE GOLD COAST (COMPOSITION B:
             EDITORIAL SPLIT + ASYMMETRIC LAYERED WORKSPACE COLLAGE)
         ===================================================================== */}
-        <section className="py-16 sm:py-24 border-t border-white/10 relative">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#367BFF]/55 to-transparent"
-          />
+        <section className="py-12 sm:py-16 lg:py-20 relative">
 
           <div className={SITE_CONTAINER}>
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
@@ -623,7 +488,7 @@ export const PhpWebsiteDevelopmentPage: React.FC<PhpWebsiteDevelopmentPageProps>
 
               <div className="lg:col-span-7 grid grid-cols-1 md:grid-cols-2 gap-8 md:divide-x md:divide-white/10">
                 <p className="text-sm sm:text-base text-[#C5D0E4] leading-relaxed">
-                  PHP website development is the process of building websites and web applications using PHP, an open-source, server-side scripting language. PHP runs on the web server, connects to databases such as MySQL and generates pages dynamically. That makes it well suited to logins, enquiry forms, bookings, E-commerce, content management systems and custom business tools.
+                  PHP website development is the process of building websites and web applications using PHP, an open-source, server-side scripting language. PHP runs on the web server, connects to databases such as MySQL and generates pages dynamically. That makes it well suited to logins, enquiry forms, bookings, eCommerce, content management systems and custom business tools.
                 </p>
 
                 <p className="text-sm sm:text-base text-[#C5D0E4] leading-relaxed md:pl-8">
@@ -634,10 +499,10 @@ export const PhpWebsiteDevelopmentPage: React.FC<PhpWebsiteDevelopmentPageProps>
                     rel="noopener noreferrer"
                     className={extLinkClass}
                   >
-                    <span>W3Techs</span>
+                    <span>W3Techs reports</span>
                     <ExternalLink className="w-3.5 h-3.5 shrink-0 self-center" />
                   </a>{' '}
-                  reports that PHP is used by 69.2% of websites whose server-side language it can identify (29 October 2026). PHP also powers WordPress and WooCommerce, which is why skilled PHP development matters even for “standard” business websites.
+                  that PHP is used by 69.2% of websites whose server-side language it can identify (29 October 2026). PHP also powers WordPress and WooCommerce, which is why skilled PHP development matters even for “standard” business websites.
                 </p>
               </div>
             </div>
@@ -790,21 +655,9 @@ export const PhpWebsiteDevelopmentPage: React.FC<PhpWebsiteDevelopmentPageProps>
                     </h3>
                     <p className="text-sm sm:text-[15px] text-[#C5D0E4] leading-relaxed">
                       We hand-code PHP websites with HTML, CSS and JavaScript, designed around your brand and your customers. Pair your build with our{' '}
-                      <button
-                        type="button"
-                        onClick={() => onNavigate('website-design')}
-                        className={inlineLinkClass}
-                      >
-                        website design Gold Coast
-                      </button>{' '}
+                      {navLink('https://chinedigital.com.au/website-design-gold-coast/', 'website-design', 'website design Gold Coast')}{' '}
                       services or our{' '}
-                      <button
-                        type="button"
-                        onClick={() => onNavigate('small-business-website-design')}
-                        className={inlineLinkClass}
-                      >
-                        small business website design
-                      </button>{' '}
+                      {navLink('https://chinedigital.com.au/small-business-website-design-gold-coast/', 'small-business-website-design', 'small business website design')}{' '}
                       packages.
                     </p>
                   </div>
@@ -842,21 +695,9 @@ export const PhpWebsiteDevelopmentPage: React.FC<PhpWebsiteDevelopmentPageProps>
                   </div>
                   <p className="text-sm sm:text-[15px] text-[#C5D0E4] leading-relaxed">
                     We build customer portals, booking systems, quoting calculators, dashboards and internal tools. Find out more about our{' '}
-                    <button
-                      type="button"
-                      onClick={() => onNavigate('web-application-development')}
-                      className={inlineLinkClass}
-                    >
-                      web application development
-                    </button>{' '}
+                    {navLink('https://chinedigital.com.au/web-application-development/', 'web-application-development', 'web application development')}{' '}
                     and{' '}
-                    <button
-                      type="button"
-                      onClick={() => onNavigate('custom-software-development')}
-                      className={inlineLinkClass}
-                    >
-                      custom software development
-                    </button>{' '}
+                    {navLink('https://chinedigital.com.au/custom-software-development/', 'custom-software-development', 'custom software development')}{' '}
                     services.
                   </p>
                 </div>
@@ -888,21 +729,9 @@ export const PhpWebsiteDevelopmentPage: React.FC<PhpWebsiteDevelopmentPageProps>
                     </h3>
                     <p className="text-sm sm:text-[15px] text-[#C5D0E4] leading-relaxed">
                       We use modern PHP frameworks such as Laravel for structured, maintainable and secure code. This approach suits larger builds,{' '}
-                      <button
-                        type="button"
-                        onClick={() => onNavigate('saas-development')}
-                        className={inlineLinkClass}
-                      >
-                        SaaS development
-                      </button>{' '}
+                      {navLink('https://chinedigital.com.au/saas-development/', 'saas-development', 'SaaS development')}{' '}
                       and{' '}
-                      <button
-                        type="button"
-                        onClick={() => onNavigate('crm-software-development')}
-                        className={inlineLinkClass}
-                      >
-                        CRM software development
-                      </button>
+                      {navLink('https://chinedigital.com.au/crm-software-development/', 'crm-software-development', 'CRM software development')}
                       .
                     </p>
                   </div>
@@ -953,13 +782,7 @@ export const PhpWebsiteDevelopmentPage: React.FC<PhpWebsiteDevelopmentPageProps>
                   </div>
                   <p className="text-sm sm:text-[15px] text-[#C5D0E4] leading-relaxed">
                     Want to update your own content? We build custom content management systems, or we extend WordPress with bespoke PHP themes and plugins through our{' '}
-                    <button
-                      type="button"
-                      onClick={() => onNavigate('wordpress-website-development')}
-                      className={inlineLinkClass}
-                    >
-                      WordPress website development
-                    </button>{' '}
+                    {navLink('https://chinedigital.com.au/wordpress-website-development/', 'wordpress-website-development', 'WordPress website development')}{' '}
                     service.
                   </p>
                 </div>
@@ -987,13 +810,7 @@ export const PhpWebsiteDevelopmentPage: React.FC<PhpWebsiteDevelopmentPageProps>
                   </div>
                   <p className="text-sm sm:text-[15px] text-[#C5D0E4] leading-relaxed">
                     We build online stores around your products, shipping rules and payment gateways, from WooCommerce customisation to fully{' '}
-                    <button
-                      type="button"
-                      onClick={() => onNavigate('custom-ecommerce-development')}
-                      className={inlineLinkClass}
-                    >
-                      custom E-commerce development
-                    </button>
+                    {navLink('https://chinedigital.com.au/custom-ecommerce-development/', 'custom-ecommerce-development', 'custom eCommerce development')}
                     .
                   </p>
                 </div>
@@ -1024,13 +841,7 @@ export const PhpWebsiteDevelopmentPage: React.FC<PhpWebsiteDevelopmentPageProps>
                   </h3>
                   <p className="text-sm sm:text-[15px] text-[#C5D0E4] leading-relaxed">
                     We connect your website to payment gateways, CRMs, accounting software, booking platforms and AI tools through our{' '}
-                    <button
-                      type="button"
-                      onClick={() => onNavigate('api-integration')}
-                      className={inlineLinkClass}
-                    >
-                      API integration
-                    </button>{' '}
+                    {navLink('https://chinedigital.com.au/api-integration/', 'api-integration', 'API integration')}{' '}
                     services.
                   </p>
                 </div>
@@ -1068,17 +879,11 @@ export const PhpWebsiteDevelopmentPage: React.FC<PhpWebsiteDevelopmentPageProps>
                         rel="noopener noreferrer"
                         className={extLinkClass}
                       >
-                        <span>PHP supported versions</span>
+                        <span>PHP supported versions page</span>
                         <ExternalLink className="w-3.5 h-3.5 shrink-0 self-center" />
                       </a>{' '}
-                      page lists PHP 8.1 and earlier as end of life, and PHP 8.2 gets security fixes only until 31 December 2026. We audit, update and migrate legacy code to a supported PHP 8.x release. Where the old site can’t be saved, we plan a complete{' '}
-                      <button
-                        type="button"
-                        onClick={() => onNavigate('website-redesign')}
-                        className={inlineLinkClass}
-                      >
-                        website redesign
-                      </button>
+                      lists PHP 8.1 and earlier as end of life, and PHP 8.2 gets security fixes only until 31 December 2026. We audit, update and migrate legacy code to a supported PHP 8.x release. Where the old site can’t be saved, we plan a complete{' '}
+                      {navLink('https://chinedigital.com.au/website-redesign/', 'website-redesign', 'website redesign')}
                       .
                     </p>
                   </div>
@@ -1151,7 +956,7 @@ export const PhpWebsiteDevelopmentPage: React.FC<PhpWebsiteDevelopmentPageProps>
                 <p className="text-sm sm:text-base text-[#C5D0E4] leading-relaxed">
                   Our secure-coding practices follow the{' '}
                   <a
-                    href="https://owasp.org/www-project-top-ten/"
+                    href="https://owasp.org/Top10/2025/"
                     target="_blank"
                     rel="noopener noreferrer"
                     className={extLinkClass}
@@ -1159,16 +964,14 @@ export const PhpWebsiteDevelopmentPage: React.FC<PhpWebsiteDevelopmentPageProps>
                     <span>OWASP Top 10</span>
                     <ExternalLink className="w-3.5 h-3.5 shrink-0 self-center" />
                   </a>{' '}
-                  web application security risks. They include input validation, prepared database queries, secure authentication, proper access control, HTTPS and regular updates. We also encourage clients to follow the{' '}
+                  web application security risks. They include input validation, prepared database queries, secure authentication, proper access control, HTTPS and regular updates. We also encourage clients to follow the Australian Cyber Security Centre’s{' '}
                   <a
-                    href="https://www.cyber.gov.au/business-government/asds-cyber-security-frameworks/small-business-cyber-security-guide"
+                    href="https://www.cyber.gov.au/business-government/small-business-cyber-security/small-business-hub"
                     target="_blank"
                     rel="noopener noreferrer"
                     className={extLinkClass}
                   >
-                    <span>
-                      Australian Cyber Security Centre’s small business cyber security guidance
-                    </span>
+                    <span>small business cyber security guidance</span>
                     <ExternalLink className="w-3.5 h-3.5 shrink-0 self-center" />
                   </a>
                   .
@@ -1207,29 +1010,11 @@ export const PhpWebsiteDevelopmentPage: React.FC<PhpWebsiteDevelopmentPageProps>
                 </h2>
                 <p className="text-sm sm:text-base text-[#C5D0E4] leading-relaxed max-w-2xl">
                   Keep your PHP website patched, backed up and fast with our{' '}
-                  <button
-                    type="button"
-                    onClick={() => onNavigate('website-maintenance')}
-                    className={inlineLinkClass}
-                  >
-                    website maintenance
-                  </button>
+                  {navLink('https://chinedigital.com.au/website-maintenance/', 'website-maintenance', 'website maintenance')}
                   ,{' '}
-                  <button
-                    type="button"
-                    onClick={() => onNavigate('website-hosting')}
-                    className={inlineLinkClass}
-                  >
-                    website hosting
-                  </button>{' '}
+                  {navLink('https://chinedigital.com.au/website-hosting/', 'website-hosting', 'website hosting')}{' '}
                   and{' '}
-                  <button
-                    type="button"
-                    onClick={() => onNavigate('website-speed-optimisation')}
-                    className={inlineLinkClass}
-                  >
-                    website speed optimisation
-                  </button>{' '}
+                  {navLink('https://chinedigital.com.au/website-speed-optimisation/', 'website-speed-optimisation', 'website speed optimisation')}{' '}
                   services.
                 </p>
               </div>
@@ -1375,14 +1160,8 @@ export const PhpWebsiteDevelopmentPage: React.FC<PhpWebsiteDevelopmentPageProps>
                   </h2>
                   <p className="text-sm sm:text-base text-[#C5D0E4] leading-relaxed">
                     See examples of our work in our{' '}
-                    <button
-                      type="button"
-                      onClick={() => onNavigate('portfolio')}
-                      className={inlineLinkClass}
-                    >
-                      portfolio
-                    </button>{' '}
-                    and case studies.
+                    {navLink('https://chinedigital.com.au/portfolio/', 'portfolio', 'portfolio')} and{' '}
+                    {navLink('https://chinedigital.com.au/case-studies/', 'case-studies', 'case studies')}.
                   </p>
 
                   {/* Real Live PHP Client Website Projects */}
@@ -1606,7 +1385,18 @@ export const PhpWebsiteDevelopmentPage: React.FC<PhpWebsiteDevelopmentPageProps>
               </div>
               <div className="lg:col-span-7">
                 <p className="text-sm sm:text-base text-[#C5D0E4] leading-relaxed">
-                  We build PHP websites and web applications for businesses across many industries, including tradies, construction, cleaning, healthcare, restaurants, real estate, retail, fitness, tourism and removalists. That could be a job-booking system for a removalist, a property enquiry portal for a real estate agency or online ordering for a restaurant. Either way, we build features that suit the way your industry works.
+                  We build PHP websites and web applications for businesses across many{' '}
+                  {navLink('https://chinedigital.com.au/industries/', 'service-industries', 'industries')}, including{' '}
+                  {navLink('https://chinedigital.com.au/industries/tradies/', 'industries-tradies', 'tradies')},{' '}
+                  {navLink('https://chinedigital.com.au/industries/construction/', 'industries-construction', 'construction')},{' '}
+                  {navLink('https://chinedigital.com.au/industries/cleaning/', 'industries-cleaning', 'cleaning')},{' '}
+                  {navLink('https://chinedigital.com.au/industries/healthcare/', 'industries-healthcare', 'healthcare')},{' '}
+                  {navLink('https://chinedigital.com.au/industries/restaurants/', 'industries-restaurant', 'restaurants')},{' '}
+                  {navLink('https://chinedigital.com.au/industries/real-estate/', 'industries-real-estate', 'real estate')},{' '}
+                  {navLink('https://chinedigital.com.au/industries/retail/', 'industries-retail', 'retail')},{' '}
+                  {navLink('https://chinedigital.com.au/industries/fitness/', 'industries-fitness', 'fitness')},{' '}
+                  {navLink('https://chinedigital.com.au/industries/tourism/', 'industries-tourism', 'tourism')} and{' '}
+                  {navLink('https://chinedigital.com.au/industries/removalist/', 'industries-removalist', 'removalists')}. That could be a job-booking system for a removalist, a property enquiry portal for a real estate agency or online ordering for a restaurant. Either way, we build features that suit the way your industry works.
                 </p>
               </div>
             </div>
@@ -1615,9 +1405,15 @@ export const PhpWebsiteDevelopmentPage: React.FC<PhpWebsiteDevelopmentPageProps>
               {industries.map((ind, idx) => {
                 const Icon = ind.icon;
                 return (
-                  <div
+                  <a
                     key={ind.label}
-                    className="group relative p-6 sm:p-7 border-r border-b border-white/10 bg-[#0B1020]/40 hover:bg-[#101827] transition-colors flex flex-col justify-between gap-6"
+                    href={ind.href}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate(ind.route);
+                      window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }}
+                    className="group relative p-6 sm:p-7 border-r border-b border-white/10 bg-[#0B1020]/40 hover:bg-[#101827] transition-colors flex flex-col justify-between gap-6 cursor-pointer"
                   >
                     <div className="flex items-center justify-between">
                       <span
@@ -1633,7 +1429,7 @@ export const PhpWebsiteDevelopmentPage: React.FC<PhpWebsiteDevelopmentPageProps>
                     <span className="text-sm sm:text-base font-semibold text-[#F5F7FF] group-hover:text-white">
                       {ind.label}
                     </span>
-                  </div>
+                  </a>
                 );
               })}
             </div>
@@ -1656,21 +1452,9 @@ export const PhpWebsiteDevelopmentPage: React.FC<PhpWebsiteDevelopmentPageProps>
                 </h2>
                 <p className="text-sm sm:text-base text-[#C5D0E4] leading-relaxed">
                   We’re based on the Gold Coast, QLD, and work with businesses from Coolangatta to Coomera and across South East Queensland. PHP projects can be run remotely with clear communication and online project tools, so we also build PHP websites for businesses Australia-wide. Add{' '}
-                  <button
-                    type="button"
-                    onClick={() => onNavigate('local-seo')}
-                    className={inlineLinkClass}
-                  >
-                    local SEO Gold Coast
-                  </button>{' '}
+                  {navLink('https://chinedigital.com.au/local-seo-gold-coast/', 'local-seo', 'local SEO Gold Coast')}{' '}
                   and{' '}
-                  <button
-                    type="button"
-                    onClick={() => onNavigate('google-business-profile')}
-                    className={inlineLinkClass}
-                  >
-                    Google Business Profile optimisation
-                  </button>{' '}
+                  {navLink('https://chinedigital.com.au/google-business-profile-optimisation/', 'google-business-profile', 'Google Business Profile optimisation')}{' '}
                   to your new website so local customers can find you on Google and in AI-powered search results.
                 </p>
               </div>
@@ -1853,13 +1637,7 @@ export const PhpWebsiteDevelopmentPage: React.FC<PhpWebsiteDevelopmentPageProps>
                     <ExternalLink className="w-3.5 h-3.5 shrink-0 self-center" />
                   </a>{' '}
                   or{' '}
-                  <button
-                    type="button"
-                    onClick={() => onNavigate('contact')}
-                    className={inlineLinkClass}
-                  >
-                    contact us
-                  </button>{' '}
+                  {navLink('https://chinedigital.com.au/contact/', 'contact', 'contact us')}{' '}
                   today.
                 </p>
 

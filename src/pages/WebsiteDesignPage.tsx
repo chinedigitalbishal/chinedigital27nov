@@ -18,10 +18,10 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { PageRoute } from '../types';
-import heroShowcaseImg from '../assets/images/wd_goldcoast_hero_1795164200459.webp';
-import resultsStudioImg from '../assets/images/wd_results_studio_1795164203978.webp';
-import seoBackdropImg from '../assets/images/wd_seo_ai_backdrop_1795164200286.webp';
-import goldCoastBgImg from '../assets/images/sb_goldcoast_studio_bg_1795092015111.webp';
+import heroShowcaseImg from '../assets/images/website-design-goldcoast-hero.webp';
+import resultsStudioImg from '../assets/images/website-design-results-studio.webp';
+import seoBackdropImg from '../assets/images/website-design-seo-ai-backdrop.webp';
+import goldCoastBgImg from '../assets/images/small-business-website-design-goldcoast-studio-bg.webp';
 
 interface WebsiteDesignPageProps {
   onNavigate: (route: PageRoute) => void;

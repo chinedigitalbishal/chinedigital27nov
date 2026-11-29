@@ -6,7 +6,7 @@ export const SERVICE_MENU_TREE: ServiceMenuCategory[] = [
     title: 'AI & Software Solutions',
     shortLabel: 'AI & Software',
     description: 'Practical AI agents, business assistants, custom chatbots, workflow automation, and bespoke software tailored for Gold Coast and Australian businesses.',
-    image: '/src/assets/images/futuristic_ai_command_center_1794400719976.webp',
+    image: '/src/assets/images/services-ai-command-center.webp',
     subServices: [
       {
         slug: 'ai-agent-development',
@@ -27,7 +27,7 @@ export const SERVICE_MENU_TREE: ServiceMenuCategory[] = [
           'CRM, Calendar & Internal Tool Integrations',
           'Testing, Monitoring & Safety Oversight Controls'
         ],
-        image: '/src/assets/images/ai_agent_hero_command_1795172877160.webp'
+        image: '/src/assets/images/ai-agent-development-hero-command.webp'
       },
       {
         slug: 'ai-automation',
@@ -48,7 +48,7 @@ export const SERVICE_MENU_TREE: ServiceMenuCategory[] = [
           'Automated Data Pipelines & API Integrations',
           'Staff Handover & Ongoing Monitoring'
         ],
-        image: '/src/assets/images/ai_automation_hero_workflows_1795173471296.webp'
+        image: '/src/assets/images/ai-automation-hero-workflows.webp'
       },
       {
         slug: 'ai-business-assistants',
@@ -69,7 +69,7 @@ export const SERVICE_MENU_TREE: ServiceMenuCategory[] = [
           'Staff / Customer Assistant Interface',
           'Data Governance & Access Permission Rules'
         ],
-        image: '/src/assets/images/ai_assist_hero_workspace_1795174773085.webp'
+        image: '/src/assets/images/ai-business-assistants-hero-workspace.webp'
       },
       {
         slug: 'ai-chatbot-development',
@@ -90,7 +90,7 @@ export const SERVICE_MENU_TREE: ServiceMenuCategory[] = [
           'Lead Capture & Instant Email/CRM Routing',
           'Prompt Engineering & Escalation Protocols'
         ],
-        image: '/src/assets/images/ai_chatbot_hero_studio_1795176207441.webp'
+        image: '/src/assets/images/ai-chatbot-development-hero-studio.webp'
       },
       {
         slug: 'ai-solutions',
@@ -111,7 +111,7 @@ export const SERVICE_MENU_TREE: ServiceMenuCategory[] = [
           'Custom AI & Software Solution Delivery',
           'Long-Term Maintenance & Optimisation SLA'
         ],
-        image: '/src/assets/images/ai_solutions_hero_suite_1795177752835.webp'
+        image: '/src/assets/images/ai-solutions-hero-suite.webp'
       },
       {
         slug: 'business-workflow-automation',
@@ -132,7 +132,7 @@ export const SERVICE_MENU_TREE: ServiceMenuCategory[] = [
           'System Integrations, AI & Custom Workflow Builds',
           'Testing, Staff Training & Ongoing Monitoring'
         ],
-        image: '/src/assets/images/workflow_hero_command_1795413630722.webp'
+        image: '/src/assets/images/business-workflow-automation-hero-command.webp'
       }
     ]
   },
@@ -141,7 +141,7 @@ export const SERVICE_MENU_TREE: ServiceMenuCategory[] = [
     title: 'Software Development',
     shortLabel: 'Software Dev',
     description: 'Custom software development, API integrations, CRM platforms, business management systems, SaaS products, web apps, and iOS & Android mobile apps.',
-    image: '/src/assets/images/api_integration_hero_systems_1794897582496.webp',
+    image: '/src/assets/images/api-integration-hero-systems.webp',
     subServices: [
       {
         slug: 'api-integration',
@@ -162,7 +162,7 @@ export const SERVICE_MENU_TREE: ServiceMenuCategory[] = [
           'Custom API, Webhook & Synchronisation Pipelines',
           'Testing, Deployment & Ongoing Integration Support'
         ],
-        image: '/src/assets/images/api_integration_hero_systems_1794897582496.webp'
+        image: '/src/assets/images/api-integration-hero-systems.webp'
       },
       {
         slug: 'business-management-software',
@@ -183,7 +183,7 @@ export const SERVICE_MENU_TREE: ServiceMenuCategory[] = [
           'Custom Business Management Web Platform',
           'Data Migration, Staff Training & Ongoing Support'
         ],
-        image: '/src/assets/images/business_mgmt_hero_system_1794912658897.webp'
+        image: '/src/assets/images/business-management-software-hero-system.webp'
       },
       {
         slug: 'crm-software-development',
@@ -204,7 +204,7 @@ export const SERVICE_MENU_TREE: ServiceMenuCategory[] = [
           'Web Portal & Lead Automation Workflows',
           'User Onboarding & Full Code Ownership'
         ],
-        image: '/src/assets/images/crm_hero_workspace_1794920655665.webp'
+        image: '/src/assets/images/crm-software-development-hero-workspace.webp'
       },
       {
         slug: 'custom-software-development',
@@ -225,7 +225,7 @@ export const SERVICE_MENU_TREE: ServiceMenuCategory[] = [
           'Custom Production Software Application',
           'QA Testing, Cloud Deployment & Documentation'
         ],
-        image: '/src/assets/images/custom_ecom_code_craft_1794658363944.webp'
+        image: '/src/assets/images/custom-ecommerce-development-code-craft.webp'
       },
       {
         slug: 'mobile-app-development',
@@ -246,7 +246,7 @@ export const SERVICE_MENU_TREE: ServiceMenuCategory[] = [
           'iOS & Android Application Builds',
           'App Store / Google Play Deployment & API Sync'
         ],
-        image: '/src/assets/images/home_service_mobile_app_3d_1795612258427.webp'
+        image: '/src/assets/images/mobile-app-development-hero-3d.webp'
       },
       {
         slug: 'saas-development',
@@ -267,7 +267,7 @@ export const SERVICE_MENU_TREE: ServiceMenuCategory[] = [
           'Multi-Tenant SaaS Web Application & Billing Engine',
           'Cloud Infrastructure, Security Hardening & Launch Support'
         ],
-        image: '/src/assets/images/saas_platform_hero_1795069340003.webp'
+        image: '/src/assets/images/saas-development-platform-hero.webp'
       },
       {
         slug: 'web-application-development',
@@ -288,7 +288,7 @@ export const SERVICE_MENU_TREE: ServiceMenuCategory[] = [
           'Full-Stack Web Application & REST/GraphQL APIs',
           'Automated Testing, Deployment & Handover'
         ],
-        image: '/src/assets/images/webapp_nexus_hero_1795084248148.webp'
+        image: '/src/assets/images/web-application-development-nexus-hero.webp'
       }
     ]
   },
@@ -297,7 +297,7 @@ export const SERVICE_MENU_TREE: ServiceMenuCategory[] = [
     title: 'Digital Marketing',
     shortLabel: 'Digital Marketing',
     description: 'Measurable SEO, AEO & GEO AI search optimisation, Google Ads, Local SEO, Google Business Profile management, and Social Media Marketing.',
-    image: '/src/assets/images/futuristic_marketing_cyber_sphere_1794400722691.webp',
+    image: '/src/assets/images/services-marketing-cyber-sphere.webp',
     subServices: [
       {
         slug: 'ai-search-optimisation',
@@ -318,7 +318,7 @@ export const SERVICE_MENU_TREE: ServiceMenuCategory[] = [
           'Structured FAQ & Schema Implementation',
           'AI Search Discoverability Strategy'
         ],
-        image: '/src/assets/images/sb_ai_search_bg_1795091993695.webp'
+        image: '/src/assets/images/small-business-website-design-ai-search-bg.webp'
       },
       {
         slug: 'digital-marketing',
@@ -339,7 +339,7 @@ export const SERVICE_MENU_TREE: ServiceMenuCategory[] = [
           'Campaign Setup & Conversion Tracking',
           'Monthly Performance & ROI Reporting'
         ],
-        image: '/src/assets/images/digital_services_hero_studio_1794825793751.webp'
+        image: '/src/assets/images/services-hero-studio.webp'
       },
       {
         slug: 'ecommerce-seo',
@@ -360,7 +360,7 @@ export const SERVICE_MENU_TREE: ServiceMenuCategory[] = [
           'Collection & Product SEO Optimisation',
           'Product Rich Snippets & Feed Setup'
         ],
-        image: '/src/assets/images/ecommerce_seo_funnel_1794572698153.webp'
+        image: '/src/assets/images/ecommerce-seo-funnel.webp'
       },
       {
         slug: 'google-ads',
@@ -381,7 +381,7 @@ export const SERVICE_MENU_TREE: ServiceMenuCategory[] = [
           'Conversion Tracking & Tag Manager Setup',
           'Ongoing Bid & Budget Optimisation'
         ],
-        image: '/src/assets/images/google_ads_ppc_hero_1794638109979.webp'
+        image: '/src/assets/images/google-ads-ppc-hero.webp'
       },
       {
         slug: 'google-business-profile',
@@ -402,7 +402,7 @@ export const SERVICE_MENU_TREE: ServiceMenuCategory[] = [
           'Local Citation Consistency Alignment',
           'Review Strategy & Monthly Profile Updates'
         ],
-        image: '/src/assets/images/gbp_profile_hero_1794639795218.webp'
+        image: '/src/assets/images/google-business-profile-hero.webp'
       },
       {
         slug: 'local-seo',
@@ -423,7 +423,7 @@ export const SERVICE_MENU_TREE: ServiceMenuCategory[] = [
           'Location & Service Page SEO Optimisation',
           'Map Pack & Local Ranking Tracking'
         ],
-        image: '/src/assets/images/local_seo_hero_photo_1794645550175.webp'
+        image: '/src/assets/images/local-seo-hero-photo.webp'
       },
       {
         slug: 'seo',
@@ -444,7 +444,7 @@ export const SERVICE_MENU_TREE: ServiceMenuCategory[] = [
           'On-Page Metadata & Content Optimisation',
           'Monthly Search Console & Ranking Insights'
         ],
-        image: '/src/assets/images/seo_hero_strategy_1794655970121.webp'
+        image: '/src/assets/images/seo-hero-strategy.webp'
       },
       {
         slug: 'social-media-marketing',
@@ -465,7 +465,7 @@ export const SERVICE_MENU_TREE: ServiceMenuCategory[] = [
           'Creative Campaigns & Audience Targeting',
           'Engagement & Conversion Analytics'
         ],
-        image: '/src/assets/images/social_media_hero_studio_1794656552146.webp'
+        image: '/src/assets/images/social-media-marketing-hero-studio.webp'
       }
     ]
   },
@@ -474,7 +474,7 @@ export const SERVICE_MENU_TREE: ServiceMenuCategory[] = [
     title: 'E-commerce',
     shortLabel: 'E-commerce',
     description: 'High-converting online stores engineered on Shopify, WooCommerce, and custom E-commerce platforms with seamless payments and inventory integrations.',
-    image: '/src/assets/images/futuristic_ecommerce_metaverse_1794400722619.webp',
+    image: '/src/assets/images/services-ecommerce-metaverse.webp',
     subServices: [
       {
         slug: 'custom-ecommerce-development',
@@ -495,7 +495,7 @@ export const SERVICE_MENU_TREE: ServiceMenuCategory[] = [
           'Payment, Shipping & ERP API Integrations',
           'Admin Dashboard & Staff Onboarding'
         ],
-        image: '/src/assets/images/custom_ecom_hero_architecture_1794658364091.webp'
+        image: '/src/assets/images/custom-ecommerce-development-hero-architecture.webp'
       },
       {
         slug: 'ecommerce-website-design',
@@ -516,7 +516,7 @@ export const SERVICE_MENU_TREE: ServiceMenuCategory[] = [
           'Product Catalogue & Category Setup',
           'Conversion Tracking & Abandoned Cart Flows'
         ],
-        image: '/src/assets/images/ecommerce_platforms_hub_1794572698343.webp'
+        image: '/src/assets/images/ecommerce-seo-platforms-hub.webp'
       },
       {
         slug: 'shopify-website-development',
@@ -537,7 +537,7 @@ export const SERVICE_MENU_TREE: ServiceMenuCategory[] = [
           'Payment & App Ecosystem Integration',
           'Store Management Training & Launch QA'
         ],
-        image: '/src/assets/images/retail_3d_ecommerce_suite_1795588401894.webp'
+        image: '/src/assets/images/retail-industry-website-design-3d-ecommerce-suite.webp'
       }
     ]
   },
@@ -546,7 +546,7 @@ export const SERVICE_MENU_TREE: ServiceMenuCategory[] = [
     title: 'Website Design & Development',
     shortLabel: 'Web Design & Dev',
     description: 'Bespoke websites, custom web development, PHP systems, WordPress builds, UI/UX design, high-converting landing pages, redesigns, and Core Web Vitals speed optimisation.',
-    image: '/src/assets/images/futuristic_web_development_matrix_1794400721762.webp',
+    image: '/src/assets/images/services-web-development-matrix.webp',
     subServices: [
       {
         slug: 'php-website-development',
@@ -567,7 +567,7 @@ export const SERVICE_MENU_TREE: ServiceMenuCategory[] = [
           'Database Schema & REST API Integration',
           'Full Source Ownership & Documentation'
         ],
-        image: '/src/assets/images/php_development_hero_1795088094995.webp'
+        image: '/src/assets/images/php-website-development-hero.webp'
       },
       {
         slug: 'website-design',
@@ -588,7 +588,7 @@ export const SERVICE_MENU_TREE: ServiceMenuCategory[] = [
           'UI Components & Conversion Pathways',
           'Cross-Browser & Device QA Testing'
         ],
-        image: '/src/assets/images/wd_goldcoast_hero_1795164200459.webp'
+        image: '/src/assets/images/website-design-goldcoast-hero.webp'
       },
       {
         slug: 'website-development',
@@ -609,7 +609,7 @@ export const SERVICE_MENU_TREE: ServiceMenuCategory[] = [
           'CMS / Admin Panel & API Integrations',
           'Deployment, Testing & Source Handover'
         ],
-        image: '/src/assets/images/wdv_custom_code_hero_1795169807571.webp'
+        image: '/src/assets/images/website-development-custom-code-hero.webp'
       },
       {
         slug: 'wordpress-website-development',
@@ -630,7 +630,7 @@ export const SERVICE_MENU_TREE: ServiceMenuCategory[] = [
           'Security, Caching & Backup Configuration',
           'CMS Editor Training & Documentation'
         ],
-        image: '/src/assets/images/wp_custom_hero_1795172354382.webp'
+        image: '/src/assets/images/wordpress-website-development-custom-hero.webp'
       },
       {
         slug: 'ui-ux-design',
@@ -651,7 +651,7 @@ export const SERVICE_MENU_TREE: ServiceMenuCategory[] = [
           'High-Fidelity UI Design System & Prototypes',
           'Developer-Ready Design Specifications'
         ],
-        image: '/src/assets/images/uiux_design_hero_1795092863823.webp'
+        image: '/src/assets/images/ui-ux-design-hero.webp'
       },
       {
         slug: 'small-business-website-design',
@@ -672,7 +672,7 @@ export const SERVICE_MENU_TREE: ServiceMenuCategory[] = [
           'Local On-Page SEO & Google Map Setup',
           'Contact Form Routing & SSL Security'
         ],
-        image: '/src/assets/images/sb_webdesign_hero_1795092099857.webp'
+        image: '/src/assets/images/small-business-website-design-hero.webp'
       },
       {
         slug: 'website-redesign',
@@ -693,7 +693,7 @@ export const SERVICE_MENU_TREE: ServiceMenuCategory[] = [
           'Redesigned Responsive Website & Content Migration',
           '301 Redirect Map & Launch Verification'
         ],
-        image: '/src/assets/images/wdr_redesign_hero_1795170928704.webp'
+        image: '/src/assets/images/website-redesign-hero.webp'
       },
       {
         slug: 'website-speed-optimisation',
@@ -714,7 +714,7 @@ export const SERVICE_MENU_TREE: ServiceMenuCategory[] = [
           'Asset, Code & Caching Optimisation',
           'Server & Database Performance Tuning'
         ],
-        image: '/src/assets/images/wsp_speed_hero_1795171818531.webp'
+        image: '/src/assets/images/website-speed-optimisation-hero.webp'
       },
       {
         slug: 'landing-page-design',
@@ -735,7 +735,7 @@ export const SERVICE_MENU_TREE: ServiceMenuCategory[] = [
           'Mobile-Optimised Responsive Layout',
           'Analytics & Conversion Event Wiring'
         ],
-        image: '/src/assets/images/lp_cinematic_hero_1795086238387.webp'
+        image: '/src/assets/images/landing-page-design-cinematic-hero.webp'
       }
     ]
   },
@@ -744,7 +744,7 @@ export const SERVICE_MENU_TREE: ServiceMenuCategory[] = [
     title: 'Website Support & Maintenance',
     shortLabel: 'Support & Maintenance',
     description: 'Reliable domain management, high-speed Australian website hosting, and proactive 24/7 website maintenance and security monitoring.',
-    image: '/src/assets/images/service_ai_software_1794386954554.webp',
+    image: '/src/assets/images/custom-software-development-hero.webp',
     subServices: [
       {
         slug: 'domain-management',
@@ -765,7 +765,7 @@ export const SERVICE_MENU_TREE: ServiceMenuCategory[] = [
           'Managed DNS & Email Authentication Records',
           'Renewal Tracking & Ownership Protection'
         ],
-        image: '/src/assets/images/domain_mgmt_hero_console_1795180791715.webp'
+        image: '/src/assets/images/domain-management-hero-console.webp'
       },
       {
         slug: 'website-hosting',
@@ -786,7 +786,7 @@ export const SERVICE_MENU_TREE: ServiceMenuCategory[] = [
           'Planned Migration & Post-Switch Checks',
           'Documented SSL, Backup & Support Scope'
         ],
-        image: '/src/assets/images/hosting_hero_infrastructure_1795409489998.webp'
+        image: '/src/assets/images/website-hosting-hero-infrastructure.webp'
       },
       {
         slug: 'website-maintenance',
@@ -807,7 +807,7 @@ export const SERVICE_MENU_TREE: ServiceMenuCategory[] = [
           'Scheduled Updates, Backups & Health Checks',
           'Content Updates, Broken-Link Fixes & Reporting'
         ],
-        image: '/src/assets/images/maint_hero_dashboard_1795411956997.webp'
+        image: '/src/assets/images/website-maintenance-hero-dashboard.webp'
       }
     ]
   },
@@ -816,7 +816,7 @@ export const SERVICE_MENU_TREE: ServiceMenuCategory[] = [
     title: 'Industries We Serve',
     shortLabel: 'Industries',
     description: 'Industries we service Gold Coast-wide: tradies, clinics, real estate, retail, tourism and more. Websites, SEO and AI built for your sector. Get a quote.',
-    image: '/src/assets/images/industries_gc_hero_1795521629835.webp',
+    image: '/src/assets/images/industries-we-service-gc-hero.webp',
     subServices: [
       {
         slug: 'industries-cleaning',
@@ -837,7 +837,7 @@ export const SERVICE_MENU_TREE: ServiceMenuCategory[] = [
           'Service & Suburb SEO Foundations',
           'Quote Forms, Google Business Profile & AI Search Setup'
         ],
-        image: '/src/assets/images/cleaning_web_hero_1795437549770.webp'
+        image: '/src/assets/images/cleaning-industry-website-design-web-hero.webp'
       },
       {
         slug: 'industries-construction',
@@ -858,7 +858,7 @@ export const SERVICE_MENU_TREE: ServiceMenuCategory[] = [
           'Project Showcase Galleries & Quote Request Forms',
           'Local SEO & Mobile Performance Foundations'
         ],
-        image: '/src/assets/images/construction_web_hero_1795507641424.webp'
+        image: '/src/assets/images/construction-industry-website-design-web-hero.webp'
       },
       {
         slug: 'industries-fitness',
@@ -879,7 +879,7 @@ export const SERVICE_MENU_TREE: ServiceMenuCategory[] = [
           'Booking & Membership Enquiry Pathways',
           'Local Gold Coast SEO & Google Business Profile Alignment'
         ],
-        image: '/src/assets/images/fitness_web_hero_1795513925038.webp'
+        image: '/src/assets/images/fitness-industry-website-design-web-hero.webp'
       },
       {
         slug: 'industries-healthcare',
@@ -900,7 +900,7 @@ export const SERVICE_MENU_TREE: ServiceMenuCategory[] = [
           'Online Appointment Portal & Form Integration',
           'Accessible UI, Local SEO & Structured Practice Data'
         ],
-        image: '/src/assets/images/healthcare_web_hero_1795520956774.webp'
+        image: '/src/assets/images/healthcare-industry-website-design-web-hero.webp'
       },
       {
         slug: 'industries-real-estate',
@@ -921,7 +921,7 @@ export const SERVICE_MENU_TREE: ServiceMenuCategory[] = [
           'Appraisal Capture Forms & CRM Listing Integration',
           'Suburb SEO Architecture & Mobile Usability'
         ],
-        image: '/src/assets/images/realestate_web_hero_1795583244658.webp'
+        image: '/src/assets/images/real-estate-industry-website-design-web-hero.webp'
       },
       {
         slug: 'industries-removalist',
@@ -942,7 +942,7 @@ export const SERVICE_MENU_TREE: ServiceMenuCategory[] = [
           'Multi-Step Quote Forms & Service Area Pages',
           'Local SEO & AI Search Foundations'
         ],
-        image: '/src/assets/images/removalist_web_hero_clean_1795585363949.webp'
+        image: '/src/assets/images/removalist-industry-website-design-web-hero-clean.webp'
       },
       {
         slug: 'industries-restaurant',
@@ -963,7 +963,7 @@ export const SERVICE_MENU_TREE: ServiceMenuCategory[] = [
           'Menu Showcase, Table Booking & Function Enquiry Setup',
           'Local Hospitality SEO & Mobile Speed Tuning'
         ],
-        image: '/src/assets/images/restaurant_web_hero_3d_1795586458895.webp'
+        image: '/src/assets/images/restaurant-industry-website-design-web-hero-3d.webp'
       },
       {
         slug: 'industries-retail',
@@ -984,7 +984,7 @@ export const SERVICE_MENU_TREE: ServiceMenuCategory[] = [
           'Product Catalogue, Shipping & Payment Gateway Setup',
           'E-commerce SEO & Omnichannel Integrations'
         ],
-        image: '/src/assets/images/retail_web_hero_3d_1795588399135.webp'
+        image: '/src/assets/images/retail-industry-website-design-web-hero-3d.webp'
       },
       {
         slug: 'industries-tourism',
@@ -1005,7 +1005,7 @@ export const SERVICE_MENU_TREE: ServiceMenuCategory[] = [
           'Direct Booking & Itinerary Enquiry Integrations',
           'Travel SEO, AI Search & Mobile Optimisation'
         ],
-        image: '/src/assets/images/tourism_web_hero_3d_1795593966446.webp'
+        image: '/src/assets/images/tourism-industry-website-design-web-hero-3d.webp'
       },
       {
         slug: 'industries-tradies',
@@ -1026,7 +1026,7 @@ export const SERVICE_MENU_TREE: ServiceMenuCategory[] = [
           'Individual Trade Service Pages & Quote Forms',
           'Gold Coast Local SEO & Speed Optimisation'
         ],
-        image: '/src/assets/images/tradies_web_hero_3d_1795594761139.webp'
+        image: '/src/assets/images/tradies-industry-website-design-web-hero-3d.webp'
       }
     ]
   }

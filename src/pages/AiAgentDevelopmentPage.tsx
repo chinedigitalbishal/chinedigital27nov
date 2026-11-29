@@ -24,11 +24,11 @@ import {
   Wrench,
 } from 'lucide-react';
 import { PageRoute } from '../types';
-import agentHeroImg from '../assets/images/ai_agent_hero_command_1795172877160.webp';
-import gcOperationsImg from '../assets/images/ai_agent_gc_operations_1795172882938.webp';
-import securitySystemsImg from '../assets/images/ai_agent_security_systems_1795172879247.webp';
-import techBackdropImg from '../assets/images/wdv_tech_backdrop_1795169813345.webp';
-import goldCoastBgImg from '../assets/images/sb_goldcoast_studio_bg_1795092015111.webp';
+import agentHeroImg from '../assets/images/ai-agent-development-hero-command.webp';
+import gcOperationsImg from '../assets/images/ai-agent-development-gc-operations.webp';
+import securitySystemsImg from '../assets/images/ai-agent-development-security-systems.webp';
+import techBackdropImg from '../assets/images/website-development-tech-backdrop.webp';
+import goldCoastBgImg from '../assets/images/small-business-website-design-goldcoast-studio-bg.webp';
 
 interface AiAgentDevelopmentPageProps {
   onNavigate: (route: PageRoute) => void;

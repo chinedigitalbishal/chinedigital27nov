@@ -21,10 +21,10 @@ import {
 import { BRAND_INFO } from '../data/chineContent';
 import { getServiceCategoryBySlug } from '../data/servicesCatalog';
 import { PageRoute } from '../types';
-import googleAdsHeroImg from '../assets/images/google_ads_ppc_hero_1794638109979.webp';
-import googleAdsAiMaxImg from '../assets/images/google_ads_ai_max_1794638110826.webp';
-import googleAdsLocalImg from '../assets/images/google_ads_local_reach_1794638110207.webp';
-import serviceDigitalMarketingImg from '../assets/images/service_digital_marketing_1794386953283.webp';
+import googleAdsHeroImg from '../assets/images/google-ads-ppc-hero.webp';
+import googleAdsAiMaxImg from '../assets/images/google-ads-ai-max.webp';
+import googleAdsLocalImg from '../assets/images/google-ads-local-reach.webp';
+import serviceDigitalMarketingImg from '../assets/images/digital-marketing-hero.webp';
 
 interface GoogleAdsPageProps {
   onNavigate: (route: PageRoute) => void;

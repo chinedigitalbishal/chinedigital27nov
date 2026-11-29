@@ -25,10 +25,10 @@ import {
   Workflow,
 } from 'lucide-react';
 import { PageRoute } from '../types';
-import realEstateHeroImg from '../assets/images/realestate_web_hero_1795583244658.webp';
-import realEstateCoastalImg from '../assets/images/realestate_coastal_home_1795583244806.webp';
-import realEstateBackdropImg from '../assets/images/realestate_seo_backdrop_1795583246797.webp';
-import realEstateAgentImg from '../assets/images/realestate_agent_studio_1795583246463.webp';
+import realEstateHeroImg from '../assets/images/real-estate-industry-website-design-web-hero.webp';
+import realEstateCoastalImg from '../assets/images/real-estate-industry-website-design-coastal-home.webp';
+import realEstateBackdropImg from '../assets/images/real-estate-industry-website-design-seo-backdrop.webp';
+import realEstateAgentImg from '../assets/images/real-estate-industry-website-design-agent-studio.webp';
 
 interface RealEstateIndustryWebsiteDesignPageProps {
   onNavigate: (route: PageRoute) => void;

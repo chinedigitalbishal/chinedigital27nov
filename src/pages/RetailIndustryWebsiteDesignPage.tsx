@@ -35,12 +35,12 @@ import {
   Wrench,
 } from 'lucide-react';
 import { PageRoute } from '../types';
-import retailHero3dImg from '../assets/images/retail_web_hero_3d_1795588399135.webp';
-import retailBoutiqueImg from '../assets/images/retail_boutique_goldcoast_1795588400269.webp';
-import retailEcommerce3dImg from '../assets/images/retail_3d_ecommerce_suite_1795588401894.webp';
-import retailSeoGrowth3dImg from '../assets/images/retail_3d_seo_growth_hub_1795588402894.webp';
-import retailPrismBackdropImg from '../assets/images/retail_premium_bg_prism_1795588402327.webp';
-import ecommerceMetaverseBackdropImg from '../assets/images/futuristic_ecommerce_metaverse_1794400722619.webp';
+import retailHero3dImg from '../assets/images/retail-industry-website-design-web-hero-3d.webp';
+import retailBoutiqueImg from '../assets/images/retail-industry-website-design-boutique-goldcoast.webp';
+import retailEcommerce3dImg from '../assets/images/retail-industry-website-design-3d-ecommerce-suite.webp';
+import retailSeoGrowth3dImg from '../assets/images/retail-industry-website-design-3d-seo-growth-hub.webp';
+import retailPrismBackdropImg from '../assets/images/retail-industry-website-design-premium-bg-prism.webp';
+import ecommerceMetaverseBackdropImg from '../assets/images/services-ecommerce-metaverse.webp';
 
 interface RetailIndustryWebsiteDesignPageProps {
   onNavigate: (route: PageRoute) => void;

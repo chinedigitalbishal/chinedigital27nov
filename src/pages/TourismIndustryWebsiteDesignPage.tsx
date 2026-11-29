@@ -34,12 +34,12 @@ import {
   Wrench,
 } from 'lucide-react';
 import { PageRoute } from '../types';
-import tourismHero3dImg from '../assets/images/tourism_web_hero_3d_1795593966446.webp';
-import tourismCoastlineImg from '../assets/images/tourism_goldcoast_coastline_1795593966385.webp';
-import tourismBooking3dImg from '../assets/images/tourism_3d_booking_suite_1795593966140.webp';
-import tourismSeoAi3dImg from '../assets/images/tourism_3d_seo_ai_hub_1795593966448.webp';
-import tourismHorizonBackdropImg from '../assets/images/tourism_premium_bg_horizon_1795594055813.webp';
-import aiCommandBackdropImg from '../assets/images/futuristic_ai_command_center_1794400719976.webp';
+import tourismHero3dImg from '../assets/images/tourism-industry-website-design-web-hero-3d.webp';
+import tourismCoastlineImg from '../assets/images/tourism-industry-website-design-goldcoast-coastline.webp';
+import tourismBooking3dImg from '../assets/images/tourism-industry-website-design-3d-booking-suite.webp';
+import tourismSeoAi3dImg from '../assets/images/tourism-industry-website-design-3d-seo-ai-hub.webp';
+import tourismHorizonBackdropImg from '../assets/images/tourism-industry-website-design-premium-bg-horizon.webp';
+import aiCommandBackdropImg from '../assets/images/services-ai-command-center.webp';
 
 interface TourismIndustryWebsiteDesignPageProps {
   onNavigate: (route: PageRoute) => void;

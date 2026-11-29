@@ -20,11 +20,11 @@ import {
 import { BRAND_INFO } from '../data/chineContent';
 import { getServiceCategoryBySlug } from '../data/servicesCatalog';
 import { PageRoute } from '../types';
-import ecommerceFunnelImg from '../assets/images/ecommerce_seo_funnel_1794572698153.webp';
-import ecommercePlatformsImg from '../assets/images/ecommerce_platforms_hub_1794572698343.webp';
-import ecommerceAiDiscoveryImg from '../assets/images/ecommerce_ai_discovery_1794572698311.webp';
-import serviceEcommercePlatformImg from '../assets/images/service_ecommerce_platform_1794386953896.webp';
-import ecommerceMetaverseHeroImg from '../assets/images/futuristic_ecommerce_metaverse_1794400722619.webp';
+import ecommerceFunnelImg from '../assets/images/ecommerce-seo-funnel.webp';
+import ecommercePlatformsImg from '../assets/images/ecommerce-seo-platforms-hub.webp';
+import ecommerceAiDiscoveryImg from '../assets/images/ecommerce-seo-ai-discovery.webp';
+import serviceEcommercePlatformImg from '../assets/images/ecommerce-seo-platform.webp';
+import ecommerceMetaverseHeroImg from '../assets/images/services-ecommerce-metaverse.webp';
 
 interface EcommerceSeoPageProps {
   onNavigate: (route: PageRoute) => void;

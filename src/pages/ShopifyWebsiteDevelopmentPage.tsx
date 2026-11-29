@@ -26,18 +26,18 @@ import { BRAND_INFO } from '../data/chineContent';
 import { PageRoute } from '../types';
 
 // High-resolution relatable images for Shopify and e-commerce engineering
-import retailHeroImg from '../assets/images/retail_3d_ecommerce_suite_1795588401894.webp';
-import retailBoutiqueImg from '../assets/images/retail_boutique_goldcoast_1795588400269.webp';
-import ecommercePlatformsImg from '../assets/images/ecommerce_platforms_hub_1794572698343.webp';
-import uiuxDesignHeroImg from '../assets/images/uiux_design_hero_1795092863823.webp';
-import retailProductVisualImg from '../assets/images/retail_web_hero_3d_1795588399135.webp';
-import paymentsIntegrationsImg from '../assets/images/wdr_ecommerce_integrations_1795170927056.webp';
-import redesignVisualImg from '../assets/images/wdr_redesign_hero_1795170928704.webp';
-import migrationCodeImg from '../assets/images/custom_ecom_code_craft_1794658363944.webp';
-import apiWorkflowImg from '../assets/images/api_integration_workflow_sync_1794897584336.webp';
-import ecommerceAiDiscoveryImg from '../assets/images/ecommerce_ai_discovery_1794572698311.webp';
-import mobileSpeedImg from '../assets/images/wsp_diagnostics_mobile_1795171819205.webp';
-import agencyHqImg from '../assets/images/about_goldcoast_agency_hq_1795606343771.webp';
+import retailHeroImg from '../assets/images/retail-industry-website-design-3d-ecommerce-suite.webp';
+import retailBoutiqueImg from '../assets/images/retail-industry-website-design-boutique-goldcoast.webp';
+import ecommercePlatformsImg from '../assets/images/ecommerce-seo-platforms-hub.webp';
+import uiuxDesignHeroImg from '../assets/images/ui-ux-design-hero.webp';
+import retailProductVisualImg from '../assets/images/retail-industry-website-design-web-hero-3d.webp';
+import paymentsIntegrationsImg from '../assets/images/website-redesign-ecommerce-integrations.webp';
+import redesignVisualImg from '../assets/images/website-redesign-hero.webp';
+import migrationCodeImg from '../assets/images/custom-ecommerce-development-code-craft.webp';
+import apiWorkflowImg from '../assets/images/api-integration-workflow-sync.webp';
+import ecommerceAiDiscoveryImg from '../assets/images/ecommerce-seo-ai-discovery.webp';
+import mobileSpeedImg from '../assets/images/website-speed-optimisation-diagnostics-mobile.webp';
+import agencyHqImg from '../assets/images/about-goldcoast-agency-hq.webp';
 
 interface ShopifyWebsiteDevelopmentPageProps {
   onNavigate: (route: PageRoute) => void;

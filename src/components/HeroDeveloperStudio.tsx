@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, BarChart3, Code2, Palette, TrendingUp } from 'lucide-react';
 import { PageRoute } from '../types';
-import developerCutoutPng from '../assets/images/hero_dev_macbook_cutout.webp';
+import developerCutoutPng from '../assets/images/home-dev-macbook-cutout.webp';
 
 interface HeroDeveloperStudioProps {
   onNavigate: (route: PageRoute) => void;

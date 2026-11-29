@@ -27,10 +27,10 @@ import {
   Wrench,
 } from 'lucide-react';
 import { PageRoute } from '../types';
-import constructionHeroImg from '../assets/images/construction_web_hero_1795507641424.webp';
-import constructionArchImg from '../assets/images/construction_arch_build_1795507644084.webp';
-import constructionBlueprintImg from '../assets/images/construction_seo_blueprint_1795507643468.webp';
-import constructionStudioImg from '../assets/images/construction_builder_studio_1795507669372.webp';
+import constructionHeroImg from '../assets/images/construction-industry-website-design-web-hero.webp';
+import constructionArchImg from '../assets/images/construction-industry-website-design-arch-build.webp';
+import constructionBlueprintImg from '../assets/images/construction-industry-website-design-seo-blueprint.webp';
+import constructionStudioImg from '../assets/images/construction-industry-website-design-builder-studio.webp';
 
 interface ConstructionIndustryWebsiteDesignPageProps {
   onNavigate: (route: PageRoute) => void;

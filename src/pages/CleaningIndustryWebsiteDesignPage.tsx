@@ -28,11 +28,11 @@ import {
   Workflow,
 } from 'lucide-react';
 import { PageRoute } from '../types';
-import cleaningHeroImg from '../assets/images/cleaning_web_hero_1795437549770.webp';
-import cleaningBackdropImg from '../assets/images/cleaning_seo_ai_backdrop_1795437550552.webp';
-import cleaningStudioImg from '../assets/images/cleaning_business_studio_1795437550365.webp';
-import cleaningInteriorImg from '../assets/images/cleaning_commercial_interior_1795437585546.webp';
-import goldCoastBgImg from '../assets/images/sb_goldcoast_studio_bg_1795092015111.webp';
+import cleaningHeroImg from '../assets/images/cleaning-industry-website-design-web-hero.webp';
+import cleaningBackdropImg from '../assets/images/cleaning-industry-website-design-seo-ai-backdrop.webp';
+import cleaningStudioImg from '../assets/images/cleaning-industry-website-design-business-studio.webp';
+import cleaningInteriorImg from '../assets/images/cleaning-industry-website-design-commercial-interior.webp';
+import goldCoastBgImg from '../assets/images/small-business-website-design-goldcoast-studio-bg.webp';
 
 interface CleaningIndustryWebsiteDesignPageProps {
   onNavigate: (route: PageRoute) => void;

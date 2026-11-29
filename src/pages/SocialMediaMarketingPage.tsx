@@ -22,9 +22,9 @@ import {
 import { BRAND_INFO } from '../data/chineContent';
 import { getServiceCategoryBySlug } from '../data/servicesCatalog';
 import { PageRoute } from '../types';
-import socialHeroStudioPhoto from '../assets/images/social_media_hero_studio_1794656552146.webp';
-import socialContentProdPhoto from '../assets/images/social_media_content_production_1794656553361.webp';
-import socialWebsiteConvPhoto from '../assets/images/social_media_website_conversion_1794656552603.webp';
+import socialHeroStudioPhoto from '../assets/images/social-media-marketing-hero-studio.webp';
+import socialContentProdPhoto from '../assets/images/social-media-marketing-content-production.webp';
+import socialWebsiteConvPhoto from '../assets/images/social-media-marketing-website-conversion.webp';
 
 interface SocialMediaMarketingPageProps {
   onNavigate: (route: PageRoute) => void;

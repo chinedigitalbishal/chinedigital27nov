@@ -30,12 +30,12 @@ import {
   Zap,
 } from 'lucide-react';
 import { PageRoute } from '../types';
-import tradiesHero3dImg from '../assets/images/tradies_web_hero_3d_1795594761139.webp';
-import tradiesCraftImg from '../assets/images/tradies_goldcoast_craft_1795594801103.webp';
-import tradiesSuite3dImg from '../assets/images/tradies_3d_trades_suite_1795594769971.webp';
-import tradiesSeo3dImg from '../assets/images/tradies_3d_local_seo_hub_1795594765197.webp';
-import tradiesBlueprintBackdropImg from '../assets/images/tradies_premium_bg_blueprint_1795594770017.webp';
-import aiCommandBackdropImg from '../assets/images/futuristic_ai_command_center_1794400719976.webp';
+import tradiesHero3dImg from '../assets/images/tradies-industry-website-design-web-hero-3d.webp';
+import tradiesCraftImg from '../assets/images/tradies-industry-website-design-goldcoast-craft.webp';
+import tradiesSuite3dImg from '../assets/images/tradies-industry-website-design-3d-trades-suite.webp';
+import tradiesSeo3dImg from '../assets/images/tradies-industry-website-design-3d-local-seo-hub.webp';
+import tradiesBlueprintBackdropImg from '../assets/images/tradies-industry-website-design-premium-bg-blueprint.webp';
+import aiCommandBackdropImg from '../assets/images/services-ai-command-center.webp';
 
 interface TradiesIndustryWebsiteDesignPageProps {
   onNavigate: (route: PageRoute) => void;

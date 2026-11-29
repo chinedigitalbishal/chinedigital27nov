@@ -10,7 +10,7 @@ import {
   TrendingUp,
 } from 'lucide-react';
 import { PageRoute } from '../types';
-import colorfulCreativeArt from '../assets/images/hero_colorful_creative_art_clean_1795691362201.webp';
+import colorfulCreativeArt from '../assets/images/home-colorful-creative-art-clean.webp';
 
 interface TypingPhrase {
   mode: 'CODE' | 'DESIGN' | 'MARKETING';

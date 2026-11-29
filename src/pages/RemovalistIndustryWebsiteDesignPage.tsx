@@ -25,10 +25,10 @@ import {
   Workflow,
 } from 'lucide-react';
 import { PageRoute } from '../types';
-import removalistHeroImg from '../assets/images/removalist_web_hero_clean_1795585363949.webp';
-import removalistCrewImg from '../assets/images/removalist_goldcoast_crew_1795585331592.webp';
-import removalistBackdropImg from '../assets/images/removalist_seo_backdrop_1795585332240.webp';
-import removalistPackingImg from '../assets/images/removalist_packing_service_1795585334858.webp';
+import removalistHeroImg from '../assets/images/removalist-industry-website-design-web-hero-clean.webp';
+import removalistCrewImg from '../assets/images/removalist-industry-website-design-goldcoast-crew.webp';
+import removalistBackdropImg from '../assets/images/removalist-industry-website-design-seo-backdrop.webp';
+import removalistPackingImg from '../assets/images/removalist-industry-website-design-packing-service.webp';
 
 interface RemovalistIndustryWebsiteDesignPageProps {
   onNavigate: (route: PageRoute) => void;

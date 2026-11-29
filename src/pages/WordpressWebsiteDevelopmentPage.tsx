@@ -16,11 +16,11 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { PageRoute } from '../types';
-import wpHeroImg from '../assets/images/wp_custom_hero_1795172354382.webp';
-import wpSeoStudioImg from '../assets/images/wp_seo_cms_studio_1795172356819.webp';
-import wpWooCommerceImg from '../assets/images/wp_woocommerce_dashboard_1795172355532.webp';
-import techBackdropImg from '../assets/images/wdv_tech_backdrop_1795169813345.webp';
-import goldCoastBgImg from '../assets/images/sb_goldcoast_studio_bg_1795092015111.webp';
+import wpHeroImg from '../assets/images/wordpress-website-development-custom-hero.webp';
+import wpSeoStudioImg from '../assets/images/wordpress-website-development-seo-cms-studio.webp';
+import wpWooCommerceImg from '../assets/images/wordpress-website-development-woocommerce-dashboard.webp';
+import techBackdropImg from '../assets/images/website-development-tech-backdrop.webp';
+import goldCoastBgImg from '../assets/images/small-business-website-design-goldcoast-studio-bg.webp';
 
 interface WordpressWebsiteDevelopmentPageProps {
   onNavigate: (route: PageRoute) => void;

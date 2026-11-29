@@ -36,10 +36,10 @@ import {
   Wrench,
 } from 'lucide-react';
 import { PageRoute } from '../types';
-import heroShowcaseImg from '../assets/images/sb_webdesign_hero_1795092099857.webp';
-import goldCoastBgImg from '../assets/images/sb_goldcoast_studio_bg_1795092015111.webp';
-import localBusinessUxImg from '../assets/images/sb_local_business_ux_1795091999364.webp';
-import aiSearchBgImg from '../assets/images/sb_ai_search_bg_1795091993695.webp';
+import heroShowcaseImg from '../assets/images/small-business-website-design-hero.webp';
+import goldCoastBgImg from '../assets/images/small-business-website-design-goldcoast-studio-bg.webp';
+import localBusinessUxImg from '../assets/images/small-business-website-design-local-business-ux.webp';
+import aiSearchBgImg from '../assets/images/small-business-website-design-ai-search-bg.webp';
 
 interface SmallBusinessWebsiteDesignPageProps {
   onNavigate: (route: PageRoute) => void;

@@ -37,10 +37,10 @@ import {
 } from 'lucide-react';
 import { getServiceCategoryBySlug } from '../data/servicesCatalog';
 import { PageRoute } from '../types';
-import webAppHeroPhoto from '../assets/images/webapp_nexus_hero_1795084248148.webp';
-import webAppTechPhoto from '../assets/images/webapp_nexus_architecture_1795084237273.webp';
-import webAppSecurityPhoto from '../assets/images/webapp_nexus_security_1795084235128.webp';
-import webAppGoldCoastPhoto from '../assets/images/api_integration_hero_systems_1794897582496.webp';
+import webAppHeroPhoto from '../assets/images/web-application-development-nexus-hero.webp';
+import webAppTechPhoto from '../assets/images/web-application-development-nexus-architecture.webp';
+import webAppSecurityPhoto from '../assets/images/web-application-development-nexus-security.webp';
+import webAppGoldCoastPhoto from '../assets/images/api-integration-hero-systems.webp';
 
 interface WebApplicationDevelopmentPageProps {
   onNavigate: (route: PageRoute) => void;

@@ -23,10 +23,10 @@ import {
   UtensilsCrossed,
 } from 'lucide-react';
 import { PageRoute } from '../types';
-import industriesHeroImg from '../assets/images/industries_gc_hero_1795521629835.webp';
-import industriesSkylineImg from '../assets/images/industries_gc_skyline_1795521676383.webp';
-import industriesBackdropImg from '../assets/images/healthcare_seo_backdrop_1795520984400.webp';
-import industriesTeamImg from '../assets/images/industries_agency_team_1795521631772.webp';
+import industriesHeroImg from '../assets/images/industries-we-service-gc-hero.webp';
+import industriesSkylineImg from '../assets/images/industries-we-service-gc-skyline.webp';
+import industriesBackdropImg from '../assets/images/healthcare-industry-website-design-seo-backdrop.webp';
+import industriesTeamImg from '../assets/images/industries-we-service-agency-team.webp';
 
 interface IndustriesWeServicePageProps {
   onNavigate: (route: PageRoute) => void;

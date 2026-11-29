@@ -11,11 +11,11 @@ import {
   Plus,
 } from 'lucide-react';
 import { PageRoute } from '../types';
-import caseGoldCoastSmarthomeImg from '../assets/images/case_goldcoastsmarthome.webp';
-import casePacePaintingImg from '../assets/images/case_pacepainting.webp';
-import caseClaassenMechanicalImg from '../assets/images/case_claassenmechanical.webp';
-import portfolioClPoolsImg from '../assets/images/portfolio_clpools.webp';
-import portfolioDougsFencingImg from '../assets/images/portfolio_dougsfencing.webp';
+import caseGoldCoastSmarthomeImg from '../assets/images/case-studies-goldcoastsmarthome.webp';
+import casePacePaintingImg from '../assets/images/case-studies-pacepainting.webp';
+import caseClaassenMechanicalImg from '../assets/images/case-studies-claassenmechanical.webp';
+import portfolioClPoolsImg from '../assets/images/chine-digital-portfolio-clpools.webp';
+import portfolioDougsFencingImg from '../assets/images/chine-digital-portfolio-dougsfencing.webp';
 
 interface CaseStudiesPageProps {
   onNavigate: (route: PageRoute) => void;
