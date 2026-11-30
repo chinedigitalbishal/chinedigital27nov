@@ -2,6 +2,7 @@ import dotenv from 'dotenv';
 import express from 'express';
 import path from 'node:path';
 import { createPayPalRouter } from './server/paypalRouter.ts';
+import { createMailRouter } from './server/mailRouter.ts';
 
 dotenv.config({ override: false });
 
@@ -11,8 +12,9 @@ const distDir = path.resolve(import.meta.dirname, 'dist');
 
 app.set('trust proxy', 1);
 
-// Mount secure server-side PayPal Checkout API endpoints
+// Mount secure server-side PayPal Checkout and Mail API endpoints
 app.use('/api/paypal', createPayPalRouter());
+app.use('/api/mail', createMailRouter());
 
 // Serve built production frontend assets cleanly
 app.use(

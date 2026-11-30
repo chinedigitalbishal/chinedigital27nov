@@ -31,7 +31,7 @@
     background-color: #060A17;
     color: #FFFFFF;
     position: relative;
-    overflow-x: hidden !important;
+    overflow-x: clip !important;
     width: 100%;
     transition: background-color 0.3s ease, color 0.3s ease;
   }
@@ -39,12 +39,12 @@
   #page,
   #inner-body,
   #content {
-    overflow-x: hidden !important;
+    overflow-x: clip !important;
     max-width: 100%;
   }
 
   #root {
-    overflow-x: hidden !important;
+    overflow-x: clip !important;
     width: 100%;
     max-width: 100%;
   }
@@ -62,14 +62,14 @@
 
 html,
 body {
-  overflow-x: hidden !important;
+  overflow-x: clip !important;
   width: 100%;
 }
 
 #page,
 #inner-body,
 #content {
-  overflow-x: hidden !important;
+  overflow-x: clip !important;
   max-width: 100%;
 }
 
@@ -979,6 +979,25 @@ body.light-theme main .sb-photo-band .bg-\[\#0D1424\] {
   animation: chineHeroReveal 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
+@keyframes chineParticleDrift {
+  0%,
+  100% {
+    opacity: 0.28;
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    opacity: 0.85;
+    transform: translate3d(4px, -14px, 0);
+  }
+}
+
+.chine-particle-drift {
+  animation-name: chineParticleDrift;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+
 .chine-hero-title-gradient {
   background: linear-gradient(95deg, #18d5ff 0%, #238bff 48%, #a855f7 100%);
   -webkit-background-clip: text;
@@ -1000,7 +1019,8 @@ body.light-theme main .sb-photo-band .bg-\[\#0D1424\] {
   .chine-panel-drift,
   .chine-arc-glow,
   .chine-bar-pulse,
-  .chine-hero-reveal {
+  .chine-hero-reveal,
+  .chine-particle-drift {
     animation: none !important;
   }
 }

@@ -33,17 +33,20 @@ import { HeroTechBackdrop } from '../components/HeroTechBackdrop';
 import { HeroTechShowcase } from '../components/HeroTechShowcase';
 import { Spatial3DStage } from '../components/Spatial3DStage';
 import { WebPlatformsMarquee } from '../components/WebPlatformsMarquee';
+import { sendEnquiryMail } from '../services/mailClient';
 
-const Solutions3DViewport = React.lazy(() =>
+const loadSolutions3DViewport = () =>
   import('../components/Solutions3DViewport').then((m) => ({
     default: m.Solutions3DViewport,
-  }))
-);
+  }));
+
+const Solutions3DViewport = React.lazy(loadSolutions3DViewport);
 
 interface HomePageProps {
   onNavigate: (route: PageRoute) => void;
   onSelectProject: (project: PortfolioProject) => void;
   onOpenEstimator: () => void;
+  heroRightSlot?: React.ReactNode;
 }
 
 interface SolutionTabSpec {
@@ -215,6 +218,7 @@ export const HomePage: React.FC<HomePageProps> = ({
   onNavigate,
   onSelectProject,
   onOpenEstimator,
+  heroRightSlot,
 }) => {
   const [activeSolutionTab, setActiveSolutionTab] =
     useState<SolutionTabSpec['id']>('web');
@@ -227,6 +231,20 @@ export const HomePage: React.FC<HomePageProps> = ({
 
   useEffect(() => {
     if (shouldLoad3DStack) return;
+
+    // Quietly prefetch the 3D chunk after initial hero paint so scroll-in is instant
+    const w = window as Window & {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+    let idleId: number | undefined;
+    let idleTimer: number | undefined;
+    if (typeof w.requestIdleCallback === 'function') {
+      idleId = w.requestIdleCallback(() => void loadSolutions3DViewport(), { timeout: 1400 });
+    } else {
+      idleTimer = window.setTimeout(() => void loadSolutions3DViewport(), 900);
+    }
+
     const el = solutionsViewportAnchorRef.current;
     if (!el || typeof IntersectionObserver === 'undefined') {
       setShouldLoad3DStack(true);
@@ -239,10 +257,16 @@ export const HomePage: React.FC<HomePageProps> = ({
           observer.disconnect();
         }
       },
-      { rootMargin: '120px 0px' }
+      { rootMargin: '700px 0px' }
     );
     observer.observe(el);
-    return () => observer.disconnect();
+    return () => {
+      if (idleId !== undefined && typeof w.cancelIdleCallback === 'function') {
+        w.cancelIdleCallback(idleId);
+      }
+      if (idleTimer !== undefined) window.clearTimeout(idleTimer);
+      observer.disconnect();
+    };
   }, [shouldLoad3DStack]);
 
   // Quick Consultation Form State
@@ -252,6 +276,8 @@ export const HomePage: React.FC<HomePageProps> = ({
   const [leadService, setLeadService] = useState('Website Design & Development');
   const [leadNotes, setLeadNotes] = useState('');
   const [leadSubmitted, setLeadSubmitted] = useState(false);
+  const [leadSubmitting, setLeadSubmitting] = useState(false);
+  const [leadError, setLeadError] = useState<string | null>(null);
 
   const currentSolution =
     SOLUTION_TABS.find((t) => t.id === activeSolutionTab) || SOLUTION_TABS[0];
@@ -264,14 +290,36 @@ export const HomePage: React.FC<HomePageProps> = ({
     return list.slice(0, 6);
   }, [portfolioFilter]);
 
-  const handleQuickSubmit = (e: React.FormEvent) => {
+  const handleQuickSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!leadName.trim() || !leadEmail.trim()) return;
-    setLeadSubmitted(true);
+    if (!leadName.trim() || !leadEmail.trim() || !leadPhone.trim() || !leadNotes.trim() || leadSubmitting) {
+      return;
+    }
+    setLeadError(null);
+    setLeadSubmitting(true);
+    try {
+      await sendEnquiryMail({
+        name: leadName,
+        email: leadEmail,
+        phone: leadPhone,
+        service: leadService,
+        message: leadNotes,
+        source: 'home-quick-brief',
+      });
+      setLeadSubmitted(true);
+    } catch (err) {
+      setLeadError(
+        err instanceof Error
+          ? err.message
+          : 'Unable to send your consultation request right now. Please try again.'
+      );
+    } finally {
+      setLeadSubmitting(false);
+    }
   };
 
   return (
-    <div className="bg-[#070B14] text-white overflow-x-hidden w-full max-w-full">
+    <div className="bg-[#070B14] text-white overflow-x-clip w-full max-w-full">
       {/* =====================================================================
           1. FUTURISTIC 3D DEVELOPER STUDIO HERO SECTION
              (Upward-Scrolling Live Code Backdrop + Developer at Laptop +
@@ -400,9 +448,9 @@ export const HomePage: React.FC<HomePageProps> = ({
               </div>
             </div>
 
-            {/* RIGHT SIDE — Realistic Developer at Laptop + Floating 3D Original-Colour Tech Logos + Glass Studio Panels */}
+            {/* RIGHT SIDE — Hero Visual Stage */}
             <div className="lg:col-span-7">
-              <HeroDeveloperStudio onNavigate={onNavigate} />
+              {heroRightSlot ?? <HeroDeveloperStudio onNavigate={onNavigate} />}
             </div>
           </div>
         </div>
@@ -1076,6 +1124,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                     type="button"
                     onClick={() => {
                       setLeadSubmitted(false);
+                      setLeadError(null);
                       setLeadName('');
                       setLeadEmail('');
                       setLeadPhone('');
@@ -1190,11 +1239,21 @@ export const HomePage: React.FC<HomePageProps> = ({
                     />
                   </div>
 
+                  {leadError && (
+                    <div
+                      role="alert"
+                      className="rounded-xl border border-red-500/40 bg-red-500/10 px-4 py-3 text-xs sm:text-sm text-red-200"
+                    >
+                      {leadError}
+                    </div>
+                  )}
+
                   <button
                     type="submit"
-                    className="chine-btn-primary w-full py-3.5 rounded-xl text-sm font-semibold inline-flex items-center justify-center gap-2 cursor-pointer"
+                    disabled={leadSubmitting}
+                    className="chine-btn-primary w-full py-3.5 rounded-xl text-sm font-semibold inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
                   >
-                    <span>Request Free Consultation</span>
+                    <span>{leadSubmitting ? 'Sending Request...' : 'Request Free Consultation'}</span>
                     <Send className="w-4 h-4" />
                   </button>
                 </form>

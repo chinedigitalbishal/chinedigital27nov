@@ -124,7 +124,7 @@ export const LandingPageDesignPage: React.FC<LandingPageDesignPageProps> = ({
   ];
 
   return (
-    <div className="relative z-10 overflow-hidden">
+    <div className="relative z-10 overflow-x-clip">
       {/* =================================================================== */}
       {/* SECTION 01 — CINEMATIC HERO                                         */}
       {/* =================================================================== */}

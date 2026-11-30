@@ -1,7 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
-import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { RectAreaLightUniformsLib } from 'three/addons/lights/RectAreaLightUniformsLib.js';
 import { Pause, Play, RotateCcw } from 'lucide-react';
 import fallbackCoreImg from '../assets/images/home-ai-automation-core.webp';
 
@@ -93,18 +91,14 @@ const _dummy = new THREE.Object3D();
 const _raycaster = new THREE.Raycaster();
 const _pointerNdc = new THREE.Vector2();
 
-function detectSoftwareGl(): boolean {
+function isSoftwareRendererContext(gl: WebGLRenderingContext | WebGL2RenderingContext): boolean {
   try {
-    const canvas = document.createElement('canvas');
-    const gl = canvas.getContext('webgl2') || canvas.getContext('webgl');
-    if (!gl) return true;
     const ext = gl.getExtension('WEBGL_debug_renderer_info');
     const param = ext ? ext.UNMASKED_RENDERER_WEBGL : gl.RENDERER;
     const gpu = String(gl.getParameter(param) || '');
-    gl.getExtension('WEBGL_lose_context')?.loseContext();
     return /SwiftShader|llvmpipe|softpipe|Software|Basic Render/i.test(gpu);
   } catch {
-    return true;
+    return false;
   }
 }
 
@@ -135,7 +129,7 @@ function createChamferedPlateGeometry(
   const g = new THREE.ExtrudeGeometry(s, {
     depth,
     bevelEnabled: true,
-    bevelSegments: 3,
+    bevelSegments: 1,
     steps: 1,
     bevelSize,
     bevelThickness,
@@ -658,11 +652,10 @@ export const Solutions3DViewport: React.FC<Solutions3DViewportProps> = ({
       typeof window !== 'undefined' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    const isSoftwareGl = detectSoftwareGl();
     let renderer: THREE.WebGLRenderer;
     try {
       renderer = new THREE.WebGLRenderer({
-        antialias: !isSoftwareGl,
+        antialias: true,
         alpha: true,
         powerPreference: 'high-performance',
       });
@@ -671,12 +664,14 @@ export const Solutions3DViewport: React.FC<Solutions3DViewportProps> = ({
       return;
     }
 
+    const isSoftwareGl = isSoftwareRendererContext(renderer.getContext());
+
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.18;
-    renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, 1.5));
+    renderer.toneMappingExposure = 1.2;
+    renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, 1.25));
 
-    const maxAnisotropy = Math.min(renderer.capabilities.getMaxAnisotropy() || 4, 8);
+    const maxAnisotropy = Math.min(renderer.capabilities.getMaxAnisotropy() || 2, 4);
 
     const w = container.clientWidth || 620;
     const h = container.clientHeight || 440;
@@ -694,43 +689,25 @@ export const Solutions3DViewport: React.FC<Solutions3DViewportProps> = ({
     camera.position.set(4.65, 3.45, 5.65);
     camera.lookAt(0, 0.08, 0);
 
-    // Studio IBL environment (always enabled on every device)
-    const pmrem = new THREE.PMREMGenerator(renderer);
-    const roomEnv = new RoomEnvironment();
-    const envTarget = pmrem.fromScene(roomEnv, 0.04);
-    scene.environment = envTarget.texture;
-    roomEnv.dispose();
-    pmrem.dispose();
-
-    // Luxury 3-point + studio softbox lighting rig
-    const hemi = new THREE.HemisphereLight(0xa5d8ff, 0x050914, 0.92);
+    // Lightweight multi-point studio lighting rig (avoids heavy PMREM & RectAreaLight shader stalls)
+    const hemi = new THREE.HemisphereLight(0xbbe6ff, 0x060b18, 1.45);
     scene.add(hemi);
 
-    const keyLight = new THREE.DirectionalLight(0xfff4e6, 2.15);
+    const keyLight = new THREE.DirectionalLight(0xfff4e6, 2.55);
     keyLight.position.set(5.5, 8.5, 5.5);
     scene.add(keyLight);
 
-    const rimLight = new THREE.PointLight(0x00d4ff, 7.5, 16, 1.7);
+    const coolFillLight = new THREE.DirectionalLight(0x93c5fd, 1.25);
+    coolFillLight.position.set(-4.8, 3.2, 3.5);
+    scene.add(coolFillLight);
+
+    const rimLight = new THREE.PointLight(0x00d4ff, 8.0, 16, 1.7);
     rimLight.position.set(-3.4, 2.0, -2.8);
     scene.add(rimLight);
 
-    const fillAccentLight = new THREE.PointLight(0x6366f1, 4.2, 15, 1.8);
+    const fillAccentLight = new THREE.PointLight(0x6366f1, 4.8, 15, 1.8);
     fillAccentLight.position.set(3.8, -1.6, -3.4);
     scene.add(fillAccentLight);
-
-    // Architectural studio softboxes (disabled on software WebGL for smooth framerate)
-    if (!isSoftwareGl) {
-      RectAreaLightUniformsLib.init();
-      const topSoftbox = new THREE.RectAreaLight(0xe0f2fe, 2.8, 5.2, 2.8);
-      topSoftbox.position.set(0.6, 5.6, 1.2);
-      topSoftbox.lookAt(0, 0, 0);
-      scene.add(topSoftbox);
-
-      const sideSoftbox = new THREE.RectAreaLight(0x38bdf8, 2.2, 3.2, 4.2);
-      sideSoftbox.position.set(-4.8, 1.4, 2.4);
-      sideSoftbox.lookAt(0, 0.2, 0);
-      scene.add(sideSoftbox);
-    }
 
     // Resource trackers for guaranteed zero-leak cleanup
     const geometries: THREE.BufferGeometry[] = [];
@@ -752,60 +729,52 @@ export const Solutions3DViewport: React.FC<Solutions3DViewportProps> = ({
 
     const brushedTex = trackTex(createBrushedMetalTexture());
 
-    // Shared luxury industrial materials
+    // Fast Standard metallic & glass materials (avoids expensive multi-pass physical transmission)
     const anodizedChassisMat = trackMat(
-      new THREE.MeshPhysicalMaterial({
-        color: 0x111c30,
-        metalness: 0.9,
-        roughness: 0.26,
+      new THREE.MeshStandardMaterial({
+        color: 0x15233c,
+        metalness: 0.85,
+        roughness: 0.24,
         bumpMap: brushedTex,
         bumpScale: 0.004,
-        clearcoat: 0.82,
-        clearcoatRoughness: 0.18,
       })
     );
 
     const obsidianSiliconMat = trackMat(
-      new THREE.MeshPhysicalMaterial({
-        color: 0x0a1120,
-        metalness: 0.78,
-        roughness: 0.34,
-        clearcoat: 0.55,
+      new THREE.MeshStandardMaterial({
+        color: 0x0c1426,
+        metalness: 0.72,
+        roughness: 0.3,
       })
     );
 
     const satinTitaniumMat = trackMat(
-      new THREE.MeshPhysicalMaterial({
-        color: 0xb8cae0,
-        metalness: 0.96,
-        roughness: 0.16,
+      new THREE.MeshStandardMaterial({
+        color: 0xc2d3e8,
+        metalness: 0.92,
+        roughness: 0.18,
         bumpMap: brushedTex,
         bumpScale: 0.002,
       })
     );
 
     const brushedGoldMat = trackMat(
-      new THREE.MeshPhysicalMaterial({
+      new THREE.MeshStandardMaterial({
         color: 0xd4af37,
-        metalness: 0.96,
-        roughness: 0.18,
+        metalness: 0.92,
+        roughness: 0.2,
       })
     );
 
     const opticalGlassMat = trackMat(
-      new THREE.MeshPhysicalMaterial({
+      new THREE.MeshStandardMaterial({
         color: 0xdbeafe,
-        metalness: 0.04,
-        roughness: 0.07,
-        clearcoat: 1.0,
-        clearcoatRoughness: 0.05,
-        transmission: isSoftwareGl ? 0 : 0.72,
+        metalness: 0.14,
+        roughness: 0.1,
+        emissive: 0x0ea5e9,
+        emissiveIntensity: 0.16,
         transparent: true,
-        opacity: isSoftwareGl ? 0.26 : 1.0,
-        ior: 1.54,
-        thickness: 0.32,
-        attenuationColor: new THREE.Color(0x0ea5e9),
-        attenuationDistance: 2.6,
+        opacity: 0.28,
         polygonOffset: true,
         polygonOffsetFactor: -1,
       })
@@ -1046,10 +1015,10 @@ export const Solutions3DViewport: React.FC<Solutions3DViewportProps> = ({
           y: number;
           z: number;
         }> = [
-          { w: 0.96, d: 0.62, x: -0.36, y: depth / 2 + 0.165, z: -0.34 },
-          { w: 0.68, d: 0.54, x: 0.52, y: depth / 2 + 0.215, z: -0.28 },
-          { w: 0.78, d: 0.44, x: 0.18, y: depth / 2 + 0.185, z: 0.48 },
-        ];
+            { w: 0.96, d: 0.62, x: -0.36, y: depth / 2 + 0.165, z: -0.34 },
+            { w: 0.68, d: 0.54, x: 0.52, y: depth / 2 + 0.215, z: -0.28 },
+            { w: 0.78, d: 0.44, x: 0.18, y: depth / 2 + 0.185, z: 0.48 },
+          ];
 
         cardSpecs.forEach((spec, idx) => {
           const cardGeo = trackGeo(new THREE.BoxGeometry(spec.w, 0.018, spec.d));
@@ -1154,10 +1123,10 @@ export const Solutions3DViewport: React.FC<Solutions3DViewportProps> = ({
     stackGroup.add(orbitalGroup);
 
     const outerRingMat = trackMat(
-      new THREE.MeshPhysicalMaterial({
+      new THREE.MeshStandardMaterial({
         color: 0x94a3b8,
-        metalness: 0.96,
-        roughness: 0.16,
+        metalness: 0.92,
+        roughness: 0.18,
       })
     );
     const innerRingMat = trackMat(
@@ -1289,31 +1258,21 @@ export const Solutions3DViewport: React.FC<Solutions3DViewportProps> = ({
 
     let frameId = 0;
     let disposed = false;
+    let isVisible = true;
     const clock = new THREE.Clock();
 
-    function afterDraw(cb: () => void) {
-      const gl = renderer.getContext() as WebGL2RenderingContext;
-      if (!gl || typeof gl.fenceSync !== 'function') {
-        frameId = window.setTimeout(cb, 80);
-        return;
+    const scheduleNext = () => {
+      if (disposed || prefersReducedMotion || !isVisible || document.hidden) return;
+      if (isSoftwareGl) {
+        frameId = window.setTimeout(() => requestAnimationFrame(tick), 42);
+      } else {
+        frameId = requestAnimationFrame(tick);
       }
-      const sync = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
-      gl.flush();
-      const poll = () => {
-        if (disposed) return;
-        const state = sync && gl.getSyncParameter(sync, gl.SYNC_STATUS);
-        if (state === gl.UNSIGNALED) {
-          frameId = window.setTimeout(poll, 5);
-        } else {
-          if (sync) gl.deleteSync(sync);
-          frameId = window.setTimeout(cb, 80);
-        }
-      };
-      frameId = window.setTimeout(poll, 5);
-    }
+    };
 
     const tick = () => {
-      if (disposed) return;
+      frameId = 0;
+      if (disposed || !isVisible || document.hidden) return;
       const delta = Math.min(clock.getDelta(), 0.05);
       const elapsed = clock.getElapsedTime();
       const st = stateRef.current;
@@ -1453,18 +1412,51 @@ export const Solutions3DViewport: React.FC<Solutions3DViewportProps> = ({
       packetMesh.instanceMatrix.needsUpdate = true;
 
       renderer.render(scene, camera);
-
-      if (prefersReducedMotion) return;
-      if (isSoftwareGl) afterDraw(tick);
-      else frameId = requestAnimationFrame(tick);
+      scheduleNext();
     };
+
+    const stopLoop = () => {
+      cancelAnimationFrame(frameId);
+      window.clearTimeout(frameId);
+      frameId = 0;
+    };
+
+    const visibilityObserver =
+      typeof IntersectionObserver !== 'undefined'
+        ? new IntersectionObserver(
+          (entries) => {
+            const nextVisible = entries.some((entry) => entry.isIntersecting);
+            if (nextVisible === isVisible) return;
+            isVisible = nextVisible;
+            if (isVisible && !document.hidden) {
+              clock.getDelta();
+              if (!frameId) tick();
+            } else {
+              stopLoop();
+            }
+          },
+          { threshold: 0.01 }
+        )
+        : null;
+    visibilityObserver?.observe(container);
+
+    const onDocVisibilityChange = () => {
+      if (!document.hidden && isVisible) {
+        clock.getDelta();
+        if (!frameId) tick();
+      } else {
+        stopLoop();
+      }
+    };
+    document.addEventListener('visibilitychange', onDocVisibilityChange);
 
     tick();
 
     return () => {
       disposed = true;
-      cancelAnimationFrame(frameId);
-      window.clearTimeout(frameId);
+      stopLoop();
+      visibilityObserver?.disconnect();
+      document.removeEventListener('visibilitychange', onDocVisibilityChange);
       resizeObserver.disconnect();
       renderer.domElement.removeEventListener('pointerdown', onPointerDown);
       renderer.domElement.removeEventListener('pointermove', onPointerMove);
@@ -1475,7 +1467,6 @@ export const Solutions3DViewport: React.FC<Solutions3DViewportProps> = ({
       geometries.forEach((g) => g.dispose());
       materials.forEach((m) => m.dispose());
       textures.forEach((t) => t.dispose());
-      envTarget.dispose();
       renderer.dispose();
     };
   }, []);
@@ -1557,11 +1548,10 @@ export const Solutions3DViewport: React.FC<Solutions3DViewportProps> = ({
                     key={presetKey}
                     type="button"
                     onClick={() => setCameraPreset(presetKey)}
-                    className={`px-2.5 py-1 rounded-md text-[11px] font-medium transition-colors cursor-pointer ${
-                      selected
+                    className={`px-2.5 py-1 rounded-md text-[11px] font-medium transition-colors cursor-pointer ${selected
                         ? 'bg-[#1677FF] text-white'
                         : 'text-[#8FA0BA] hover:text-white'
-                    }`}
+                      }`}
                   >
                     {CAMERA_PRESETS[presetKey].label}
                   </button>
@@ -1574,11 +1564,10 @@ export const Solutions3DViewport: React.FC<Solutions3DViewportProps> = ({
               onClick={() => setAutoRotate((prev) => !prev)}
               aria-label={autoRotate ? 'Pause 3D rotation' : 'Resume 3D rotation'}
               title={autoRotate ? 'Pause rotation' : 'Resume rotation'}
-              className={`h-7 px-2.5 rounded-lg border text-[11px] font-medium inline-flex items-center gap-1 transition-colors cursor-pointer ${
-                autoRotate
+              className={`h-7 px-2.5 rounded-lg border text-[11px] font-medium inline-flex items-center gap-1 transition-colors cursor-pointer ${autoRotate
                   ? 'border-[#00D4FF]/40 bg-[#0D1A30] text-[#00D4FF]'
                   : 'border-white/10 bg-[#0B1222] text-[#8FA0BA] hover:text-white'
-              }`}
+                }`}
             >
               {autoRotate ? <Pause className="w-3 h-3" /> : <Play className="w-3 h-3" />}
               <span className="hidden sm:inline">Orbit</span>

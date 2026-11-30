@@ -10,6 +10,7 @@ import {
   ChevronDown,
 } from 'lucide-react';
 import { BRAND_INFO, FAQS } from '../data/chineContent';
+import { sendEnquiryMail } from '../services/mailClient';
 
 interface ContactPageProps {
   initialService?: string;
@@ -24,12 +25,34 @@ export const ContactPage: React.FC<ContactPageProps> = ({
   const [service, setService] = useState(initialService);
   const [message, setMessage] = useState('');
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!email || !name) return;
-    setSubmitted(true);
+    if (!email.trim() || !name.trim() || !message.trim() || submitting) return;
+    setSubmitError(null);
+    setSubmitting(true);
+    try {
+      await sendEnquiryMail({
+        name,
+        email,
+        phone,
+        service,
+        message,
+        source: 'contact-page',
+      });
+      setSubmitted(true);
+    } catch (err) {
+      setSubmitError(
+        err instanceof Error
+          ? err.message
+          : 'Unable to send your enquiry right now. Please try again.'
+      );
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -122,7 +145,14 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                 <div>
                   <button
                     type="button"
-                    onClick={() => setSubmitted(false)}
+                    onClick={() => {
+                      setSubmitted(false);
+                      setSubmitError(null);
+                      setName('');
+                      setEmail('');
+                      setPhone('');
+                      setMessage('');
+                    }}
                     className="px-6 py-2.5 rounded-xl bg-[#060A17] border border-white/20 text-xs font-semibold text-white hover:border-[#38BDF8] cursor-pointer"
                   >
                     Submit Another Scope
@@ -218,12 +248,22 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                   />
                 </div>
 
+                {submitError && (
+                  <div
+                    role="alert"
+                    className="rounded-xl border border-red-500/40 bg-red-500/10 px-4 py-3 text-xs sm:text-sm text-red-200"
+                  >
+                    {submitError}
+                  </div>
+                )}
+
                 <button
                   type="submit"
-                  className="w-full py-3.5 rounded-xl bg-gradient-to-r from-[#0866FF] to-[#2563EB] hover:from-[#2563EB] hover:to-[#38BDF8] text-white text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 transition-all shadow-lg shadow-[#0866FF]/30 cursor-pointer"
+                  disabled={submitting}
+                  className="w-full py-3.5 rounded-xl bg-gradient-to-r from-[#0866FF] to-[#2563EB] hover:from-[#2563EB] hover:to-[#38BDF8] disabled:opacity-60 disabled:cursor-not-allowed text-white text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 transition-all shadow-lg shadow-[#0866FF]/30 cursor-pointer"
                 >
                   <Send className="w-4 h-4" />
-                  <span>Submit Project Scope for Review</span>
+                  <span>{submitting ? 'Sending Enquiry...' : 'Submit Project Scope for Review'}</span>
                 </button>
               </form>
             )}

@@ -13,6 +13,7 @@ import {
 
 const loadPageBanner = () => import('./components/PageBanner').then((m) => ({ default: m.PageBanner }));
 const loadHomePage = () => import('./pages/HomePage').then((m) => ({ default: m.HomePage }));
+const loadHome2Page = () => import('./pages/Home2Page').then((m) => ({ default: m.Home2Page }));
 const loadAboutPage = () => import('./pages/AboutPage').then((m) => ({ default: m.AboutPage }));
 const loadServicesPage = () => import('./pages/ServicesPage').then((m) => ({ default: m.ServicesPage }));
 const loadServiceDetailPage = () => import('./pages/ServiceDetailPage').then((m) => ({ default: m.ServiceDetailPage }));
@@ -31,6 +32,7 @@ const ProjectDetailModal = React.lazy(() => import('./components/ProjectDetailMo
 const LegalAndSitemapModals = React.lazy(() => import('./components/LegalAndSitemapModals').then((m) => ({ default: m.LegalAndSitemapModals })));
 
 const HomePage = React.lazy(loadHomePage);
+const Home2Page = React.lazy(loadHome2Page);
 const AboutPage = React.lazy(loadAboutPage);
 const ServicesPage = React.lazy(loadServicesPage);
 const ServiceDetailPage = React.lazy(loadServiceDetailPage);
@@ -45,6 +47,7 @@ const PaymentFailedPage = React.lazy(loadPaymentFailedPage);
 
 const VALID_ROUTES: string[] = [
   'home',
+  'home2',
   'about',
   'services',
   'portfolio',
@@ -288,6 +291,7 @@ function resolveRouteAlias(rawSlugInput: string): string {
 
 function getRoutePath(route: PageRoute): string {
   if (route === 'home') return '/';
+  if (route === 'home2') return '/home2';
   if (route === 'website-design') return '/website-design-gold-coast/';
   if (route === 'website-development') {
     return '/website-development-gold-coast/';
@@ -349,6 +353,9 @@ if (typeof window !== 'undefined') {
   const initial = getInitialRoute();
   if (initial === 'home') {
     void loadHomePage();
+  } else if (initial === 'home2') {
+    void loadHomePage();
+    void loadHome2Page();
   } else {
     if (
       initial !== 'case-studies' &&
@@ -427,6 +434,7 @@ export default function App() {
 
     const staticTitles: Record<string, string> = {
       home: 'CHINE DIGITAL – A House of Global Digital Needs | AI, Software & Web Solutions',
+      home2: 'CHINE DIGITAL – A House of Global Digital Needs | AI, Software & Web Solutions',
       about: 'About Chine Digital | Digital Agency Gold Coast',
       services: 'Digital Services Gold Coast | Chine Digital',
       portfolio: 'Web Design Portfolio Gold Coast | Chine Digital',
@@ -1021,6 +1029,7 @@ export default function App() {
       {/* Main Page Content */}
       <main id="content" className="flex-1 w-full max-w-full relative z-10">
         {currentRoute !== 'home' &&
+          currentRoute !== 'home2' &&
           currentRoute !== 'case-studies' &&
           currentRoute !== 'service-industries' &&
           currentRoute !== 'faqs' &&
@@ -1039,6 +1048,14 @@ export default function App() {
         <React.Suspense fallback={<div className="min-h-[50vh] flex flex-col items-center justify-center gap-3 py-20"><div className="w-8 h-8 rounded-full border-2 border-[#1677FF]/30 border-t-[#00D4FF] animate-spin" /></div>}>
         {currentRoute === 'home' && (
           <HomePage
+            onNavigate={handleNavigate}
+            onOpenEstimator={() => setIsEstimatorOpen(true)}
+            onSelectProject={setSelectedProject}
+          />
+        )}
+
+        {currentRoute === 'home2' && (
+          <Home2Page
             onNavigate={handleNavigate}
             onOpenEstimator={() => setIsEstimatorOpen(true)}
             onSelectProject={setSelectedProject}

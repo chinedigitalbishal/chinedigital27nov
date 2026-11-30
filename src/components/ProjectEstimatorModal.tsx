@@ -11,6 +11,7 @@ import {
   ArrowRight,
 } from 'lucide-react';
 import { BRAND_INFO } from '../data/brandInfo';
+import { sendEnquiryMail } from '../services/mailClient';
 
 interface ProjectEstimatorModalProps {
   isOpen: boolean;
@@ -39,17 +40,40 @@ export const ProjectEstimatorModal: React.FC<ProjectEstimatorModalProps> = ({
   const [service, setService] = useState(initialService);
   const [message, setMessage] = useState('');
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
   if (!isOpen) return null;
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!name.trim() || !email.trim() || !phone.trim() || !message.trim()) return;
-    setSubmitted(true);
+    if (!name.trim() || !email.trim() || !phone.trim() || !message.trim() || submitting) return;
+    setSubmitError(null);
+    setSubmitting(true);
+    try {
+      await sendEnquiryMail({
+        name,
+        email,
+        phone,
+        service,
+        message,
+        source: 'quote-modal',
+      });
+      setSubmitted(true);
+    } catch (err) {
+      setSubmitError(
+        err instanceof Error
+          ? err.message
+          : 'Unable to send your quote request right now. Please try again.'
+      );
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const handleReset = () => {
     setSubmitted(false);
+    setSubmitError(null);
     setName('');
     setEmail('');
     setPhone('');
@@ -242,6 +266,15 @@ export const ProjectEstimatorModal: React.FC<ProjectEstimatorModalProps> = ({
                 />
               </div>
 
+              {submitError && (
+                <div
+                  role="alert"
+                  className="rounded-xl border border-red-500/40 bg-red-500/10 px-4 py-3 text-xs sm:text-sm text-red-200"
+                >
+                  {submitError}
+                </div>
+              )}
+
               {/* Bottom Actions & Support Contact */}
               <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
                 <div className="flex items-center gap-3 text-xs text-[#AAB5C8]">
@@ -264,9 +297,10 @@ export const ProjectEstimatorModal: React.FC<ProjectEstimatorModalProps> = ({
 
                 <button
                   type="submit"
-                  className="chine-btn-primary w-full sm:w-auto px-7 py-3 rounded-xl text-xs sm:text-sm font-semibold tracking-wide text-white inline-flex items-center justify-center gap-2 cursor-pointer shadow-lg hover:scale-[1.02] transition-transform duration-200"
+                  disabled={submitting}
+                  className="chine-btn-primary w-full sm:w-auto px-7 py-3 rounded-xl text-xs sm:text-sm font-semibold tracking-wide text-white inline-flex items-center justify-center gap-2 cursor-pointer shadow-lg hover:scale-[1.02] transition-transform duration-200 disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:scale-100"
                 >
-                  <span>Get a Free Quote</span>
+                  <span>{submitting ? 'Sending Request...' : 'Get a Free Quote'}</span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
               </div>

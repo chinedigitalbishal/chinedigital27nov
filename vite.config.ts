@@ -4,22 +4,28 @@ import express from 'express';
 import path from 'path';
 import {Connect, defineConfig, Plugin} from 'vite';
 import {createPayPalRouter} from './server/paypalRouter.ts';
+import {createMailRouter} from './server/mailRouter.ts';
 
 function chinePayPalApiPlugin(): Plugin {
-  const mountPayPal = (middlewares: Connect.Server) => {
-    const app = express();
-    app.set('trust proxy', 1);
-    app.use(createPayPalRouter());
-    middlewares.use('/api/paypal', app as unknown as Connect.NextHandleFunction);
+  const mountBackendApis = (middlewares: Connect.Server) => {
+    const paypalApp = express();
+    paypalApp.set('trust proxy', 1);
+    paypalApp.use(createPayPalRouter());
+    middlewares.use('/api/paypal', paypalApp as unknown as Connect.NextHandleFunction);
+
+    const mailApp = express();
+    mailApp.set('trust proxy', 1);
+    mailApp.use(createMailRouter());
+    middlewares.use('/api/mail', mailApp as unknown as Connect.NextHandleFunction);
   };
 
   return {
-    name: 'chine-paypal-api',
+    name: 'chine-backend-api',
     configureServer(server) {
-      mountPayPal(server.middlewares);
+      mountBackendApis(server.middlewares);
     },
     configurePreviewServer(server) {
-      mountPayPal(server.middlewares);
+      mountBackendApis(server.middlewares);
     },
   };
 }

@@ -33,8 +33,8 @@ export const FuturisticBackground: React.FC<FuturisticBackgroundProps> = ({
     };
     window.addEventListener('resize', handleResize, { passive: true });
 
-    // Deep space / clean daylight constellation particle mesh (capped for low CPU/GPU overhead)
-    const particleCount = width < 768 ? 16 : 28;
+    // Deep space / clean daylight constellation particle mesh (lightweight ambient cap)
+    const particleCount = width < 768 ? 10 : 18;
     const particles = Array.from({ length: particleCount }).map(() => ({
       x: Math.random() * width,
       y: Math.random() * height,
@@ -100,19 +100,34 @@ export const FuturisticBackground: React.FC<FuturisticBackgroundProps> = ({
 
     let lastTime = 0;
     const draw = (now: number) => {
+      animId = 0;
+      if (document.hidden) return;
+      if (now - lastTime >= 66) {
+        lastTime = now;
+        renderFrame();
+      }
       animId = requestAnimationFrame(draw);
-      if (document.hidden || now - lastTime < 50) return;
-      lastTime = now;
-      renderFrame();
     };
 
+    const onVisibilityChange = () => {
+      if (document.hidden) {
+        cancelAnimationFrame(animId);
+        animId = 0;
+      } else if (!animId) {
+        lastTime = 0;
+        animId = requestAnimationFrame(draw);
+      }
+    };
+    document.addEventListener('visibilitychange', onVisibilityChange);
+
     const startTimer = window.setTimeout(() => {
-      animId = requestAnimationFrame(draw);
-    }, 450);
+      if (!document.hidden) animId = requestAnimationFrame(draw);
+    }, 500);
 
     return () => {
       window.clearTimeout(startTimer);
       cancelAnimationFrame(animId);
+      document.removeEventListener('visibilitychange', onVisibilityChange);
       window.removeEventListener('resize', handleResize);
     };
   }, [isDarkMode]);
@@ -139,15 +154,15 @@ export const FuturisticBackground: React.FC<FuturisticBackgroundProps> = ({
         style={{
           background: isDarkMode
             ? [
-                'radial-gradient(450px 275px at 50% 25%, rgba(37, 99, 235, 0.16), transparent 72%)',
-                'radial-gradient(320px 320px at 32% 58%, rgba(30, 64, 175, 0.14), transparent 72%)',
-                'radial-gradient(340px 340px at 72% 82%, rgba(124, 58, 237, 0.10), transparent 72%)',
-              ].join(', ')
+              'radial-gradient(450px 275px at 50% 25%, rgba(37, 99, 235, 0.16), transparent 72%)',
+              'radial-gradient(320px 320px at 32% 58%, rgba(30, 64, 175, 0.14), transparent 72%)',
+              'radial-gradient(340px 340px at 72% 82%, rgba(124, 58, 237, 0.10), transparent 72%)',
+            ].join(', ')
             : [
-                'radial-gradient(450px 275px at 50% 25%, rgba(56, 189, 248, 0.16), transparent 72%)',
-                'radial-gradient(320px 320px at 32% 58%, rgba(147, 197, 253, 0.22), transparent 72%)',
-                'radial-gradient(340px 340px at 72% 82%, rgba(186, 230, 253, 0.22), transparent 72%)',
-              ].join(', '),
+              'radial-gradient(450px 275px at 50% 25%, rgba(56, 189, 248, 0.16), transparent 72%)',
+              'radial-gradient(320px 320px at 32% 58%, rgba(147, 197, 253, 0.22), transparent 72%)',
+              'radial-gradient(340px 340px at 72% 82%, rgba(186, 230, 253, 0.22), transparent 72%)',
+            ].join(', '),
         }}
       />
 
