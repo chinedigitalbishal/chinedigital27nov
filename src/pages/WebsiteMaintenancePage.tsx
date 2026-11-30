@@ -363,7 +363,15 @@ export const WebsiteMaintenancePage: React.FC<WebsiteMaintenancePageProps> = ({
           >
             website hosting
           </button>{' '}
-          service and confirm exactly what your proposal includes.
+          and{' '}
+          <button
+            type="button"
+            onClick={() => onNavigate('domain-management')}
+            className={inlineLinkClass}
+          >
+            domain management
+          </button>{' '}
+          services and confirm exactly what your proposal includes.
         </>
       ),
     },

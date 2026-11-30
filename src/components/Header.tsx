@@ -679,18 +679,6 @@ export const Header: React.FC<HeaderProps> = ({
               Case Studies
             </button>
 
-            {/* 10. FAQs */}
-            <button
-              type="button"
-              onClick={() => handleNavClick('faqs')}
-              className={`transition-colors cursor-pointer py-1.5 px-2 rounded-lg whitespace-nowrap ${currentRoute === 'faqs'
-                ? 'text-white font-semibold bg-white/5'
-                : 'hover:text-white hover:bg-white/5'
-                }`}
-            >
-              FAQs
-            </button>
-
             {/* 10. Blog */}
             <button
               type="button"
@@ -1011,19 +999,6 @@ export const Header: React.FC<HeaderProps> = ({
               >
                 <BookOpen className="w-4 h-4 text-[#00D4FF]" />
                 <span>Case Studies</span>
-              </button>
-
-              {/* FAQs */}
-              <button
-                type="button"
-                onClick={() => handleNavClick('faqs')}
-                className={`w-full text-left px-3 py-2 rounded-lg flex items-center gap-2 cursor-pointer ${currentRoute === 'faqs'
-                  ? 'bg-[#1677FF]/20 text-[#00D4FF] font-semibold'
-                  : 'text-white hover:bg-white/5'
-                  }`}
-              >
-                <BookOpen className="w-4 h-4 text-[#00D4FF]" />
-                <span>FAQs</span>
               </button>
 
               {/* Blog */}

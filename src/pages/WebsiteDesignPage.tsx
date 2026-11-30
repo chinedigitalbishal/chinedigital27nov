@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import {
   ArrowRight,
+  ArrowUpRight,
   Bot,
   CheckCircle2,
   Code2,
@@ -17,6 +18,7 @@ import {
   ShoppingBag,
   Sparkles,
 } from 'lucide-react';
+import { getServiceCategoryBySlug } from '../data/servicesCatalog';
 import { PageRoute } from '../types';
 import heroShowcaseImg from '../assets/images/website-design-goldcoast-hero.webp';
 import resultsStudioImg from '../assets/images/website-design-results-studio.webp';
@@ -38,6 +40,10 @@ export const WebsiteDesignPage: React.FC<WebsiteDesignPageProps> = ({
   const [heroImgFailed, setHeroImgFailed] = useState(false);
   const [studioImgFailed, setStudioImgFailed] = useState(false);
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
+  const webCategory = getServiceCategoryBySlug('service-web');
+  const relatedWebServices = webCategory
+    ? webCategory.subServices.filter((s) => s.slug !== 'website-design')
+    : [];
 
   useEffect(() => {
     const scriptId = 'website-design-gold-coast-jsonld';
@@ -762,7 +768,15 @@ export const WebsiteDesignPage: React.FC<WebsiteDesignPageProps> = ({
               </h2>
 
               <p className="text-sm sm:text-base text-[#A8B3C7] leading-relaxed">
-                A good-looking website is only the starting point. A website that works for your business also needs to be found, trusted and easy to act on. Our website design Gold Coast service brings design, development and search visibility together, so your new site supports your marketing from launch day.
+                A good-looking website is only the starting point. A website that works for your business also needs to be found, trusted and easy to act on. Our website design Gold Coast service brings design,{' '}
+                <button
+                  type="button"
+                  onClick={() => onNavigate('website-development')}
+                  className={inlineLinkClass}
+                >
+                  development
+                </button>{' '}
+                and search visibility together, so your new site supports your marketing from launch day.
               </p>
 
               <p className="text-sm sm:text-base text-[#A8B3C7] leading-relaxed">
@@ -1097,6 +1111,55 @@ export const WebsiteDesignPage: React.FC<WebsiteDesignPageProps> = ({
           </div>
         </div>
       </section>
+
+      {/* =====================================================================
+          8B. RELATED WEB DESIGN & DEVELOPMENT SERVICES
+      ===================================================================== */}
+      {webCategory && relatedWebServices.length > 0 && (
+        <section className="py-12 sm:py-16 border-t border-white/10">
+          <div className={`${SITE_CONTAINER} space-y-6`}>
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <div className="text-xs font-bold uppercase tracking-wider text-[#38BDF8]">
+                  Website Design &amp; Development Services
+                </div>
+                <h2 className="text-2xl sm:text-3xl font-extrabold text-white font-['Outfit']">
+                  Specialized Web Design &amp; Development
+                </h2>
+              </div>
+              <button
+                type="button"
+                onClick={() => onNavigate('service-web')}
+                className="text-xs sm:text-sm font-semibold text-[#38BDF8] hover:underline inline-flex items-center gap-1.5 cursor-pointer"
+              >
+                <span>All Web Design Services</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              {relatedWebServices.map((svc) => (
+                <button
+                  key={svc.slug}
+                  type="button"
+                  onClick={() => onNavigate(svc.slug)}
+                  className="p-5 rounded-2xl bg-[#0D162C]/80 border border-white/10 hover:border-[#38BDF8]/50 text-left transition-colors cursor-pointer group flex items-center justify-between gap-3"
+                >
+                  <div className="min-w-0 space-y-1">
+                    <div className="text-sm font-bold text-white group-hover:text-[#38BDF8] truncate font-['Outfit']">
+                      {svc.name}
+                    </div>
+                    <div className="text-xs text-[#8E9EB5] line-clamp-1">
+                      {svc.tagline}
+                    </div>
+                  </div>
+                  <ArrowUpRight className="w-4 h-4 text-[#8E9EB5] group-hover:text-[#38BDF8] shrink-0" />
+                </button>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* =====================================================================
           9. READY TO BUILD A WEBSITE THAT WORKS FOR YOUR BUSINESS? (FINAL CTA)

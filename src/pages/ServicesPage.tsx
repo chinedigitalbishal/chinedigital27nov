@@ -31,7 +31,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
 }) => {
   const [activeWorkStep, setActiveWorkStep] = useState(0);
   const [activeDirectoryTab, setActiveDirectoryTab] =
-    useState<ServiceCategoryRoute>('service-web');
+    useState<ServiceCategoryRoute | 'all'>('all');
   const [heroImgFailed, setHeroImgFailed] = useState(false);
   const [craftImgFailed, setCraftImgFailed] = useState(false);
   const [gcImgFailed, setGcImgFailed] = useState(false);
@@ -190,14 +190,22 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
         <>
           <button
             type="button"
-            onClick={() => onNavigate('service-ai')}
+            onClick={() => onNavigate('custom-software-development')}
             className={inlineLinkClass}
           >
-            Custom software and mobile app development
+            Custom software
+          </button>{' '}
+          and{' '}
+          <button
+            type="button"
+            onClick={() => onNavigate('mobile-app-development')}
+            className={inlineLinkClass}
+          >
+            mobile app development
           </button>
         </>
       ),
-      route: 'service-ai',
+      route: 'service-software',
     },
   ];
 
@@ -531,6 +539,17 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
               </div>
 
               <div className="flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  onClick={() => setActiveDirectoryTab('all')}
+                  className={`px-3.5 py-2 rounded-xl text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
+                    activeDirectoryTab === 'all'
+                      ? 'bg-[#0866FF] text-white'
+                      : 'bg-[#060A17] text-[#8E9EB5] hover:text-white border border-white/10'
+                  }`}
+                >
+                  All Categories
+                </button>
                 {SERVICE_MENU_TREE.map((cat) => {
                   const isActive = activeDirectoryTab === cat.slug;
                   return (
@@ -551,38 +570,51 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
               </div>
             </div>
 
-            {SERVICE_MENU_TREE.map((cat) => {
-              const isActive = activeDirectoryTab === cat.slug;
-              return (
-                <div
-                  key={cat.slug}
-                  className={
-                    isActive
-                      ? 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4'
-                      : 'hidden'
-                  }
-                >
-                  {cat.subServices.map((sub) => (
+            <div className="space-y-8">
+              {SERVICE_MENU_TREE.filter(
+                (cat) => activeDirectoryTab === 'all' || activeDirectoryTab === cat.slug
+              ).map((cat) => (
+                <div key={cat.slug} className="space-y-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-white/10">
+                    <div>
+                      <h3 className="text-base sm:text-lg font-bold text-white font-['Outfit']">
+                        {cat.title}
+                      </h3>
+                      <p className="text-xs text-[#8E9EB5]">{cat.description}</p>
+                    </div>
                     <button
-                      key={sub.slug}
                       type="button"
-                      onClick={() => onNavigate(sub.slug)}
-                      className="p-4 rounded-2xl bg-[#060A17]/80 border border-white/10 hover:border-[#38BDF8] text-left transition-colors duration-200 cursor-pointer group flex items-start justify-between gap-3"
+                      onClick={() => onNavigate(cat.slug)}
+                      className="text-xs font-semibold text-[#38BDF8] hover:underline inline-flex items-center gap-1 cursor-pointer shrink-0"
                     >
-                      <div className="space-y-1 min-w-0">
-                        <div className="text-sm font-bold text-white group-hover:text-[#38BDF8] transition-colors font-['Outfit']">
-                          {sub.name}
-                        </div>
-                        <p className="text-xs text-[#8E9EB5] leading-relaxed line-clamp-2">
-                          {sub.tagline}
-                        </p>
-                      </div>
-                      <ArrowUpRight className="w-4 h-4 text-[#38BDF8] shrink-0 mt-0.5" />
+                      <span>Explore {cat.shortLabel}</span>
+                      <ArrowUpRight className="w-3.5 h-3.5" />
                     </button>
-                  ))}
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    {cat.subServices.map((sub) => (
+                      <button
+                        key={sub.slug}
+                        type="button"
+                        onClick={() => onNavigate(sub.slug)}
+                        className="p-4 rounded-2xl bg-[#060A17]/80 border border-white/10 hover:border-[#38BDF8] text-left transition-colors duration-200 cursor-pointer group flex items-start justify-between gap-3"
+                      >
+                        <div className="space-y-1 min-w-0">
+                          <div className="text-sm font-bold text-white group-hover:text-[#38BDF8] transition-colors font-['Outfit']">
+                            {sub.name}
+                          </div>
+                          <p className="text-xs text-[#8E9EB5] leading-relaxed line-clamp-2">
+                            {sub.tagline}
+                          </p>
+                        </div>
+                        <ArrowUpRight className="w-4 h-4 text-[#38BDF8] shrink-0 mt-0.5" />
+                      </button>
+                    ))}
+                  </div>
                 </div>
-              );
-            })}
+              ))}
+            </div>
           </div>
         </div>
       </section>
@@ -608,7 +640,23 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
               Custom Website Design and Development
             </h2>
             <p className="text-xs sm:text-sm text-[#8E9EB5] leading-relaxed">
-              Your website is often the first impression a customer has of your business. We design and develop custom websites using PHP, HTML, CSS, JavaScript and modern web technologies, as well as{' '}
+              Your website is often the first impression a customer has of your business. We{' '}
+              <button
+                type="button"
+                onClick={() => onNavigate('website-development')}
+                className={inlineLinkClass}
+              >
+                design and develop custom websites
+              </button>{' '}
+              using{' '}
+              <button
+                type="button"
+                onClick={() => onNavigate('php-website-development')}
+                className={inlineLinkClass}
+              >
+                PHP
+              </button>
+              , HTML, CSS, JavaScript and modern web technologies, as well as{' '}
               <button
                 type="button"
                 onClick={() => onNavigate('wordpress-website-development')}
@@ -808,7 +856,15 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
                 >
                   AI automation
                 </button>{' '}
-                and API integration services connect your website, forms, CRM, email and business tools, so enquiries are captured, routed and followed up consistently. Typical examples include{' '}
+                and{' '}
+                <button
+                  type="button"
+                  onClick={() => onNavigate('api-integration')}
+                  className={inlineLinkClass}
+                >
+                  API integration
+                </button>{' '}
+                services connect your website, forms, CRM, email and business tools, so enquiries are captured, routed and followed up consistently. Typical examples include{' '}
                 <button
                   type="button"
                   onClick={() => onNavigate('ai-chatbot-development')}
@@ -860,7 +916,55 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
                 Custom Software and Mobile App Development
               </h2>
               <p className="text-xs sm:text-sm text-[#8E9EB5] leading-relaxed">
-                When off-the-shelf software doesn’t fit the way you work, we build it. Our team delivers custom software development, web applications, CRM software, SaaS products and business management software, such as billing and client management, school management, and restaurant and hotel management systems, along with Android and iOS mobile apps. We also offer graphic and logo design, plus ongoing{' '}
+                When off-the-shelf software doesn’t fit the way you work, we build it. Our team delivers{' '}
+                <button
+                  type="button"
+                  onClick={() => onNavigate('custom-software-development')}
+                  className={inlineLinkClass}
+                >
+                  custom software development
+                </button>
+                ,{' '}
+                <button
+                  type="button"
+                  onClick={() => onNavigate('web-application-development')}
+                  className={inlineLinkClass}
+                >
+                  web applications
+                </button>
+                ,{' '}
+                <button
+                  type="button"
+                  onClick={() => onNavigate('crm-software-development')}
+                  className={inlineLinkClass}
+                >
+                  CRM software
+                </button>
+                ,{' '}
+                <button
+                  type="button"
+                  onClick={() => onNavigate('saas-development')}
+                  className={inlineLinkClass}
+                >
+                  SaaS products
+                </button>{' '}
+                and{' '}
+                <button
+                  type="button"
+                  onClick={() => onNavigate('business-management-software')}
+                  className={inlineLinkClass}
+                >
+                  business management software
+                </button>
+                , such as billing and client management, school management, and restaurant and hotel management systems, along with{' '}
+                <button
+                  type="button"
+                  onClick={() => onNavigate('mobile-app-development')}
+                  className={inlineLinkClass}
+                >
+                  Android and iOS mobile apps
+                </button>
+                . We also offer graphic and logo design, plus ongoing{' '}
                 <button
                   type="button"
                   onClick={() => onNavigate('website-maintenance')}
@@ -958,6 +1062,14 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
                 </button>
               ))}
             </div>
+            <button
+              type="button"
+              onClick={() => onNavigate('service-industries')}
+              className="text-xs sm:text-sm font-semibold text-[#38BDF8] hover:underline inline-flex items-center gap-1 cursor-pointer pt-1"
+            >
+              <span>Explore All 10 Industries We Serve</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </button>
           </div>
 
           <div className="lg:col-span-7 space-y-4 lg:pl-6 lg:border-l lg:border-white/10">
@@ -1109,7 +1221,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
             Have another question? Visit our{' '}
             <button
               type="button"
-              onClick={() => onNavigate('contact')}
+              onClick={() => onNavigate('faqs')}
               className={inlineLinkClass}
             >
               FAQs page

@@ -33,7 +33,7 @@ export const DigitalMarketingPage: React.FC<DigitalMarketingPageProps> = ({
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
   const categoryObj = getServiceCategoryBySlug('service-marketing');
   const relatedServices = categoryObj
-    ? categoryObj.subServices.filter((s) => s.slug !== 'digital-marketing').slice(0, 4)
+    ? categoryObj.subServices.filter((s) => s.slug !== 'digital-marketing')
     : [];
 
   const servicesList: {
@@ -485,7 +485,7 @@ export const DigitalMarketingPage: React.FC<DigitalMarketingPageProps> = ({
             <div className="pt-1">
               <button
                 type="button"
-                onClick={() => onNavigate('portfolio')}
+                onClick={() => onNavigate('service-industries')}
                 className="text-xs sm:text-sm font-semibold text-[#38BDF8] hover:underline inline-flex items-center gap-1.5 cursor-pointer"
               >
                 <span>See all industries we serve</span>
@@ -579,7 +579,7 @@ export const DigitalMarketingPage: React.FC<DigitalMarketingPageProps> = ({
         <div className="text-center pt-2">
           <button
             type="button"
-            onClick={() => onNavigate('about')}
+            onClick={() => onNavigate('faqs')}
             className="text-xs sm:text-sm font-semibold text-[#38BDF8] hover:underline cursor-pointer"
           >
             More answers on our FAQs page →
