@@ -239,7 +239,7 @@ export const HomePage: React.FC<HomePageProps> = ({
           observer.disconnect();
         }
       },
-      { rootMargin: '450px 0px' }
+      { rootMargin: '120px 0px' }
     );
     observer.observe(el);
     return () => observer.disconnect();
@@ -457,7 +457,8 @@ export const HomePage: React.FC<HomePageProps> = ({
                       <img
                         src={service.image}
                         alt={service.imageAlt}
-                        loading="lazy"
+                        loading="eager"
+                        fetchPriority="low"
                         decoding="async"
                         referrerPolicy="no-referrer"
                         className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
@@ -520,7 +521,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       {/* =====================================================================
           4. INTERACTIVE 3D ARCHITECTURAL SOLUTIONS EXPLORER (#solutions-section)
          ===================================================================== */}
-      <section id="solutions-section" className="py-20 sm:py-24 bg-[#070B14] overflow-hidden w-full max-w-full chine-cv-section">
+      <section id="solutions-section" className="py-20 sm:py-24 bg-[#070B14] overflow-hidden w-full max-w-full">
         <div className={SITE_CONTAINER}>
           <div className="max-w-3xl space-y-3 mb-10">
             <div className="text-xs sm:text-sm font-semibold tracking-wider uppercase text-[#00D4FF]">
@@ -642,7 +643,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       {/* =====================================================================
           5. LIVE INTERACTIVE BUILD PREVIEW & PORTFOLIO SHOWCASE
          ===================================================================== */}
-      <section className="py-20 sm:py-24 bg-[#0B1120] overflow-hidden w-full max-w-full chine-cv-section">
+      <section className="py-20 sm:py-24 bg-[#0B1120] overflow-hidden w-full max-w-full">
         <div className={SITE_CONTAINER}>
           {/* Interactive Featured Preview Stage */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center mb-20">
@@ -732,7 +733,8 @@ export const HomePage: React.FC<HomePageProps> = ({
                   <img
                     src={project.image}
                     alt={`${project.title} built by Chine Digital`}
-                    loading="lazy"
+                    loading="eager"
+                    fetchPriority="low"
                     decoding="async"
                     referrerPolicy="no-referrer"
                     className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
@@ -792,7 +794,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       {/* =====================================================================
           6. DELIVERY PROCESS & WHY CHOOSE CHINE DIGITAL
          ===================================================================== */}
-      <section className="py-20 sm:py-24 bg-[#070B14] relative overflow-hidden w-full max-w-full chine-cv-section">
+      <section className="py-20 sm:py-24 bg-[#070B14] relative overflow-hidden w-full max-w-full">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 chine-tech-grid opacity-30"
@@ -886,7 +888,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       {/* =====================================================================
           7. CLIENT FEEDBACK & STRATEGIC INSIGHTS (#insights-section)
          ===================================================================== */}
-      <section id="insights-section" className="py-20 sm:py-24 bg-[#0B1120] overflow-hidden w-full max-w-full chine-cv-section">
+      <section id="insights-section" className="py-20 sm:py-24 bg-[#0B1120] overflow-hidden w-full max-w-full">
         <div className={`${SITE_CONTAINER} space-y-20`}>
           {/* Genuine Client Reviews */}
           <div>
@@ -948,7 +950,8 @@ export const HomePage: React.FC<HomePageProps> = ({
                     <img
                       src={guide.image}
                       alt={guide.title}
-                      loading="lazy"
+                      loading="eager"
+                      fetchPriority="low"
                       decoding="async"
                       referrerPolicy="no-referrer"
                       className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
@@ -987,7 +990,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       {/* =====================================================================
           8. FINAL CONVERSION & CONSULTATION SECTION (#contact-section)
          ===================================================================== */}
-      <section id="contact-section" className="py-20 sm:py-24 bg-[#070B14] relative overflow-hidden w-full max-w-full chine-cv-section">
+      <section id="contact-section" className="py-20 sm:py-24 bg-[#070B14] relative overflow-hidden w-full max-w-full">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 opacity-60"

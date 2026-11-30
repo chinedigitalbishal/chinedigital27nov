@@ -26,7 +26,7 @@ import {
   Wrench,
 } from 'lucide-react';
 import { PageRoute } from '../types';
-import { BRAND_INFO } from '../data/chineContent';
+import { BRAND_INFO } from '../data/brandInfo';
 import chatbotHeroImg from '../assets/images/ai-chatbot-development-hero-studio.webp';
 import integrationsHubImg from '../assets/images/ai-chatbot-development-integrations-hub.webp';
 import guardrailsHandoverImg from '../assets/images/ai-chatbot-development-guardrails-handover.webp';

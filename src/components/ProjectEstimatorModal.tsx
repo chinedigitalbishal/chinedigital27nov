@@ -10,7 +10,7 @@ import {
   Clock,
   ArrowRight,
 } from 'lucide-react';
-import { BRAND_INFO } from '../data/chineContent';
+import { BRAND_INFO } from '../data/brandInfo';
 
 interface ProjectEstimatorModalProps {
   isOpen: boolean;

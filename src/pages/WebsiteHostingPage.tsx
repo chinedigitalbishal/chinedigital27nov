@@ -17,7 +17,7 @@ import {
   Zap,
 } from 'lucide-react';
 import { PageRoute } from '../types';
-import { BRAND_INFO } from '../data/chineContent';
+import { BRAND_INFO } from '../data/brandInfo';
 import heroHostingImg from '../assets/images/website-hosting-hero-infrastructure.webp';
 import securityPerfImg from '../assets/images/website-hosting-security-performance.webp';
 import seoTeamImg from '../assets/images/website-hosting-seo-team-review.webp';

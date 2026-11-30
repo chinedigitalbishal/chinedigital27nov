@@ -25,8 +25,11 @@ export const FuturisticBackground: React.FC<FuturisticBackgroundProps> = ({
 
     const handleResize = () => {
       if (!canvas) return;
-      width = canvas.width = window.innerWidth;
-      height = canvas.height = window.innerHeight;
+      const nextW = window.innerWidth;
+      const nextH = window.innerHeight;
+      if (nextW === width && nextH === height) return;
+      width = canvas.width = nextW;
+      height = canvas.height = nextH;
     };
     window.addEventListener('resize', handleResize, { passive: true });
 
@@ -98,14 +101,17 @@ export const FuturisticBackground: React.FC<FuturisticBackgroundProps> = ({
     let lastTime = 0;
     const draw = (now: number) => {
       animId = requestAnimationFrame(draw);
-      if (document.hidden || now - lastTime < 33) return;
+      if (document.hidden || now - lastTime < 50) return;
       lastTime = now;
       renderFrame();
     };
 
-    animId = requestAnimationFrame(draw);
+    const startTimer = window.setTimeout(() => {
+      animId = requestAnimationFrame(draw);
+    }, 450);
 
     return () => {
+      window.clearTimeout(startTimer);
       cancelAnimationFrame(animId);
       window.removeEventListener('resize', handleResize);
     };

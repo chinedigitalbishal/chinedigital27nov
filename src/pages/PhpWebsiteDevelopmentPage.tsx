@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { MotionConfig, motion } from 'motion/react';
 import {
   ArrowRight,
   Code2,
@@ -383,7 +382,6 @@ export const PhpWebsiteDevelopmentPage: React.FC<PhpWebsiteDevelopmentPageProps>
   ];
 
   return (
-    <MotionConfig reducedMotion="user">
       <div className="php-page-typography php-ct-canvas relative z-10 overflow-x-clip pb-20 sm:pb-24">
         {/* =====================================================================
             SECTION 01 — CUSTOM PHP DEVELOPERS ON THE GOLD COAST (COMPOSITION B:
@@ -394,13 +392,7 @@ export const PhpWebsiteDevelopmentPage: React.FC<PhpWebsiteDevelopmentPageProps>
           <div className={SITE_CONTAINER}>
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
               {/* Left — Verbatim Editorial Copy + Interactive PHP Code Preview */}
-              <motion.div
-                initial={{ opacity: 0, y: 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.5 }}
-                className="lg:col-span-5 space-y-6"
-              >
+              <div className="lg:col-span-5 space-y-6 chine-hero-reveal">
                 <div className="space-y-4">
                   <div className="text-xs font-mono text-[#20D5FF]">
                     01 · Gold Coast Engineering Studio
@@ -418,16 +410,10 @@ export const PhpWebsiteDevelopmentPage: React.FC<PhpWebsiteDevelopmentPageProps>
                 <div className="pt-2">
                   <PhpCodeStudioWidget />
                 </div>
-              </motion.div>
+              </div>
 
               {/* Right — Asymmetric Multi-Image Studio Collage (Visual 03 + Visual 04 + Visual 07 detail) */}
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.55, delay: 0.06 }}
-                className="lg:col-span-7 space-y-5"
-              >
+              <div className="lg:col-span-7 space-y-5 chine-hero-reveal">
                 {/* Main Hero Studio Visual 03 */}
                 <div className="group relative rounded-2xl overflow-hidden border border-white/10 bg-[#0B1020] shadow-[0_28px_70px_-24px_rgba(0,0,0,0.9)]">
                   <ResilientVisual
@@ -435,6 +421,7 @@ export const PhpWebsiteDevelopmentPage: React.FC<PhpWebsiteDevelopmentPageProps>
                     alt="High-end software engineering workstation displaying dark PHP code editor, application interface layers and relational database connections"
                     fallbackIcon={Server}
                     fallbackTitle="Custom PHP Engineering Studio"
+                    loading="eager"
                     className="w-full aspect-[16/10] object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                   />
                   <div
@@ -465,7 +452,7 @@ export const PhpWebsiteDevelopmentPage: React.FC<PhpWebsiteDevelopmentPageProps>
                     />
                   </div>
                 </div>
-              </motion.div>
+              </div>
             </div>
           </div>
         </section>
@@ -1682,6 +1669,7 @@ export const PhpWebsiteDevelopmentPage: React.FC<PhpWebsiteDevelopmentPageProps>
           </div>
         </section>
       </div>
-    </MotionConfig>
   );
 };
+
+export default PhpWebsiteDevelopmentPage;

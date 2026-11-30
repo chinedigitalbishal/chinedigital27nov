@@ -12,7 +12,7 @@ import {
   ShoppingBag,
   Sparkles,
 } from 'lucide-react';
-import { BRAND_INFO } from '../data/chineContent';
+import { BRAND_INFO } from '../data/brandInfo';
 import { getServiceCategoryBySlug } from '../data/servicesCatalog';
 import { PageRoute } from '../types';
 import customEcomHeroPhoto from '../assets/images/custom-ecommerce-development-hero-architecture.webp';

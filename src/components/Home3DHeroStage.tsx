@@ -611,7 +611,7 @@ export const Home3DHeroStage: React.FC<{ className?: string }> = ({ className = 
       {/* Subtle Top-Left Brand Lockup */}
       <div className="pointer-events-none absolute top-4 left-4 z-20 flex items-center gap-2.5 px-3 py-1.5 rounded-xl bg-[#060A17]/85 border border-white/10">
         <img
-          src="/assets/aistudio/chine-digital-logo-transparent-dark.png"
+          src="/assets/aistudio/chine-digital-logo-transparent-dark.webp"
           alt="Chine Digital"
           referrerPolicy="no-referrer"
           className="h-6 sm:h-7 w-auto object-contain"

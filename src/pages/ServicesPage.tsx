@@ -14,7 +14,7 @@ import {
 } from 'lucide-react';
 import { SERVICE_MENU_TREE } from '../data/servicesCatalog';
 import { CORE_SERVICES_6 } from '../data/coreServices';
-import { BRAND_INFO } from '../data/chineContent';
+import { BRAND_INFO } from '../data/brandInfo';
 import { PageRoute, ServiceCategoryRoute } from '../types';
 import heroStudioPhoto from '../assets/images/services-hero-studio.webp';
 import softwareCraftPhoto from '../assets/images/services-software-craft.webp';

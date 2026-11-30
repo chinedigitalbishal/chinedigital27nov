@@ -17,7 +17,7 @@ import {
   Workflow,
 } from 'lucide-react';
 import { PageRoute } from '../types';
-import { BRAND_INFO } from '../data/chineContent';
+import { BRAND_INFO } from '../data/brandInfo';
 import heroSuiteImg from '../assets/images/ai-solutions-hero-suite.webp';
 import gcEcosystemImg from '../assets/images/ai-solutions-gc-ecosystem.webp';
 import privacyShieldImg from '../assets/images/ai-solutions-privacy-shield.webp';

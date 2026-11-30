@@ -26,7 +26,7 @@ import {
   Workflow,
 } from 'lucide-react';
 import { PageRoute } from '../types';
-import { BRAND_INFO } from '../data/chineContent';
+import { BRAND_INFO } from '../data/brandInfo';
 import heroWorkflowImg from '../assets/images/business-workflow-automation-hero-command.webp';
 import pipelineArchImg from '../assets/images/business-workflow-automation-pipeline-architecture.webp';
 import mappingTeamImg from '../assets/images/business-workflow-automation-gc-mapping-team.webp';

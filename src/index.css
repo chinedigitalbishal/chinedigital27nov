@@ -21,18 +21,32 @@
 }
 
 @layer base {
+  html {
+    scroll-padding-top: 76px;
+  }
+
   html,
   body {
     font-family: var(--font-sans);
     background-color: #060A17;
     color: #FFFFFF;
     position: relative;
-    overflow-x: clip;
+    overflow-x: hidden !important;
+    width: 100%;
     transition: background-color 0.3s ease, color 0.3s ease;
   }
 
+  #page,
+  #inner-body,
+  #content {
+    overflow-x: hidden !important;
+    max-width: 100%;
+  }
+
   #root {
-    overflow-x: clip;
+    overflow-x: hidden !important;
+    width: 100%;
+    max-width: 100%;
   }
 
   body.light-theme {
@@ -44,6 +58,19 @@
     font-family: var(--font-display);
     letter-spacing: -0.02em;
   }
+}
+
+html,
+body {
+  overflow-x: hidden !important;
+  width: 100%;
+}
+
+#page,
+#inner-body,
+#content {
+  overflow-x: hidden !important;
+  max-width: 100%;
 }
 
 /* Glassmorphic Card Styles */
@@ -937,11 +964,6 @@ body.light-theme main .sb-photo-band .bg-\[\#0D1424\] {
 .chine-paused,
 .chine-paused * {
   animation-play-state: paused !important;
-}
-
-.chine-cv-section {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 760px;
 }
 
 .chine-arc-glow {

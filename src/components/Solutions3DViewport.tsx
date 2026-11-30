@@ -183,14 +183,16 @@ function createTierSurfaceTexture(
   maxAnisotropy: number
 ): THREE.CanvasTexture {
   const size = 1024;
+  const texSize = 512;
   const canvas = document.createElement('canvas');
-  canvas.width = size;
-  canvas.height = size;
+  canvas.width = texSize;
+  canvas.height = texSize;
   const ctx = canvas.getContext('2d');
   if (!ctx) {
     const fallback = new THREE.CanvasTexture(canvas);
     return fallback;
   }
+  ctx.scale(0.5, 0.5);
 
   // Deep machined silicon substrate base
   const bg = ctx.createRadialGradient(size / 2, size / 2, 60, size / 2, size / 2, size * 0.72);
@@ -520,11 +522,13 @@ function createTierSurfaceTexture(
  */
 function createStudioFloorTexture(maxAnisotropy: number): THREE.CanvasTexture {
   const size = 1024;
+  const texSize = 512;
   const canvas = document.createElement('canvas');
-  canvas.width = size;
-  canvas.height = size;
+  canvas.width = texSize;
+  canvas.height = texSize;
   const ctx = canvas.getContext('2d');
   if (ctx) {
+    ctx.scale(0.5, 0.5);
     const cx = size / 2;
     const cy = size / 2;
 
@@ -670,7 +674,7 @@ export const Solutions3DViewport: React.FC<Solutions3DViewportProps> = ({
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.18;
-    renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, 1.5));
 
     const maxAnisotropy = Math.min(renderer.capabilities.getMaxAnisotropy() || 4, 8);
 

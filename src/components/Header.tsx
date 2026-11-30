@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useLayoutEffect, useRef } from 'react';
 import {
   ChevronDown,
   ChevronRight,
@@ -56,6 +56,7 @@ export const Header: React.FC<HeaderProps> = ({
   isDarkMode = true,
 }) => {
   const [isScrolled, setIsScrolled] = useState(false);
+  const [spacerHeight, setSpacerHeight] = useState<number>(71);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [openDropdownKey, setOpenDropdownKey] = useState<string | null>(null);
   const [expandedMobileKey, setExpandedMobileKey] = useState<string | null>(null);
@@ -78,6 +79,22 @@ export const Header: React.FC<HeaderProps> = ({
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  useLayoutEffect(() => {
+    const el = headerRef.current;
+    if (!el) return;
+    const updateHeight = () => {
+      if (window.scrollY <= 15 && !openDropdownKey && !mobileMenuOpen) {
+        const measured = el.offsetHeight;
+        if (measured > 0) setSpacerHeight(measured);
+      }
+    };
+    updateHeight();
+    if (typeof ResizeObserver === 'undefined') return;
+    const ro = new ResizeObserver(updateHeight);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [openDropdownKey, mobileMenuOpen]);
 
   // Close menus on outside click or Escape key
   useEffect(() => {
@@ -215,13 +232,15 @@ export const Header: React.FC<HeaderProps> = ({
   const headerBgClass =
     isScrolled || openDropdownKey !== null || mobileMenuOpen
       ? 'bg-[#070B14]/95 backdrop-blur-md border-b border-[#1677FF]/20 shadow-[0_10px_28px_-14px_rgba(0,0,0,0.8)] py-2.5'
-      : 'bg-transparent border-b border-white/5 py-3.5';
+      : 'bg-[#070B14]/85 backdrop-blur-sm border-b border-white/5 py-3.5';
 
   return (
-    <header
-      ref={headerRef}
-      className={`sticky top-0 z-50 w-full transition-[padding,background-color,border-color,box-shadow] duration-200 ${headerBgClass}`}
-    >
+    <>
+      <div style={{ height: spacerHeight }} aria-hidden="true" className="w-full shrink-0" />
+      <header
+        ref={headerRef}
+        className={`fixed top-0 left-0 right-0 z-50 w-full transition-[padding,background-color,border-color,box-shadow] duration-200 ${headerBgClass}`}
+      >
       <div className="max-w-[1440px] mx-auto px-3 sm:px-6 lg:px-8 relative">
         <div className="flex items-center justify-between gap-3 2xl:gap-6">
           {/* Zone 1: Official Chine Digital Logo */}
@@ -1048,6 +1067,7 @@ export const Header: React.FC<HeaderProps> = ({
           </div>
         )}
       </div>
-    </header>
+      </header>
+    </>
   );
 };

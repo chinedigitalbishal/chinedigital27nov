@@ -22,7 +22,7 @@ import {
   Wrench,
 } from 'lucide-react';
 import { PageRoute } from '../types';
-import { BRAND_INFO } from '../data/chineContent';
+import { BRAND_INFO } from '../data/brandInfo';
 import automationHeroImg from '../assets/images/ai-automation-hero-workflows.webp';
 import gcTeamImg from '../assets/images/ai-automation-gc-team.webp';
 import oversightControlImg from '../assets/images/ai-automation-oversight-control.webp';

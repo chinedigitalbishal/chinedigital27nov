@@ -22,7 +22,7 @@ import {
   Sparkles,
   Store,
 } from 'lucide-react';
-import { BRAND_INFO } from '../data/chineContent';
+import { BRAND_INFO } from '../data/brandInfo';
 import { getServiceCategoryBySlug } from '../data/servicesCatalog';
 import { PageRoute } from '../types';
 import localSeoHeroPhoto from '../assets/images/local-seo-hero-photo.webp';

@@ -82,10 +82,10 @@ export const Spatial3DStage: React.FC<Spatial3DStageProps> = ({
       {showPlinthShadow && (
         <div
           aria-hidden="true"
-          className="pointer-events-none mx-auto mt-5 h-6 w-[84%] rounded-full blur-2xl transition-transform duration-300"
+          className="pointer-events-none mx-auto mt-5 h-7 w-[88%] rounded-full transition-transform duration-300"
           style={{
             background:
-              'radial-gradient(ellipse at center, rgba(22, 119, 255, 0.34) 0%, rgba(0, 212, 255, 0.16) 45%, transparent 78%)',
+              'radial-gradient(ellipse at center, rgba(22, 119, 255, 0.28) 0%, rgba(0, 212, 255, 0.12) 42%, transparent 74%)',
             transform: `translateX(${(-tilt.ry * 1.1).toFixed(1)}px) scaleX(${tilt.hovered ? 0.96 : 1})`,
           }}
         />

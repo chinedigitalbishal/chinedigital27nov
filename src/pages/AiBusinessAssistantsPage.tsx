@@ -29,7 +29,7 @@ import {
   Wrench,
 } from 'lucide-react';
 import { PageRoute } from '../types';
-import { BRAND_INFO } from '../data/chineContent';
+import { BRAND_INFO } from '../data/brandInfo';
 import assistantHeroImg from '../assets/images/ai-business-assistants-hero-workspace.webp';
 import systemsBridgeImg from '../assets/images/ai-business-assistants-systems-bridge.webp';
 import humanControlsImg from '../assets/images/ai-business-assistants-human-controls.webp';

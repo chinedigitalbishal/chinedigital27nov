@@ -5,7 +5,10 @@ export type CoreRoute =
   | 'portfolio'
   | 'case-studies'
   | 'faqs'
-  | 'contact';
+  | 'contact'
+  | 'make-payment'
+  | 'payment-success'
+  | 'payment-failed';
 
 export type ServiceCategoryRoute =
   | 'service-ai'

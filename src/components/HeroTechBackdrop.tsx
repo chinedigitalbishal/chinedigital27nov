@@ -202,7 +202,10 @@ export const HeroTechBackdrop: React.FC = () => {
       />
 
       {/* 3. Continuous Upward-Scrolling HTML/CSS Programming Code Columns */}
-      <div className="absolute inset-0 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6 px-3 sm:px-6 overflow-hidden">
+      <div
+        className="absolute inset-0 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6 px-3 sm:px-6 overflow-hidden"
+        style={{ contain: 'layout style paint' }}
+      >
         {SCROLLING_CODE_COLUMNS.map((col) => (
           <div
             key={col.id}
@@ -225,29 +228,29 @@ export const HeroTechBackdrop: React.FC = () => {
         ))}
       </div>
 
-      {/* 4. Blue, Cyan & Purple Ambient Light Ribbons */}
+      {/* 4. Blue, Cyan & Purple Ambient Light Ribbons (pure radial gradients without GPU blur pass) */}
       <div
-        className="absolute -top-24 right-[10%] w-[520px] h-[420px] rounded-full blur-[120px] opacity-35"
+        className="absolute -top-24 right-[8%] w-[620px] h-[520px] rounded-full opacity-35"
         style={{
           background:
-            'radial-gradient(circle, rgba(24, 213, 255, 0.55) 0%, rgba(129, 85, 255, 0.42) 52%, transparent 74%)',
+            'radial-gradient(circle, rgba(24, 213, 255, 0.42) 0%, rgba(129, 85, 255, 0.24) 42%, transparent 72%)',
         }}
       />
       <div
-        className="absolute -bottom-28 right-[26%] w-[460px] h-[340px] rounded-full blur-[110px] opacity-30"
+        className="absolute -bottom-28 right-[24%] w-[560px] h-[440px] rounded-full opacity-30"
         style={{
           background:
-            'radial-gradient(circle, rgba(180, 77, 255, 0.55) 0%, rgba(8, 124, 255, 0.35) 55%, transparent 76%)',
+            'radial-gradient(circle, rgba(180, 77, 255, 0.42) 0%, rgba(8, 124, 255, 0.22) 44%, transparent 72%)',
         }}
       />
 
       {/* 5. Soft Ambient Floating Spark Particles */}
       <div className="absolute inset-0 overflow-hidden opacity-60">
-        <span className="absolute top-[18%] left-[44%] w-1.5 h-1.5 rounded-full bg-[#18D5FF] blur-[0.5px]" />
-        <span className="absolute top-[30%] right-[14%] w-2 h-2 rounded-full bg-[#B44DFF] blur-[1px]" />
-        <span className="absolute top-[64%] left-[48%] w-1.5 h-1.5 rounded-full bg-[#238BFF] blur-[0.5px]" />
-        <span className="absolute bottom-[22%] right-[8%] w-1.5 h-1.5 rounded-full bg-[#18D5FF] blur-[0.5px]" />
-        <span className="absolute top-[14%] right-[36%] w-1.5 h-1.5 rounded-full bg-[#8155FF] blur-[0.5px]" />
+        <span className="absolute top-[18%] left-[44%] w-1.5 h-1.5 rounded-full bg-[#18D5FF]" />
+        <span className="absolute top-[30%] right-[14%] w-2 h-2 rounded-full bg-[#B44DFF]" />
+        <span className="absolute top-[64%] left-[48%] w-1.5 h-1.5 rounded-full bg-[#238BFF]" />
+        <span className="absolute bottom-[22%] right-[8%] w-1.5 h-1.5 rounded-full bg-[#18D5FF]" />
+        <span className="absolute top-[14%] right-[36%] w-1.5 h-1.5 rounded-full bg-[#8155FF]" />
       </div>
 
       {/* 6. Readability Scrim: desktop left-to-right fade, mobile top-to-bottom so text is legible and lower image section shines with code */}

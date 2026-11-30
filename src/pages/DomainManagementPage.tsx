@@ -16,7 +16,7 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import { PageRoute } from '../types';
-import { BRAND_INFO } from '../data/chineContent';
+import { BRAND_INFO } from '../data/brandInfo';
 import heroConsoleImg from '../assets/images/domain-management-hero-console.webp';
 import dnsSecurityImg from '../assets/images/domain-management-dns-security.webp';
 import agencyTeamImg from '../assets/images/domain-management-agency-team.webp';

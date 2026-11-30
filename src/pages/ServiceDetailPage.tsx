@@ -11,7 +11,8 @@ import {
   Sparkles,
   Zap,
 } from 'lucide-react';
-import { SERVICES_DATA, BRAND_INFO } from '../data/chineContent';
+import { BRAND_INFO } from '../data/brandInfo';
+import { SERVICES_DATA } from '../data/servicesData';
 import {
   getServiceCategoryBySlug,
   getSubServiceBySlug,

@@ -22,7 +22,7 @@ import {
   Star,
   Video,
 } from 'lucide-react';
-import { BRAND_INFO } from '../data/chineContent';
+import { BRAND_INFO } from '../data/brandInfo';
 import { PageRoute } from '../types';
 import aboutAgencyHqImg from '../assets/images/about-goldcoast-agency-hq.webp';
 import aboutVideoReviewImg from '../assets/images/about-client-video-review.webp';

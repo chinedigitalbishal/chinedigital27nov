@@ -17,7 +17,7 @@ import {
   Wrench,
 } from 'lucide-react';
 import { PageRoute } from '../types';
-import { BRAND_INFO } from '../data/chineContent';
+import { BRAND_INFO } from '../data/brandInfo';
 import heroMaintImg from '../assets/images/website-maintenance-hero-dashboard.webp';
 import platformArchImg from '../assets/images/website-maintenance-platform-architecture.webp';
 import supportTeamImg from '../assets/images/website-maintenance-gc-support-team.webp';

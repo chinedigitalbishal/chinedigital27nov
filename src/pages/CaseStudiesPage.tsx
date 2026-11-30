@@ -16,6 +16,7 @@ import casePacePaintingImg from '../assets/images/case-studies-pacepainting.webp
 import caseClaassenMechanicalImg from '../assets/images/case-studies-claassenmechanical.webp';
 import portfolioClPoolsImg from '../assets/images/chine-digital-portfolio-clpools.webp';
 import portfolioDougsFencingImg from '../assets/images/chine-digital-portfolio-dougsfencing.webp';
+import caseAdvanceElectricalImg from '../assets/images/case-studies-advanceelectrical.webp';
 
 interface CaseStudiesPageProps {
   onNavigate: (route: PageRoute) => void;
@@ -152,8 +153,9 @@ const MORE_PROJECTS: CaseStudyCardData[] = [
       'For electrician websites, visitors generally need to understand the services provided, coverage areas and how to request help. Chine Digital has confirmed the broad service categories for this client, but the supplied URL currently points to a Tasmanian business. The correct Perth project website and brand name need confirmation.',
     pendingLabel: 'Website link to be confirmed',
     location: 'Perth, WA',
+    image: caseAdvanceElectricalImg,
     imageAlt:
-      'Illustrative cover for Advance Electrical, Perth electrical services project awaiting URL confirmation',
+      'Website preview for Advance Electrical, Perth electrical services project',
     coverVariant: 'electric',
   },
 ];

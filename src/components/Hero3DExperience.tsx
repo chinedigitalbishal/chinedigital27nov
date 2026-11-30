@@ -274,7 +274,7 @@ function createChineLogoMedallionTexture(
 
     texture.needsUpdate = true;
   };
-  img.src = '/assets/aistudio/chine-digital-logo-transparent.png';
+  img.src = '/assets/aistudio/chine-digital-logo-transparent.webp';
 
   return texture;
 }

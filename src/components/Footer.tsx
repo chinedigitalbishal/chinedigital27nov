@@ -1,15 +1,17 @@
 import React from 'react';
 import {
   ArrowUpRight,
+  CreditCard,
   Facebook,
   Instagram,
   Linkedin,
+  Lock,
   Mail,
   MapPin,
   Phone,
 } from 'lucide-react';
 import { ChineLogo } from './ChineLogo';
-import { BRAND_INFO } from '../data/chineContent';
+import { BRAND_INFO } from '../data/brandInfo';
 import { PageRoute, SubServiceRoute } from '../types';
 
 interface FooterProps {
@@ -99,6 +101,7 @@ const IMPORTANT_LINKS: { label: string; route?: PageRoute; sectionId?: string; b
   { label: 'Case Studies', route: 'case-studies', badge: 'Proof' },
   { label: 'FAQs', route: 'faqs' },
   { label: 'Blog & Insights', sectionId: 'insights-section' },
+  { label: 'Make Payment', route: 'make-payment', badge: 'Pay' },
   { label: 'Contact Us', route: 'contact' },
 ];
 
@@ -138,7 +141,11 @@ export const Footer: React.FC<FooterProps> = ({
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-32 bg-[#1677FF]/10 blur-[100px] rounded-full"
+        className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[min(600px,95%)] h-36 rounded-full"
+        style={{
+          background:
+            'radial-gradient(ellipse at 50% 0%, rgba(22, 119, 255, 0.16) 0%, rgba(22, 119, 255, 0.05) 45%, transparent 75%)',
+        }}
       />
 
       {/* Industrial Geometric Tech Grid Watermark */}
@@ -211,6 +218,26 @@ export const Footer: React.FC<FooterProps> = ({
                 </div>
                 <span className="text-xs text-white font-medium">{BRAND_INFO.location}</span>
               </div>
+            </div>
+
+            {/* Make Payment CTA Button */}
+            <div className="pt-1">
+              <button
+                type="button"
+                onClick={() => {
+                  onNavigate('make-payment');
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold text-white cursor-pointer transition-all duration-200 hover:-translate-y-0.5"
+                style={{
+                  background: 'linear-gradient(95deg, #087BFF 0%, #20CFFF 100%)',
+                  boxShadow: '0 10px 24px -8px rgba(8, 123, 255, 0.55)',
+                }}
+              >
+                <CreditCard className="w-3.5 h-3.5 shrink-0" />
+                <span>Make Payment</span>
+                <Lock className="w-3 h-3 text-white/90 shrink-0" />
+              </button>
             </div>
 
             {/* Social Channels with Electric Border Accents */}

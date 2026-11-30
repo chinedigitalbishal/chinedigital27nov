@@ -512,20 +512,21 @@ export const HeroDeveloperStudio: React.FC<HeroDeveloperStudioProps> = ({
             <stop offset="85%" stopColor="#238BFF" stopOpacity="0.75" />
             <stop offset="100%" stopColor="#8155FF" stopOpacity="0.12" />
           </linearGradient>
-          <filter id="chineOrbitBlur" x="-15%" y="-30%" width="130%" height="160%">
-            <feGaussianBlur stdDeviation="5" result="blur" />
-            <feMerge>
-              <feMergeNode in="blur" />
-              <feMergeNode in="SourceGraphic" />
-            </feMerge>
-          </filter>
         </defs>
         <path
           d="M 55 210 Q 360 -20 665 185"
           fill="none"
           stroke="url(#chineOrbitStroke)"
+          strokeWidth="11"
+          strokeOpacity="0.22"
+          strokeLinecap="round"
+        />
+        <path
+          d="M 55 210 Q 360 -20 665 185"
+          fill="none"
+          stroke="url(#chineOrbitStroke)"
           strokeWidth="3.2"
-          filter="url(#chineOrbitBlur)"
+          strokeLinecap="round"
         />
         <path
           d="M 85 228 Q 360 16 640 202"
@@ -573,7 +574,7 @@ export const HeroDeveloperStudio: React.FC<HeroDeveloperStudioProps> = ({
 
       {/* 3. Left-Rear Glass Floating Panel — Interactive Creative Design Studio */}
       <div
-        className="hidden sm:block text-left absolute z-10 top-[24%] left-[0%] sm:left-[2%] lg:left-[1%] w-[218px] lg:w-[258px] rounded-2xl border border-[#18D5FF]/45 bg-[#081329]/82 backdrop-blur-md overflow-hidden chine-panel-drift transition-all duration-300 hover:border-[#18D5FF]"
+        className="hidden sm:block text-left absolute z-10 top-[24%] left-[0%] sm:left-[2%] lg:left-[1%] w-[218px] lg:w-[258px] rounded-2xl border border-[#18D5FF]/45 bg-[#081329]/92 overflow-hidden chine-panel-drift transition-all duration-300 hover:border-[#18D5FF]"
         style={{
           boxShadow: `0 22px 48px -18px ${activePalette.hex}55, inset 0 1px 0 rgba(255, 255, 255, 0.22)`,
           transform: 'perspective(950px) rotateY(8deg)',
@@ -660,7 +661,7 @@ export const HeroDeveloperStudio: React.FC<HeroDeveloperStudioProps> = ({
 
       {/* 4. Right-Rear Glass Floating Panel — Live Interactive Web Development IDE Synced to Tech Logos */}
       <div
-        className="hidden sm:block absolute z-10 top-[21%] right-[0%] sm:right-[1%] lg:right-[0%] w-[250px] lg:w-[300px] rounded-2xl border bg-[#071024]/88 backdrop-blur-md overflow-hidden chine-panel-drift transition-colors duration-300"
+        className="hidden sm:block absolute z-10 top-[21%] right-[0%] sm:right-[1%] lg:right-[0%] w-[250px] lg:w-[300px] rounded-2xl border bg-[#071024]/94 overflow-hidden chine-panel-drift transition-colors duration-300"
         style={{
           animationDelay: '1.2s',
           borderColor: activeTech.border,
@@ -707,15 +708,15 @@ export const HeroDeveloperStudio: React.FC<HeroDeveloperStudioProps> = ({
         {/* Soft Ambient Rim Halo Behind Developer (No Box, Pure Atmospheric Light) */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-12 top-12 bottom-6 rounded-full blur-[70px] opacity-40 transition-colors duration-500"
+          className="pointer-events-none absolute inset-x-4 top-6 bottom-0 rounded-full opacity-45 transition-colors duration-500"
           style={{
-            background: `radial-gradient(circle at 50% 55%, rgba(24, 213, 255, 0.45) 0%, ${activePalette.hex}44 48%, transparent 74%)`,
+            background: `radial-gradient(circle at 50% 55%, rgba(24, 213, 255, 0.36) 0%, ${activePalette.hex}33 44%, transparent 72%)`,
           }}
         />
 
         {/* Mobile & Small Screen Live IDE & Coding Atmosphere Behind Developer */}
         <div
-          className="sm:hidden pointer-events-none absolute inset-x-2 top-0 bottom-6 z-0 rounded-2xl border overflow-hidden backdrop-blur-md transition-all duration-500"
+          className="sm:hidden pointer-events-none absolute inset-x-2 top-0 bottom-6 z-0 rounded-2xl border overflow-hidden transition-all duration-500"
           style={{
             borderColor: activeTech.border,
             background:
@@ -825,8 +826,9 @@ export const HeroDeveloperStudio: React.FC<HeroDeveloperStudioProps> = ({
           alt="Software developer wearing glasses and headphones actively coding on a MacBook Pro with Apple logo"
           width={1000}
           height={747}
+          loading="eager"
           fetchPriority="high"
-          decoding="async"
+          decoding="sync"
           referrerPolicy="no-referrer"
           className="relative z-10 w-full h-auto object-contain block select-none drop-shadow-[0_24px_38px_rgba(0,0,0,0.85)]"
           style={{
@@ -838,7 +840,7 @@ export const HeroDeveloperStudio: React.FC<HeroDeveloperStudioProps> = ({
 
       {/* 6. Lower-Left Floating Glass Panel — Interactive Digital Marketing & SEO Analytics */}
       <div
-        className="hidden sm:flex flex-col text-left absolute z-30 bottom-[3%] left-[0%] lg:left-[2%] w-[212px] lg:w-[238px] rounded-2xl border border-[#8155FF]/50 bg-[#081228]/88 backdrop-blur-md p-3 transition-all duration-300 hover:border-[#18D5FF]"
+        className="hidden sm:flex flex-col text-left absolute z-30 bottom-[3%] left-[0%] lg:left-[2%] w-[212px] lg:w-[238px] rounded-2xl border border-[#8155FF]/50 bg-[#081228]/94 p-3 transition-all duration-300 hover:border-[#18D5FF]"
         style={{
           boxShadow:
             '0 20px 44px -14px rgba(0, 0, 0, 0.85), 0 0 24px -8px rgba(129, 85, 255, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.2)',

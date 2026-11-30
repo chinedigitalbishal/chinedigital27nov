@@ -31,7 +31,7 @@ import {
   Receipt,
   Network,
 } from 'lucide-react';
-import { BRAND_INFO } from '../data/chineContent';
+import { BRAND_INFO } from '../data/brandInfo';
 import { PageRoute } from '../types';
 
 // High-resolution relatable images for E-commerce website design

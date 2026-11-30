@@ -3,6 +3,7 @@ import { Header } from './components/Header';
 import { Footer } from './components/Footer';
 import { FuturisticBackground } from './components/FuturisticBackground';
 import { PageRoute, PortfolioProject } from './types';
+import type { VerifiedPaymentReceipt } from './services/paypalClient';
 import {
   ALL_SERVICE_CATEGORY_ROUTES,
   ALL_SUB_SERVICE_ROUTES,
@@ -10,19 +11,37 @@ import {
   getSubServiceBySlug,
 } from './data/servicesCatalog';
 
-const PageBanner = React.lazy(() => import('./components/PageBanner').then((m) => ({ default: m.PageBanner })));
+const loadPageBanner = () => import('./components/PageBanner').then((m) => ({ default: m.PageBanner }));
+const loadHomePage = () => import('./pages/HomePage').then((m) => ({ default: m.HomePage }));
+const loadAboutPage = () => import('./pages/AboutPage').then((m) => ({ default: m.AboutPage }));
+const loadServicesPage = () => import('./pages/ServicesPage').then((m) => ({ default: m.ServicesPage }));
+const loadServiceDetailPage = () => import('./pages/ServiceDetailPage').then((m) => ({ default: m.ServiceDetailPage }));
+const loadPhpWebsiteDevelopmentPage = () => import('./pages/PhpWebsiteDevelopmentPage').then((m) => ({ default: m.PhpWebsiteDevelopmentPage }));
+const loadPortfolioPage = () => import('./pages/PortfolioPage').then((m) => ({ default: m.PortfolioPage }));
+const loadCaseStudiesPage = () => import('./pages/CaseStudiesPage').then((m) => ({ default: m.CaseStudiesPage }));
+const loadFaqsPage = () => import('./pages/FaqsPage').then((m) => ({ default: m.FaqsPage }));
+const loadContactPage = () => import('./pages/ContactPage').then((m) => ({ default: m.ContactPage }));
+const loadMakePaymentPage = () => import('./pages/MakePaymentPage').then((m) => ({ default: m.MakePaymentPage }));
+const loadPaymentSuccessPage = () => import('./pages/PaymentSuccessPage').then((m) => ({ default: m.PaymentSuccessPage }));
+const loadPaymentFailedPage = () => import('./pages/PaymentFailedPage').then((m) => ({ default: m.PaymentFailedPage }));
+
+const PageBanner = React.lazy(loadPageBanner);
 const ProjectEstimatorModal = React.lazy(() => import('./components/ProjectEstimatorModal').then((m) => ({ default: m.ProjectEstimatorModal })));
 const ProjectDetailModal = React.lazy(() => import('./components/ProjectDetailModal').then((m) => ({ default: m.ProjectDetailModal })));
 const LegalAndSitemapModals = React.lazy(() => import('./components/LegalAndSitemapModals').then((m) => ({ default: m.LegalAndSitemapModals })));
 
-const HomePage = React.lazy(() => import('./pages/HomePage').then((m) => ({ default: m.HomePage })));
-const AboutPage = React.lazy(() => import('./pages/AboutPage').then((m) => ({ default: m.AboutPage })));
-const ServicesPage = React.lazy(() => import('./pages/ServicesPage').then((m) => ({ default: m.ServicesPage })));
-const ServiceDetailPage = React.lazy(() => import('./pages/ServiceDetailPage').then((m) => ({ default: m.ServiceDetailPage })));
-const PortfolioPage = React.lazy(() => import('./pages/PortfolioPage').then((m) => ({ default: m.PortfolioPage })));
-const CaseStudiesPage = React.lazy(() => import('./pages/CaseStudiesPage').then((m) => ({ default: m.CaseStudiesPage })));
-const FaqsPage = React.lazy(() => import('./pages/FaqsPage').then((m) => ({ default: m.FaqsPage })));
-const ContactPage = React.lazy(() => import('./pages/ContactPage').then((m) => ({ default: m.ContactPage })));
+const HomePage = React.lazy(loadHomePage);
+const AboutPage = React.lazy(loadAboutPage);
+const ServicesPage = React.lazy(loadServicesPage);
+const ServiceDetailPage = React.lazy(loadServiceDetailPage);
+const PhpWebsiteDevelopmentPage = React.lazy(loadPhpWebsiteDevelopmentPage);
+const PortfolioPage = React.lazy(loadPortfolioPage);
+const CaseStudiesPage = React.lazy(loadCaseStudiesPage);
+const FaqsPage = React.lazy(loadFaqsPage);
+const ContactPage = React.lazy(loadContactPage);
+const MakePaymentPage = React.lazy(loadMakePaymentPage);
+const PaymentSuccessPage = React.lazy(loadPaymentSuccessPage);
+const PaymentFailedPage = React.lazy(loadPaymentFailedPage);
 
 const VALID_ROUTES: string[] = [
   'home',
@@ -32,11 +51,60 @@ const VALID_ROUTES: string[] = [
   'case-studies',
   'faqs',
   'contact',
+  'make-payment',
+  'payment-success',
+  'payment-failed',
   ...ALL_SERVICE_CATEGORY_ROUTES,
   ...ALL_SUB_SERVICE_ROUTES,
 ];
 
-function resolveRouteAlias(rawSlug: string): string {
+function resolveRouteAlias(rawSlugInput: string): string {
+  const categorySegments: Record<string, string> = {
+    'ai-software-solutions': 'service-ai',
+    'software-development': 'service-software',
+    'digital-marketing': 'service-marketing',
+    ecommerce: 'service-ecommerce',
+    'website-design-development': 'service-web',
+    'website-support-maintenance': 'service-support',
+  };
+
+  let rawSlug = rawSlugInput
+    .toLowerCase()
+    .replace(/^\/+|\/+$/g, '')
+    .replace(
+      /^(?:services|service|service-web)(?:\/(?:ai-software-solutions|software-development|digital-marketing|ecommerce|website-design-development|website-support-maintenance))?\//,
+      ''
+    )
+    .trim();
+
+  if (categorySegments[rawSlug]) return categorySegments[rawSlug];
+  if (
+    rawSlug === 'php-website-development' ||
+    rawSlug === 'php-website-developmen' ||
+    rawSlug === 'php-website-development-gold-coast' ||
+    rawSlug === 'php-web-development' ||
+    rawSlug === 'php-development' ||
+    rawSlug === 'php'
+  ) {
+    return 'php-website-development';
+  }
+  if (
+    rawSlug === 'make-payment' ||
+    rawSlug === 'payment' ||
+    rawSlug === 'pay' ||
+    rawSlug === 'pay-online' ||
+    rawSlug === 'checkout'
+  ) {
+    return 'make-payment';
+  }
+  if (rawSlug === 'payment-success') return 'payment-success';
+  if (
+    rawSlug === 'payment-failed' ||
+    rawSlug === 'payment-cancelled' ||
+    rawSlug === 'payment-cancel'
+  ) {
+    return 'payment-failed';
+  }
   if (rawSlug === 'faq' || rawSlug === 'faqs') return 'faqs';
   if (rawSlug === 'google-ads-gold-coast') return 'google-ads';
   if (rawSlug === 'digital-services-gold-coast') return 'services';
@@ -57,9 +125,6 @@ function resolveRouteAlias(rawSlug: string): string {
   }
   if (rawSlug === 'web-application-development-gold-coast') {
     return 'web-application-development';
-  }
-  if (rawSlug === 'php-website-development-gold-coast') {
-    return 'php-website-development';
   }
   if (rawSlug === 'small-business-website-design-gold-coast') {
     return 'small-business-website-design';
@@ -279,12 +344,51 @@ function getInitialRoute(): PageRoute {
   return 'home';
 }
 
+// Kick off chunk preload in parallel before first React render to eliminate lazy waterfalls
+if (typeof window !== 'undefined') {
+  const initial = getInitialRoute();
+  if (initial === 'home') {
+    void loadHomePage();
+  } else {
+    if (
+      initial !== 'case-studies' &&
+      initial !== 'service-industries' &&
+      initial !== 'faqs' &&
+      initial !== 'make-payment' &&
+      initial !== 'payment-success' &&
+      initial !== 'payment-failed'
+    ) {
+      void loadPageBanner();
+    }
+    if (initial === 'about') void loadAboutPage();
+    else if (initial === 'services') void loadServicesPage();
+    else if (initial === 'portfolio') void loadPortfolioPage();
+    else if (initial === 'case-studies') void loadCaseStudiesPage();
+    else if (initial === 'faqs') void loadFaqsPage();
+    else if (initial === 'contact') void loadContactPage();
+    else if (initial === 'make-payment') void loadMakePaymentPage();
+    else if (initial === 'payment-success') void loadPaymentSuccessPage();
+    else if (initial === 'payment-failed') void loadPaymentFailedPage();
+    else if (initial === 'php-website-development') {
+      void loadPhpWebsiteDevelopmentPage();
+    } else {
+      void loadServiceDetailPage();
+    }
+  }
+}
+
 export default function App() {
   const [currentRoute, setCurrentRoute] = useState<PageRoute>(getInitialRoute);
   const [isEstimatorOpen, setIsEstimatorOpen] = useState(false);
   const [selectedProject, setSelectedProject] = useState<PortfolioProject | null>(null);
   const [legalModalType, setLegalModalType] = useState<'privacy' | 'terms' | 'sitemap' | null>(null);
   const [contactInitialService, setContactInitialService] = useState('Website Design & Development');
+  const [verifiedReceipt, setVerifiedReceipt] = useState<VerifiedPaymentReceipt | null>(null);
+  const [paymentFailureInfo, setPaymentFailureInfo] = useState<{
+    reason: string;
+    code?: string;
+    reference?: string;
+  } | null>(null);
   const isDarkMode = true;
 
   // Ensure dark theme is always active
@@ -292,20 +396,20 @@ export default function App() {
     document.body.classList.remove('light-theme');
   }, []);
 
-  // Sync clean path-based URLs (no #) for deep-linking across all routes & sub-pages
+  // Sync clean path-based URLs (no #) while preserving query strings (e.g. PayPal return token & ref)
   useEffect(() => {
     const handleLocationChange = () => {
       const targetRoute = getInitialRoute();
       setCurrentRoute(targetRoute);
       const cleanPath = getRoutePath(targetRoute);
       if (window.location.hash || window.location.pathname !== cleanPath) {
-        window.history.replaceState({}, '', cleanPath);
+        window.history.replaceState({}, '', `${cleanPath}${window.location.search}`);
       }
     };
 
     const cleanPath = getRoutePath(currentRoute);
     if (window.location.hash || window.location.pathname !== cleanPath) {
-      window.history.replaceState({}, '', cleanPath);
+      window.history.replaceState({}, '', `${cleanPath}${window.location.search}`);
     }
 
     window.addEventListener('hashchange', handleLocationChange);
@@ -332,6 +436,9 @@ export default function App() {
       'industries-cleaning':
         'Cleaning Company Website Design Gold Coast | Chine Digital',
       contact: 'Contact Us & Project Estimation | CHINE DIGITAL',
+      'make-payment': 'Make a Secure Online Payment | Chine Digital',
+      'payment-success': 'Payment Successful | Chine Digital',
+      'payment-failed': 'Payment Could Not Be Completed | Chine Digital',
     };
 
     if (subPage) {
@@ -872,16 +979,34 @@ export default function App() {
     handleNavigate('contact');
   };
 
+  const handlePaymentSuccess = (receipt: VerifiedPaymentReceipt) => {
+    setVerifiedReceipt(receipt);
+    setPaymentFailureInfo(null);
+    setCurrentRoute('payment-success');
+    const nextPath = `/payment-success?ref=${encodeURIComponent(receipt.paymentReference)}`;
+    window.history.pushState({}, '', nextPath);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handlePaymentFailed = (info: { reason: string; code?: string; reference?: string }) => {
+    setPaymentFailureInfo(info);
+    setCurrentRoute('payment-failed');
+    window.history.pushState({}, '', '/payment-failed');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   const isServiceDetailView =
     currentRoute.startsWith('service-') ||
     (ALL_SUB_SERVICE_ROUTES as string[]).includes(currentRoute);
 
   return (
     <div
-      className={`min-h-screen flex flex-col selection:bg-[#1677FF] selection:text-white relative transition-colors duration-300 ${
+      id="page"
+      className={`min-h-screen flex flex-col selection:bg-[#1677FF] selection:text-white relative transition-colors duration-300 w-full max-w-full ${
         isDarkMode ? 'bg-[#070B14] text-white' : 'bg-[#F8FAFC] text-[#0F172A]'
       }`}
     >
+      <div id="inner-body" className="min-h-screen flex flex-col w-full max-w-full relative">
       {/* Dynamic Animated Futuristic Background */}
       <FuturisticBackground isDarkMode={isDarkMode} />
 
@@ -894,11 +1019,14 @@ export default function App() {
       />
 
       {/* Main Page Content */}
-      <main className="flex-1 w-full relative z-10 overflow-x-clip">
+      <main id="content" className="flex-1 w-full max-w-full relative z-10">
         {currentRoute !== 'home' &&
           currentRoute !== 'case-studies' &&
           currentRoute !== 'service-industries' &&
-          currentRoute !== 'faqs' && (
+          currentRoute !== 'faqs' &&
+          currentRoute !== 'make-payment' &&
+          currentRoute !== 'payment-success' &&
+          currentRoute !== 'payment-failed' && (
           <React.Suspense fallback={<div className="h-44 sm:h-52 border-b border-white/10 bg-[#070B14]" />}>
             <PageBanner
               currentRoute={currentRoute}
@@ -931,7 +1059,14 @@ export default function App() {
           />
         )}
 
-        {isServiceDetailView && (
+        {currentRoute === 'php-website-development' && (
+          <PhpWebsiteDevelopmentPage
+            onNavigate={handleNavigate}
+            onOpenEstimator={() => setIsEstimatorOpen(true)}
+          />
+        )}
+
+        {isServiceDetailView && currentRoute !== 'php-website-development' && (
           <ServiceDetailPage
             slug={currentRoute}
             onNavigate={handleNavigate}
@@ -963,6 +1098,28 @@ export default function App() {
 
         {currentRoute === 'contact' && (
           <ContactPage initialService={contactInitialService} />
+        )}
+
+        {currentRoute === 'make-payment' && (
+          <MakePaymentPage
+            onNavigate={handleNavigate}
+            onPaymentSuccess={handlePaymentSuccess}
+            onPaymentFailed={handlePaymentFailed}
+          />
+        )}
+
+        {currentRoute === 'payment-success' && (
+          <PaymentSuccessPage
+            initialReceipt={verifiedReceipt}
+            onNavigate={handleNavigate}
+          />
+        )}
+
+        {currentRoute === 'payment-failed' && (
+          <PaymentFailedPage
+            failureInfo={paymentFailureInfo}
+            onNavigate={handleNavigate}
+          />
         )}
         </React.Suspense>
       </main>
@@ -1002,6 +1159,7 @@ export default function App() {
           />
         )}
       </React.Suspense>
+      </div>
     </div>
   );
 }
