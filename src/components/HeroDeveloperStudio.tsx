@@ -2,10 +2,20 @@ import React, { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, BarChart3, Code2, Palette, TrendingUp } from 'lucide-react';
 import { PageRoute } from '../types';
 import developerCutoutPng from '../assets/images/home-dev-macbook-cutout.webp';
-import { FLOATING_TECH_LOGOS, TechId } from './heroTechIcons';
+import { FLOATING_TECH_LOGOS, type FloatingTechLogo, type TechId } from './heroTechIcons';
+
+export interface HeroCenterStageContext {
+  activeTech: FloatingTechLogo;
+  activePaletteHex: string;
+  inView: boolean;
+}
 
 interface HeroDeveloperStudioProps {
   onNavigate: (route: PageRoute) => void;
+  centerCutoutSrc?: string;
+  centerCutoutAlt?: string;
+  renderBackdropLayer?: (ctx: HeroCenterStageContext) => React.ReactNode;
+  renderCenterStage?: (ctx: HeroCenterStageContext) => React.ReactNode;
 }
 
 const DESIGN_PALETTES = [
@@ -75,6 +85,10 @@ const MARKETING_MODES: Array<{
  */
 export const HeroDeveloperStudio: React.FC<HeroDeveloperStudioProps> = ({
   onNavigate,
+  centerCutoutSrc = developerCutoutPng,
+  centerCutoutAlt = 'Software developer wearing glasses and headphones actively coding on a MacBook Pro with Apple logo',
+  renderBackdropLayer,
+  renderCenterStage,
 }) => {
   const stageRef = useRef<HTMLDivElement | null>(null);
   const [inView, setInView] = useState(true);
@@ -99,6 +113,8 @@ export const HeroDeveloperStudio: React.FC<HeroDeveloperStudioProps> = ({
     FLOATING_TECH_LOGOS.find((t) => t.id === selectedTechId) || FLOATING_TECH_LOGOS[2];
   const activeMkt =
     MARKETING_MODES.find((m) => m.id === mktModeId) || MARKETING_MODES[0];
+  const hasBackdropLayer = Boolean(renderBackdropLayer);
+  const sidePanelZClass = hasBackdropLayer ? 'z-30' : 'z-10';
 
   return (
     <div
@@ -106,6 +122,12 @@ export const HeroDeveloperStudio: React.FC<HeroDeveloperStudioProps> = ({
       className={`relative w-full min-h-[410px] sm:min-h-[490px] lg:min-h-[560px] flex items-end justify-center pt-16 sm:pt-20 lg:pt-24 ${inView ? '' : 'chine-paused'
         }`}
     >
+      {renderBackdropLayer?.({
+        activeTech,
+        activePaletteHex: activePalette.hex,
+        inView,
+      })}
+
       {/* 1. Luminous Curved Orbital Arc Connecting the Floating 3D Technology Logos */}
       <svg
         viewBox="0 0 720 260"
@@ -151,7 +173,7 @@ export const HeroDeveloperStudio: React.FC<HeroDeveloperStudioProps> = ({
         return (
           <div
             key={logo.id}
-            className={`absolute z-30 ${logo.positionClass} ${logo.visibilityClass}`}
+            className={`absolute z-40 ${logo.positionClass} ${logo.visibilityClass}`}
           >
             <button
               type="button"
@@ -182,7 +204,7 @@ export const HeroDeveloperStudio: React.FC<HeroDeveloperStudioProps> = ({
 
       {/* 3. Left-Rear Glass Floating Panel — Interactive Creative Design Studio */}
       <div
-        className="hidden sm:block text-left absolute z-10 top-[24%] left-[0%] sm:left-[2%] lg:left-[1%] w-[218px] lg:w-[258px] rounded-2xl border border-[#18D5FF]/45 bg-[#081329]/92 overflow-hidden chine-panel-drift transition-all duration-300 hover:border-[#18D5FF]"
+        className={`hidden sm:block text-left absolute ${sidePanelZClass} top-[24%] left-[0%] sm:left-[2%] lg:left-[1%] w-[218px] lg:w-[258px] rounded-2xl border border-[#18D5FF]/45 bg-[#081329]/92 overflow-hidden chine-panel-drift transition-all duration-300 hover:border-[#18D5FF]`}
         style={{
           boxShadow: `0 22px 48px -18px ${activePalette.hex}55, inset 0 1px 0 rgba(255, 255, 255, 0.22)`,
           transform: 'perspective(950px) rotateY(8deg)',
@@ -268,7 +290,7 @@ export const HeroDeveloperStudio: React.FC<HeroDeveloperStudioProps> = ({
 
       {/* 4. Right-Rear Glass Floating Panel — Live Interactive Web Development IDE Synced to Tech Logos */}
       <div
-        className="hidden sm:block absolute z-10 top-[21%] right-[0%] sm:right-[1%] lg:right-[0%] w-[250px] lg:w-[300px] rounded-2xl border bg-[#071024]/94 overflow-hidden chine-panel-drift transition-colors duration-300"
+        className={`hidden sm:block absolute ${sidePanelZClass} top-[21%] right-[0%] sm:right-[1%] lg:right-[0%] w-[250px] lg:w-[300px] rounded-2xl border bg-[#071024]/94 overflow-hidden chine-panel-drift transition-colors duration-300`}
         style={{
           animationDelay: '1.2s',
           borderColor: activeTech.border,
@@ -310,18 +332,26 @@ export const HeroDeveloperStudio: React.FC<HeroDeveloperStudioProps> = ({
         </div>
       </div>
 
-      {/* 5. Main Human Focal Point — Background-Free Transparent Cutout Developer on MacBook Pro */}
+      {/* 5. Main Center Focal Visual — Developer Cutout OR Custom Interactive Stage */}
       <div className="relative z-20 w-full max-w-[540px] lg:max-w-[610px] mx-auto">
-        {/* Soft Ambient Rim Halo Behind Developer (No Box, Pure Atmospheric Light) */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-4 top-6 bottom-0 rounded-full opacity-45 transition-colors duration-500"
-          style={{
-            background: `radial-gradient(circle at 50% 55%, rgba(24, 213, 255, 0.36) 0%, ${activePalette.hex}33 44%, transparent 72%)`,
-          }}
-        />
+        {renderCenterStage ? (
+          renderCenterStage({
+            activeTech,
+            activePaletteHex: activePalette.hex,
+            inView,
+          })
+        ) : (
+          <>
+            {/* Soft Ambient Rim Halo Behind Developer (No Box, Pure Atmospheric Light) */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-4 top-6 bottom-0 rounded-full opacity-45 transition-colors duration-500"
+              style={{
+                background: `radial-gradient(circle at 50% 55%, rgba(24, 213, 255, 0.36) 0%, ${activePalette.hex}33 44%, transparent 72%)`,
+              }}
+            />
 
-        {/* Mobile & Small Screen Live IDE & Coding Atmosphere Behind Developer */}
+            {/* Mobile & Small Screen Live IDE & Coding Atmosphere Behind Developer */}
         <div
           className="sm:hidden pointer-events-none absolute inset-x-2 top-0 bottom-6 z-0 rounded-2xl border overflow-hidden transition-all duration-500"
           style={{
@@ -427,10 +457,10 @@ export const HeroDeveloperStudio: React.FC<HeroDeveloperStudioProps> = ({
           </div>
         </div>
 
-        {/* True Transparent WebP Cutout — Upward-Scrolling Code & Glass Panels Visible Right Behind Boy */}
+        {/* True Transparent WebP Cutout — Upward-Scrolling Code & Glass Panels Visible Right Behind Subject */}
         <img
-          src={developerCutoutPng}
-          alt="Software developer wearing glasses and headphones actively coding on a MacBook Pro with Apple logo"
+          src={centerCutoutSrc}
+          alt={centerCutoutAlt}
           width={1000}
           height={747}
           loading="eager"
@@ -443,6 +473,8 @@ export const HeroDeveloperStudio: React.FC<HeroDeveloperStudioProps> = ({
             WebkitMaskImage: 'linear-gradient(to bottom, #000 0%, #000 88%, transparent 100%)',
           }}
         />
+          </>
+        )}
       </div>
 
       {/* 6. Lower-Left Floating Glass Panel — Interactive Digital Marketing & SEO Analytics */}

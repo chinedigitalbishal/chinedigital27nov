@@ -29,6 +29,10 @@ import {
   seoMarketingWorkImg,
 } from '../data/coreServices';
 import { HeroDeveloperStudio } from '../components/HeroDeveloperStudio';
+import {
+  HeroMatrixCodingCore,
+  HeroMatrixRainBackdrop,
+} from '../components/HeroMatrixCodingCore';
 import { HeroTechBackdrop } from '../components/HeroTechBackdrop';
 import { HeroTechShowcase } from '../components/HeroTechShowcase';
 import { Spatial3DStage } from '../components/Spatial3DStage';
@@ -450,7 +454,21 @@ export const HomePage: React.FC<HomePageProps> = ({
 
             {/* RIGHT SIDE — Hero Visual Stage */}
             <div className="lg:col-span-7">
-              {heroRightSlot ?? <HeroDeveloperStudio onNavigate={onNavigate} />}
+              {heroRightSlot ?? (
+                <HeroDeveloperStudio
+                  onNavigate={onNavigate}
+                  renderBackdropLayer={({ activePaletteHex, inView }) => (
+                    <HeroMatrixRainBackdrop accentHex={activePaletteHex} inView={inView} />
+                  )}
+                  renderCenterStage={({ activeTech, inView }) => (
+                    <HeroMatrixCodingCore
+                      activeTech={activeTech}
+                      inView={inView}
+                      onNavigate={onNavigate}
+                    />
+                  )}
+                />
+              )}
             </div>
           </div>
         </div>

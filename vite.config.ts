@@ -63,6 +63,13 @@ export default defineConfig(() => {
       include: ['react', 'react-dom', 'lucide-react', 'three'],
     },
     server: {
+      allowedHosts: [
+        '.ngrok-free.app',
+        '.ngrok-free.dev',
+        '.ngrok.app',
+        '.ngrok.io',
+        '.trycloudflare.com',
+      ],
       // Pre-warm core entry & key pages so cold requests load fast
       warmup: {
         clientFiles: [

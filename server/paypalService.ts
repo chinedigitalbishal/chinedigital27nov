@@ -34,7 +34,21 @@ export interface PaymentCustomerInput {
   currency?: string;
 }
 
-export type TransactionStatus = 'CREATED' | 'COMPLETED' | 'CANCELLED' | 'FAILED';
+export const PAYPAL_WEBHOOK_EVENT_TYPES = [
+  'CHECKOUT.ORDER.APPROVED',
+  'CHECKOUT.ORDER.VOIDED',
+  'PAYMENT.CAPTURE.COMPLETED',
+  'PAYMENT.CAPTURE.DENIED',
+  'PAYMENT.CAPTURE.REFUNDED',
+  'PAYMENT.CAPTURE.REVERSED',
+] as const;
+
+export type TransactionStatus =
+  | 'CREATED'
+  | 'COMPLETED'
+  | 'CANCELLED'
+  | 'FAILED'
+  | 'REFUNDED';
 
 export interface StoredPaymentTransaction {
   paymentReference: string;
@@ -57,6 +71,8 @@ export interface StoredPaymentTransaction {
   createdAt: string;
   updatedAt: string;
   capturedAt?: string;
+  emailNotifiedAt?: string;
+  processedWebhookEvents?: string[];
 }
 
 export interface VerifiedPaymentReceipt {
@@ -74,13 +90,34 @@ export interface VerifiedPaymentReceipt {
   mode: PayPalMode;
 }
 
+export interface PayPalWebhookHeaders {
+  authAlgo: string;
+  certUrl: string;
+  transmissionId: string;
+  transmissionSig: string;
+  transmissionTime: string;
+}
+
+export interface PayPalWebhookResult {
+  received: boolean;
+  verified: boolean;
+  eventId: string;
+  eventType: string;
+  matchedOrderId: string | null;
+  transactionStatus: TransactionStatus | null;
+  duplicate: boolean;
+  ignored: boolean;
+}
+
 export interface PayPalServiceOptions {
   clientId?: string;
   clientSecret?: string;
   mode?: string;
+  webhookId?: string;
   apiBaseUrl?: string;
   storageFile?: string;
   fetchFn?: typeof fetch;
+  onPaymentCompleted?: (record: StoredPaymentTransaction) => Promise<void>;
 }
 
 export class PayPalServiceError extends Error {
@@ -262,6 +299,7 @@ export function createPayPalService(options: PayPalServiceOptions = {}) {
       process.env.PAYPAL_CLIENT_SECRET ??
       ''
     ).trim();
+    const webhookId = (options.webhookId ?? process.env.PAYPAL_WEBHOOK_ID ?? '').trim();
     const rawMode = (options.mode ?? process.env.PAYPAL_MODE ?? 'sandbox')
       .trim()
       .toLowerCase();
@@ -278,6 +316,8 @@ export function createPayPalService(options: PayPalServiceOptions = {}) {
 
     return {
       configured: Boolean(clientId && clientSecret),
+      webhookConfigured: Boolean(webhookId),
+      webhookId,
       clientId,
       clientSecret,
       mode,
@@ -383,6 +423,14 @@ export function createPayPalService(options: PayPalServiceOptions = {}) {
       name?: string;
       message?: string;
       details?: Array<{ issue?: string; description?: string }>;
+      purchase_units?: Array<{
+        payments?: {
+          captures?: Array<{
+            status?: string;
+            status_details?: { reason?: string };
+          }>;
+        };
+      }>;
     };
     const issue = p.details?.[0]?.issue;
     if (issue === 'INSTRUMENT_DECLINED') {
@@ -394,6 +442,18 @@ export function createPayPalService(options: PayPalServiceOptions = {}) {
     if (p.details?.[0]?.description) {
       return p.details[0].description;
     }
+
+    const capture = p.purchase_units?.[0]?.payments?.captures?.[0];
+    if (capture?.status === 'PENDING') {
+      const pendingReason = capture.status_details?.reason;
+      if (pendingReason === 'RECEIVING_PREFERENCE_MANDATES_MANUAL_ACTION') {
+        return 'PayPal placed this payment on hold (PENDING) because the seller account has not enabled automatic acceptance for this currency in Payment Receiving Preferences.';
+      }
+      return pendingReason
+        ? `PayPal placed this payment on pending hold (${pendingReason}). Confirmation will arrive automatically once cleared.`
+        : 'PayPal placed this payment on pending hold. Confirmation will arrive automatically once cleared.';
+    }
+
     return p.message || 'PayPal rejected the payment request.';
   }
 
@@ -635,8 +695,10 @@ export function createPayPalService(options: PayPalServiceOptions = {}) {
         curr[idx].payerEmail = data.payer?.email_address;
         curr[idx].capturedAt = nowIso;
         curr[idx].updatedAt = nowIso;
-        return { records: curr, result: curr[idx] };
+        return { records: curr, result: { ...curr[idx] } };
       });
+
+      await notifyCompletedOnce(updatedRecord);
 
       return toPublicReceipt(updatedRecord);
     })();
@@ -648,6 +710,439 @@ export function createPayPalService(options: PayPalServiceOptions = {}) {
     } finally {
       activeCaptureLocks.delete(orderId);
     }
+  }
+
+  /** Atomically claims and delivers the post-payment notification email once per order. */
+  async function notifyCompletedOnce(record: StoredPaymentTransaction): Promise<void> {
+    if (!options.onPaymentCompleted) return;
+    const claimedRecord = await mutateStore((curr) => {
+      const idx = curr.findIndex((r) => r.paypalOrderId === record.paypalOrderId);
+      if (idx === -1 || curr[idx].emailNotifiedAt) {
+        return { records: curr, result: null };
+      }
+      curr[idx].emailNotifiedAt = new Date().toISOString();
+      return { records: curr, result: { ...curr[idx] } };
+    });
+
+    if (!claimedRecord) return;
+
+    try {
+      await options.onPaymentCompleted(claimedRecord);
+    } catch (err) {
+      // Clear the claim on failure so an async webhook retry can still deliver the email.
+      await mutateStore((curr) => {
+        const idx = curr.findIndex((r) => r.paypalOrderId === claimedRecord.paypalOrderId);
+        if (idx !== -1 && curr[idx].emailNotifiedAt === claimedRecord.emailNotifiedAt) {
+          delete curr[idx].emailNotifiedAt;
+        }
+        return { records: curr, result: undefined };
+      }).catch(() => undefined);
+      console.error(
+        '[PayPalMail] Failed to deliver payment confirmation email:',
+        err instanceof Error ? err.message : String(err)
+      );
+    }
+  }
+
+  function appendProcessedEvent(record: StoredPaymentTransaction, eventId: string): void {
+    if (!eventId) return;
+    const prev = Array.isArray(record.processedWebhookEvents)
+      ? record.processedWebhookEvents
+      : [];
+    if (!prev.includes(eventId)) {
+      record.processedWebhookEvents = [...prev, eventId].slice(-50);
+    }
+  }
+
+  function extractWebhookResourceMeta(
+    eventType: string,
+    resource: Record<string, unknown>
+  ): {
+    customId: string;
+    orderId: string;
+    captureId: string;
+    capturedValue: string | null;
+    capturedCurrency: string | null;
+    payerEmail?: string;
+    eventTimestamp?: string;
+  } {
+    const resourceId = typeof resource.id === 'string' ? resource.id.trim() : '';
+    const customId =
+      typeof resource.custom_id === 'string' && resource.custom_id.trim()
+        ? resource.custom_id.trim()
+        : typeof resource.invoice_id === 'string'
+          ? resource.invoice_id.trim()
+          : '';
+    const supplementary = resource.supplementary_data as
+      | { related_ids?: { order_id?: string; capture_id?: string } }
+      | undefined;
+    const relatedOrderId =
+      typeof supplementary?.related_ids?.order_id === 'string'
+        ? supplementary.related_ids.order_id.trim()
+        : '';
+    const relatedCaptureId =
+      typeof supplementary?.related_ids?.capture_id === 'string'
+        ? supplementary.related_ids.capture_id.trim()
+        : '';
+
+    const purchaseUnits = resource.purchase_units as
+      | Array<{ custom_id?: string; invoice_id?: string; payments?: { captures?: Array<{ id?: string }> } }>
+      | undefined;
+    const orderCaptureId = String(purchaseUnits?.[0]?.payments?.captures?.[0]?.id || '').trim();
+    const unitCustomId = String(
+      purchaseUnits?.[0]?.custom_id || purchaseUnits?.[0]?.invoice_id || ''
+    ).trim();
+
+    let captureLinkId = '';
+    if (Array.isArray(resource.links)) {
+      for (const link of resource.links as Array<{ rel?: string; href?: string }>) {
+        if (link?.rel === 'up' && typeof link.href === 'string') {
+          const match = /\/v2\/payments\/captures\/([^/?#]+)/i.exec(link.href);
+          if (match?.[1]) {
+            captureLinkId = decodeURIComponent(match[1]);
+            break;
+          }
+        }
+      }
+    }
+    const parentPaymentId =
+      typeof resource.parent_payment === 'string' ? resource.parent_payment.trim() : '';
+
+    const isOrderEvent = eventType.startsWith('CHECKOUT.ORDER.');
+    const isRefundOrReversal =
+      eventType === 'PAYMENT.CAPTURE.REFUNDED' || eventType === 'PAYMENT.CAPTURE.REVERSED';
+
+    const orderId = isOrderEvent ? resourceId : relatedOrderId;
+    const captureId = isOrderEvent
+      ? orderCaptureId
+      : isRefundOrReversal
+        ? relatedCaptureId || captureLinkId || parentPaymentId
+        : resourceId || relatedCaptureId;
+
+    const amountObj = resource.amount as { value?: string; currency_code?: string } | undefined;
+    const hasAmount =
+      Boolean(amountObj) &&
+      amountObj?.value !== undefined &&
+      Boolean(String(amountObj?.currency_code || '').trim());
+    const parsedValue = Number(amountObj?.value ?? NaN);
+    const capturedValue =
+      hasAmount && Number.isFinite(parsedValue) ? parsedValue.toFixed(2) : null;
+    const capturedCurrency = hasAmount
+      ? String(amountObj?.currency_code || '').trim().toUpperCase()
+      : null;
+
+    const payerEmail =
+      typeof (resource.payer as { email_address?: string } | undefined)?.email_address === 'string'
+        ? (resource.payer as { email_address?: string }).email_address
+        : undefined;
+    const eventTimestamp =
+      typeof resource.update_time === 'string'
+        ? resource.update_time
+        : typeof resource.create_time === 'string'
+          ? resource.create_time
+          : undefined;
+
+    return {
+      customId: customId || unitCustomId,
+      orderId,
+      captureId,
+      capturedValue,
+      capturedCurrency,
+      payerEmail,
+      eventTimestamp,
+    };
+  }
+
+  /** Verifies a PayPal webhook event cryptographically using PayPal's Verify Webhook Signature API. */
+  async function verifyWebhookSignature(params: {
+    rawBody: string;
+    headers: Partial<PayPalWebhookHeaders>;
+  }): Promise<{
+    id?: string;
+    event_type?: string;
+    resource?: Record<string, unknown>;
+  }> {
+    const cfg = getRuntimeConfig();
+    if (!cfg.configured) {
+      throw new PayPalServiceError(
+        `PayPal Checkout is not configured on the server. Missing environment variable(s): ${cfg.missing.join(', ')}.`,
+        503,
+        'PAYPAL_NOT_CONFIGURED'
+      );
+    }
+    if (!cfg.webhookId) {
+      throw new PayPalServiceError(
+        'PayPal webhook verification ID is not configured on the server (missing PAYPAL_WEBHOOK_ID).',
+        503,
+        'WEBHOOK_NOT_CONFIGURED'
+      );
+    }
+
+    const authAlgo = String(params.headers.authAlgo || '').trim();
+    const certUrl = String(params.headers.certUrl || '').trim();
+    const transmissionId = String(params.headers.transmissionId || '').trim();
+    const transmissionSig = String(params.headers.transmissionSig || '').trim();
+    const transmissionTime = String(params.headers.transmissionTime || '').trim();
+
+    if (!authAlgo || !certUrl || !transmissionId || !transmissionSig || !transmissionTime) {
+      throw new PayPalServiceError(
+        'Missing required PayPal webhook signature verification headers.',
+        400,
+        'WEBHOOK_HEADERS_MISSING'
+      );
+    }
+
+    // Replay protection (ported from Puppypop): enforce valid timestamp within a 5-minute window
+    const timestampMs = Date.parse(transmissionTime);
+    if (Number.isNaN(timestampMs)) {
+      throw new PayPalServiceError(
+        'Invalid paypal-transmission-time header format.',
+        400,
+        'WEBHOOK_TIMESTAMP_INVALID'
+      );
+    }
+    const freshnessWindowMs = 5 * 60 * 1000;
+    if (Math.abs(Date.now() - timestampMs) > freshnessWindowMs) {
+      throw new PayPalServiceError(
+        'Webhook transmission timestamp is outside the 5-minute freshness window.',
+        401,
+        'WEBHOOK_REPLAY_EXPIRED'
+      );
+    }
+
+    const trimmedBody = String(params.rawBody || '').trim();
+    let parsedEvent: unknown;
+    try {
+      parsedEvent = trimmedBody ? JSON.parse(trimmedBody) : null;
+    } catch {
+      parsedEvent = null;
+    }
+    if (!parsedEvent || typeof parsedEvent !== 'object' || Array.isArray(parsedEvent)) {
+      throw new PayPalServiceError(
+        'Invalid PayPal webhook JSON payload.',
+        400,
+        'WEBHOOK_INVALID_JSON'
+      );
+    }
+
+    const { accessToken, apiBaseUrl } = await getAccessToken();
+
+    // Preserve raw webhook JSON text inside webhook_event to avoid key-reordering mismatches.
+    const verifyPayloadJson = `{"auth_algo":${JSON.stringify(authAlgo)},"cert_url":${JSON.stringify(certUrl)},"transmission_id":${JSON.stringify(transmissionId)},"transmission_sig":${JSON.stringify(transmissionSig)},"transmission_time":${JSON.stringify(transmissionTime)},"webhook_id":${JSON.stringify(cfg.webhookId)},"webhook_event":${trimmedBody}}`;
+
+    const resp = await fetchImpl(`${apiBaseUrl}/v1/notifications/verify-webhook-signature`, {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${accessToken}`,
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+      },
+      body: verifyPayloadJson,
+    });
+
+    if (!resp.ok) {
+      throw new PayPalServiceError(
+        'Unable to verify PayPal webhook signature with PayPal services.',
+        502,
+        'WEBHOOK_VERIFICATION_FAILED'
+      );
+    }
+
+    const verifyData = (await resp.json().catch(() => ({}))) as {
+      verification_status?: string;
+    };
+    if (verifyData.verification_status !== 'SUCCESS') {
+      throw new PayPalServiceError(
+        'PayPal webhook signature verification failed.',
+        401,
+        'WEBHOOK_SIGNATURE_INVALID'
+      );
+    }
+
+    return parsedEvent as {
+      id?: string;
+      event_type?: string;
+      resource?: Record<string, unknown>;
+    };
+  }
+
+  /** Verifies and processes an incoming PayPal webhook idempotently. */
+  async function handleWebhookEvent(params: {
+    rawBody: string;
+    headers: Partial<PayPalWebhookHeaders>;
+  }): Promise<PayPalWebhookResult> {
+    const event = await verifyWebhookSignature(params);
+    const eventId = String(event.id || '').trim();
+    const eventType = String(event.event_type || '').trim();
+    if (!eventId || !eventType) {
+      throw new PayPalServiceError(
+        'Malformed PayPal webhook payload: missing event id or event_type.',
+        400,
+        'WEBHOOK_MALFORMED'
+      );
+    }
+
+    const resource =
+      event.resource && typeof event.resource === 'object' ? event.resource : {};
+
+    const meta = extractWebhookResourceMeta(eventType, resource);
+    const nowIso = new Date().toISOString();
+    const buildResult = (
+      matchedOrderId: string | null,
+      transactionStatus: TransactionStatus | null,
+      opts: { duplicate?: boolean; ignored?: boolean } = {}
+    ): PayPalWebhookResult => ({
+      received: true,
+      verified: true,
+      eventId,
+      eventType,
+      matchedOrderId,
+      transactionStatus,
+      duplicate: Boolean(opts.duplicate),
+      ignored: Boolean(opts.ignored),
+    });
+
+    const mutation = await mutateStore<{
+      result: PayPalWebhookResult;
+      completedRecord?: StoredPaymentTransaction;
+      error?: PayPalServiceError;
+    }>((curr) => {
+      const idx = curr.findIndex(
+        (r) =>
+          (meta.customId && r.paymentReference === meta.customId) ||
+          (meta.orderId && r.paypalOrderId === meta.orderId) ||
+          (meta.captureId && r.paypalTransactionId === meta.captureId)
+      );
+
+      if (idx === -1) {
+        return {
+          records: curr,
+          result: { result: buildResult(meta.orderId || null, null, { ignored: true }) },
+        };
+      }
+
+      const record = curr[idx];
+      if (record.processedWebhookEvents?.includes(eventId)) {
+        return {
+          records: curr,
+          result: {
+            result: buildResult(record.paypalOrderId, record.status, { duplicate: true }),
+          },
+        };
+      }
+
+      if (eventType === 'PAYMENT.CAPTURE.COMPLETED') {
+        if (
+          meta.capturedValue !== null &&
+          meta.capturedCurrency !== null &&
+          (meta.capturedValue !== record.amount || meta.capturedCurrency !== record.currency)
+        ) {
+          if (record.status !== 'COMPLETED' && record.status !== 'REFUNDED') {
+            record.status = 'FAILED';
+            record.failureReason = 'Webhook captured amount mismatch detected.';
+            record.updatedAt = nowIso;
+          }
+          appendProcessedEvent(record, eventId);
+          return {
+            records: curr,
+            result: {
+              result: buildResult(record.paypalOrderId, record.status),
+              error: new PayPalServiceError(
+                'Webhook captured payment amount did not match the authorized order amount.',
+                422,
+                'AMOUNT_MISMATCH'
+              ),
+            },
+          };
+        }
+
+        if (record.status !== 'REFUNDED') {
+          record.status = 'COMPLETED';
+          delete record.failureReason;
+          if (meta.captureId) {
+            record.paypalTransactionId = meta.captureId;
+          }
+          if (meta.payerEmail) {
+            record.payerEmail = meta.payerEmail;
+          }
+          if (!record.capturedAt) {
+            record.capturedAt = meta.eventTimestamp || nowIso;
+          }
+        }
+        record.updatedAt = nowIso;
+        appendProcessedEvent(record, eventId);
+
+        return {
+          records: curr,
+          result: {
+            result: buildResult(record.paypalOrderId, record.status),
+            completedRecord: record.status === 'COMPLETED' ? { ...record } : undefined,
+          },
+        };
+      }
+
+      if (eventType === 'CHECKOUT.ORDER.APPROVED') {
+        record.updatedAt = nowIso;
+        appendProcessedEvent(record, eventId);
+        return {
+          records: curr,
+          result: { result: buildResult(record.paypalOrderId, record.status) },
+        };
+      }
+
+      if (
+        eventType === 'CHECKOUT.ORDER.VOIDED' ||
+        eventType === 'PAYMENT.CAPTURE.DENIED' ||
+        eventType === 'PAYMENT.CAPTURE.DECLINED'
+      ) {
+        if (record.status === 'CREATED' || record.status === 'FAILED') {
+          record.status = 'FAILED';
+          record.failureReason =
+            eventType === 'CHECKOUT.ORDER.VOIDED'
+              ? 'PayPal order voided by provider (webhook).'
+              : `PayPal capture ${
+                  eventType === 'PAYMENT.CAPTURE.DECLINED' ? 'declined' : 'denied'
+                } (webhook).`;
+        }
+        record.updatedAt = nowIso;
+        appendProcessedEvent(record, eventId);
+        return {
+          records: curr,
+          result: { result: buildResult(record.paypalOrderId, record.status) },
+        };
+      }
+
+      if (eventType === 'PAYMENT.CAPTURE.REFUNDED' || eventType === 'PAYMENT.CAPTURE.REVERSED') {
+        if (record.status === 'COMPLETED' || record.status === 'CREATED') {
+          record.status = 'REFUNDED';
+          record.failureReason = `PayPal payment ${
+            eventType === 'PAYMENT.CAPTURE.REVERSED' ? 'reversed' : 'refunded'
+          } (webhook).`;
+        }
+        record.updatedAt = nowIso;
+        appendProcessedEvent(record, eventId);
+        return {
+          records: curr,
+          result: { result: buildResult(record.paypalOrderId, record.status) },
+        };
+      }
+
+      appendProcessedEvent(record, eventId);
+      return {
+        records: curr,
+        result: { result: buildResult(record.paypalOrderId, record.status, { ignored: true }) },
+      };
+    });
+
+    if (mutation.error) {
+      throw mutation.error;
+    }
+
+    if (mutation.completedRecord) {
+      await notifyCompletedOnce(mutation.completedRecord);
+    }
+
+    return mutation.result;
   }
 
   async function markCancelledOrFailed(params: {
@@ -700,6 +1195,8 @@ export function createPayPalService(options: PayPalServiceOptions = {}) {
     getRuntimeConfig,
     createOrder,
     captureOrder,
+    verifyWebhookSignature,
+    handleWebhookEvent,
     markCancelledOrFailed,
     getVerifiedTransaction,
     readStore,

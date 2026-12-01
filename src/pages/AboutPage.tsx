@@ -37,6 +37,10 @@ export const AboutPage: React.FC<AboutPageProps> = ({
   onOpenEstimator,
 }) => {
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
+  const [isPlayingVideo, setIsPlayingVideo] = useState(false);
+  const [videoThumbSrc, setVideoThumbSrc] = useState(
+    BRAND_INFO.featuredYoutubeVideo.thumbnailUrl
+  );
 
   const whyChoosePillars = [
     {
@@ -446,37 +450,62 @@ export const AboutPage: React.FC<AboutPageProps> = ({
       {/* OFFICIAL YOUTUBE VIDEO REVIEWS & 5★ GOOGLE REVIEWS */}
       <section className="relative max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         <div className="nexus-card p-6 sm:p-10 rounded-3xl grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          <div className="lg:col-span-6">
-            <a
-              href={BRAND_INFO.youtubeChannelUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="block relative rounded-2xl overflow-hidden border border-white/10 group cursor-pointer bg-black"
-            >
-              <img
-                src={aboutVideoReviewImg}
-                alt="Chine Digital YouTube Video Review Preview"
-                referrerPolicy="no-referrer"
-                className="w-full h-60 sm:h-72 object-cover opacity-85 group-hover:opacity-100 transition-opacity"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent" />
-              <div className="absolute inset-0 flex items-center justify-center">
-                <div className="w-14 h-14 rounded-full bg-red-600/95 text-white flex items-center justify-center shadow-lg">
-                  <Play className="w-6 h-6 fill-white ml-0.5 text-white" />
-                </div>
-              </div>
-              <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-xs text-white">
-                <span className="font-bold font-['Outfit']">
-                  CHINE DIGITAL · Client Video Reviews
-                </span>
-                <span className="px-2.5 py-0.5 rounded bg-black/70 text-[10px] font-mono">
-                  4K UHD
-                </span>
-              </div>
-            </a>
+          <div className="lg:col-span-5 flex justify-center">
+            <div className="relative w-full max-w-[380px] aspect-[4/5] rounded-2xl overflow-hidden border border-white/15 bg-black shadow-2xl">
+              {isPlayingVideo ? (
+                <iframe
+                  src={`${BRAND_INFO.featuredYoutubeVideo.embedUrl}?autoplay=1&rel=0`}
+                  title={BRAND_INFO.featuredYoutubeVideo.title}
+                  className="w-full h-full border-0"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  referrerPolicy="strict-origin-when-cross-origin"
+                  allowFullScreen
+                />
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => setIsPlayingVideo(true)}
+                  aria-label={`Play video: ${BRAND_INFO.featuredYoutubeVideo.title}`}
+                  className="relative w-full h-full block group cursor-pointer text-left"
+                >
+                  <img
+                    src={videoThumbSrc}
+                    alt={BRAND_INFO.featuredYoutubeVideo.title}
+                    referrerPolicy="no-referrer"
+                    onError={() => {
+                      if (videoThumbSrc === BRAND_INFO.featuredYoutubeVideo.thumbnailUrl) {
+                        setVideoThumbSrc(BRAND_INFO.featuredYoutubeVideo.fallbackThumbnailUrl);
+                      } else if (videoThumbSrc !== aboutVideoReviewImg) {
+                        setVideoThumbSrc(aboutVideoReviewImg);
+                      }
+                    }}
+                    className="w-full h-full object-cover object-top opacity-90 group-hover:opacity-100 group-hover:scale-[1.02] transition-all duration-300"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-black/20" />
+                  <div className="absolute top-3.5 left-3.5">
+                    <span className="px-2.5 py-1 rounded-md bg-black/75 border border-white/15 text-[10px] font-mono uppercase tracking-wider text-white">
+                      YouTube Short
+                    </span>
+                  </div>
+                  <div className="absolute inset-0 flex items-center justify-center">
+                    <div className="w-16 h-16 rounded-full bg-red-600/95 group-hover:bg-red-500 group-hover:scale-105 transition-all text-white flex items-center justify-center shadow-[0_0_30px_rgba(220,38,38,0.5)]">
+                      <Play className="w-7 h-7 fill-white ml-0.5 text-white" />
+                    </div>
+                  </div>
+                  <div className="absolute bottom-4 left-4 right-4 space-y-1">
+                    <p className="text-[11px] font-mono uppercase tracking-wider text-[#38BDF8]">
+                      CHINE DIGITAL · Featured Video
+                    </p>
+                    <p className="text-xs sm:text-sm font-bold font-['Outfit'] text-white line-clamp-2 leading-snug">
+                      {BRAND_INFO.featuredYoutubeVideo.title}
+                    </p>
+                  </div>
+                </button>
+              )}
+            </div>
           </div>
 
-          <div className="lg:col-span-6 space-y-4">
+          <div className="lg:col-span-7 space-y-4">
             <div className="nexus-pill">
               <Video className="w-3.5 h-3.5 text-red-400" />
               <span>Official YouTube Video Reviews</span>
@@ -501,22 +530,22 @@ export const AboutPage: React.FC<AboutPageProps> = ({
             </ul>
             <div className="flex flex-wrap gap-3 pt-2">
               <a
-                href={BRAND_INFO.youtubeChannelUrl}
+                href={BRAND_INFO.featuredYoutubeVideo.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="py-2.5 px-5 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs font-bold inline-flex items-center gap-2"
+                className="py-2.5 px-5 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs font-bold inline-flex items-center gap-2 transition-colors"
               >
                 <Video className="w-4 h-4" />
-                <span>Watch on Official YouTube Channel</span>
+                <span>Watch Video on YouTube</span>
                 <ExternalLink className="w-3.5 h-3.5" />
               </a>
               <a
                 href={BRAND_INFO.youtubeChannelUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="py-2.5 px-4 rounded-xl bg-[#060A17] border border-white/10 text-white text-xs font-semibold inline-flex items-center gap-1.5"
+                className="py-2.5 px-4 rounded-xl bg-[#060A17] border border-white/10 hover:border-red-400/50 text-white text-xs font-semibold inline-flex items-center gap-1.5 transition-colors"
               >
-                <span>Subscribe</span>
+                <span>Subscribe on YouTube</span>
                 <ArrowUpRight className="w-3.5 h-3.5 text-red-400" />
               </a>
             </div>

@@ -4,11 +4,11 @@ import {
   CreditCard,
   Facebook,
   Instagram,
-  Linkedin,
   Lock,
   Mail,
   MapPin,
   Phone,
+  Youtube,
 } from 'lucide-react';
 import { ChineLogo } from './ChineLogo';
 import { BRAND_INFO } from '../data/brandInfo';
@@ -88,14 +88,10 @@ const ALL_INDUSTRIES: { name: string; slug: SubServiceRoute }[] = [
   { name: 'Removalists & Freight', slug: 'industries-removalist' },
 ];
 
-// 3. IMPORTANT LINKS - Mirroring the Main Navigation Menu
+// 3. IMPORTANT LINKS - Key Navigation Pages
 const IMPORTANT_LINKS: { label: string; route?: PageRoute; sectionId?: string; badge?: string }[] = [
   { label: 'Home', route: 'home' },
   { label: 'About Us', route: 'about' },
-  { label: 'AI Solutions', route: 'service-ai', badge: 'AI' },
-  { label: 'Web Design', route: 'service-web' },
-  { label: 'E-commerce', route: 'service-ecommerce' },
-  { label: 'Digital Marketing', route: 'service-marketing' },
   { label: 'Services Directory', route: 'services' },
   { label: 'Client Portfolio', route: 'portfolio' },
   { label: 'Case Studies', route: 'case-studies', badge: 'Proof' },
@@ -244,19 +240,19 @@ export const Footer: React.FC<FooterProps> = ({
             <div className="flex items-center gap-2 pt-1">
               {[
                 {
-                  href: 'https://www.linkedin.com',
-                  label: 'Chine Digital on LinkedIn',
-                  Icon: Linkedin,
+                  href: BRAND_INFO.youtubeChannelUrl,
+                  label: 'Chine Digital on YouTube',
+                  Icon: Youtube,
                 },
                 {
-                  href: 'https://www.facebook.com',
-                  label: 'Chine Digital on Facebook',
-                  Icon: Facebook,
-                },
-                {
-                  href: 'https://www.instagram.com',
+                  href: BRAND_INFO.instagramUrl,
                   label: 'Chine Digital on Instagram',
                   Icon: Instagram,
+                },
+                {
+                  href: BRAND_INFO.facebookUrl,
+                  label: 'Chine Digital on Facebook',
+                  Icon: Facebook,
                 },
               ].map(({ href, label, Icon }) => (
                 <a

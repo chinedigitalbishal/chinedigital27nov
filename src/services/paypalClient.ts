@@ -8,6 +8,7 @@ export interface CurrencyOption {
 
 export interface PayPalConfigResponse {
   configured: boolean;
+  webhookConfigured?: boolean;
   mode: 'sandbox' | 'live';
   clientId: string;
   defaultCurrency: SupportedCurrency;
@@ -34,7 +35,7 @@ export interface VerifiedPaymentReceipt {
   paypalOrderId: string;
   transactionId: string;
   transactionDate: string;
-  status: 'CREATED' | 'COMPLETED' | 'CANCELLED' | 'FAILED';
+  status: 'CREATED' | 'COMPLETED' | 'CANCELLED' | 'FAILED' | 'REFUNDED';
   amount: string;
   currency: SupportedCurrency;
   customerName: string;
@@ -148,7 +149,8 @@ export function validatePaymentFormClient(values: PaymentFormValues): Record<str
 
 export function savePaymentDraft(values: PaymentFormValues): void {
   try {
-    sessionStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify(values));
+    const { companyFax: _ignoredHoneypot, ...safeDraft } = values;
+    sessionStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify(safeDraft));
   } catch {
     // Ignore storage quota errors cleanly
   }

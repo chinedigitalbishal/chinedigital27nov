@@ -568,7 +568,14 @@ export const Header: React.FC<HeaderProps> = ({
                                 setActiveHoverCategory(cat.slug);
                               }}
                               onFocus={() => setActiveHoverCategory(cat.slug)}
-                              onClick={() => handleNavClick(cat.slug)}
+                              onClick={() => {
+                                if (cat.slug === 'service-industries') {
+                                  handleNavClick(cat.slug);
+                                } else {
+                                  clearCloseTimer();
+                                  setActiveHoverCategory(cat.slug);
+                                }
+                              }}
                               className={`w-full flex items-center justify-between p-3 rounded-xl text-left transition-all cursor-pointer ${isHovered || isCurrent
                                 ? 'bg-[#1677FF]/18 border border-[#00D4FF]/35 text-white'
                                 : 'hover:bg-white/5 border border-transparent text-[#AAB5C8] hover:text-white'
@@ -965,14 +972,20 @@ export const Header: React.FC<HeaderProps> = ({
                     </button>
                     {servicesMenuCategories.map((cat) => (
                       <div key={cat.slug} className="space-y-1">
-                        <button
-                          type="button"
-                          onClick={() => handleNavClick(cat.slug)}
-                          className="w-full text-left px-2 py-1 text-[11px] font-bold text-white hover:text-[#00D4FF] flex items-center justify-between cursor-pointer"
-                        >
-                          <span>{cat.title}</span>
-                          <ArrowUpRight className="w-3 h-3 opacity-60" />
-                        </button>
+                        {cat.slug === 'service-industries' ? (
+                          <button
+                            type="button"
+                            onClick={() => handleNavClick(cat.slug)}
+                            className="w-full text-left px-2 py-1 text-[11px] font-bold text-white hover:text-[#00D4FF] flex items-center justify-between cursor-pointer"
+                          >
+                            <span>{cat.title}</span>
+                            <ArrowUpRight className="w-3 h-3 opacity-60" />
+                          </button>
+                        ) : (
+                          <div className="w-full text-left px-2 py-1 text-[11px] font-bold text-white">
+                            {cat.title}
+                          </div>
+                        )}
                         <div className="pl-2 space-y-0.5">
                           {cat.subServices.map((sub) => (
                             <button

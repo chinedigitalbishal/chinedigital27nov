@@ -621,16 +621,18 @@ export const MakePaymentPage: React.FC<MakePaymentPageProps> = ({
                 <span className="text-[11px] font-mono text-[#20CFFF]">* Required</span>
               </div>
 
-              {/* Hidden Honeypot Anti-Spam Input */}
+              {/* Hidden Honeypot Anti-Spam Input (hidden via display:none & non-PII name to prevent browser autofill) */}
               <input
                 type="text"
-                name="companyFax"
+                name="cd_hp_verification"
                 value={form.companyFax || ''}
                 onChange={(e) => updateField('companyFax', e.target.value)}
                 tabIndex={-1}
-                autoComplete="off"
+                autoComplete="new-password"
+                data-lpignore="true"
+                data-1p-ignore="true"
                 aria-hidden="true"
-                className="sr-only"
+                style={{ display: 'none' }}
               />
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">

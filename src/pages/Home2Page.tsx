@@ -1,7 +1,8 @@
 import React from 'react';
 import { PageRoute, PortfolioProject } from '../types';
 import { HomePage } from './HomePage';
-import { HeroWorkstationStudio } from '../components/HeroWorkstationStudio';
+import { HeroDeveloperStudio } from '../components/HeroDeveloperStudio';
+import robotCoderCutoutPng from '../assets/images/home2-robot-macbook-cutout.webp';
 
 interface Home2PageProps {
   onNavigate: (route: PageRoute) => void;
@@ -11,8 +12,8 @@ interface Home2PageProps {
 
 /**
  * Alternative homepage (/home2) preserving identical left-side copy, navigation,
- * CTAs, and SEO sections while swapping the right-side hero visual for the
- * photorealistic digital agency workstation studio scene.
+ * floating interactive panels, orbital tech logos, CTAs, and SEO sections while
+ * replacing the central human developer visual with the futuristic robotic coder.
  */
 export const Home2Page: React.FC<Home2PageProps> = ({
   onNavigate,
@@ -24,7 +25,13 @@ export const Home2Page: React.FC<Home2PageProps> = ({
       onNavigate={onNavigate}
       onSelectProject={onSelectProject}
       onOpenEstimator={onOpenEstimator}
-      heroRightSlot={<HeroWorkstationStudio onNavigate={onNavigate} />}
+      heroRightSlot={
+        <HeroDeveloperStudio
+          onNavigate={onNavigate}
+          centerCutoutSrc={robotCoderCutoutPng}
+          centerCutoutAlt="Futuristic AI humanoid robot engineer actively coding on a laptop in the interactive Chine Digital studio"
+        />
+      }
     />
   );
 };

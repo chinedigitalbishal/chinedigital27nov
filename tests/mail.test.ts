@@ -389,3 +389,56 @@ test('mailRouter issues CSRF cookie, enforces CSRF & honeypot, dispatches mail, 
     assert.equal(limitedCode, 'RATE_LIMITED');
   });
 });
+
+test('sendPaymentNotification delivers full projectDetails, amount, and escapes HTML', async () => {
+  const sent: SendMailOptions[] = [];
+  const svc = createMailService({
+    provider: 'titan',
+    smtpHost: 'smtp.titan.email',
+    smtpPort: 465,
+    smtpSecure: true,
+    smtpUser: 'mail@chinedigital.com',
+    smtpPass: 'unit-test-pass',
+    from: 'Chine Digital <mail@chinedigital.com>',
+    to: ['chinedigital@gmail.com', 'admin@chinedigital.com.au'],
+    cc: ['chinedigitalbishal@gmail.com'],
+    transport: {
+      async sendMail(opts) {
+        sent.push(opts);
+        return { messageId: '<pay-mail-1@smtp.titan.email>', accepted: ['a', 'b', 'c'] };
+      },
+    },
+  });
+
+  const longProjectDetails =
+    'Custom Laravel + React portal with <script>alert(1)</script> multi-warehouse inventory & ongoing SEO support.';
+
+  const res = await svc.sendPaymentNotification({
+    paymentReference: 'CD-PAY-20261201-ABC123',
+    paypalOrderId: 'PP-ORDER-999',
+    transactionId: 'TXN-888',
+    mode: 'sandbox',
+    amount: '1450.50',
+    currency: 'AUD',
+    customerName: 'Jordan Lee',
+    businessName: 'Pacific Marine & Co',
+    businessAddress: '10 Surfers Paradise Blvd, QLD 4217',
+    websiteLink: 'https://pacificmarine.com.au',
+    emailAddress: 'jordan@pacificmarine.com.au',
+    phoneNumber: '0485 921 955',
+    payerEmail: 'payer@paypal.test',
+    projectDetails: longProjectDetails,
+    paidAtIso: '2026-12-01T05:00:00.000Z',
+  });
+
+  assert.equal(res.ok, true);
+  assert.equal(sent.length, 1);
+  assert.deepEqual(sent[0].to, ['chinedigital@gmail.com', 'admin@chinedigital.com.au']);
+  assert.deepEqual(sent[0].cc, ['chinedigitalbishal@gmail.com']);
+  assert.equal(sent[0].replyTo, 'jordan@pacificmarine.com.au');
+  assert.match(String(sent[0].subject), /AUD 1450\.50/);
+  assert.ok(String(sent[0].text).includes(longProjectDetails));
+  assert.ok(!String(sent[0].html).includes('<script>'));
+  assert.ok(String(sent[0].html).includes('&lt;script&gt;alert(1)&lt;/script&gt;'));
+  assert.ok(String(sent[0].html).includes('TXN-888'));
+});

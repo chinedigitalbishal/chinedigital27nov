@@ -43,6 +43,24 @@ export interface EnquiryInput {
   source: string;
 }
 
+export interface PaymentEmailInput {
+  paymentReference: string;
+  paypalOrderId: string;
+  transactionId: string;
+  mode: 'sandbox' | 'live';
+  amount: string;
+  currency: string;
+  customerName: string;
+  businessName: string;
+  businessAddress: string;
+  websiteLink?: string;
+  emailAddress: string;
+  phoneNumber: string;
+  payerEmail?: string;
+  projectDetails: string;
+  paidAtIso: string;
+}
+
 export interface MailRuntimeConfig {
   configured: boolean;
   provider: string;
@@ -281,6 +299,67 @@ export function formatEnquiryMessage(enquiry: EnquiryInput, submittedAtIso: stri
   };
 }
 
+export function formatPaymentNotification(payment: PaymentEmailInput) {
+  const modeLabel = payment.mode === 'live' ? 'LIVE' : 'SANDBOX';
+  const subject = sanitizeHeader(
+    `[Chine Digital Payment · ${modeLabel}] ${payment.currency} ${payment.amount} — ${payment.businessName}`
+  );
+
+  const textLines = [
+    `Verified PayPal Payment Received (${modeLabel}) — Chine Digital`,
+    '====================================================',
+    `Payment Reference:  ${payment.paymentReference}`,
+    `PayPal Order ID:    ${payment.paypalOrderId}`,
+    `PayPal Txn ID:      ${payment.transactionId}`,
+    `Amount Paid:        ${payment.currency} ${payment.amount}`,
+    `Paid At (UTC):      ${payment.paidAtIso}`,
+    '',
+    'Customer & Business Details:',
+    `Customer Name:      ${payment.customerName}`,
+    `Business Name:      ${payment.businessName}`,
+    `Business Address:   ${payment.businessAddress}`,
+    `Website:            ${payment.websiteLink || 'Not provided'}`,
+    `Customer Email:     ${payment.emailAddress}`,
+    `PayPal Payer Email: ${payment.payerEmail || 'Same / not provided'}`,
+    `Phone Number:       ${payment.phoneNumber}`,
+    '',
+    'Project Details:',
+    payment.projectDetails,
+  ];
+
+  const html = `
+<div style="font-family: Arial, Helvetica, sans-serif; color: #0f172a; max-width: 640px; margin: 0 auto; border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden;">
+  <div style="background: #070b14; color: #ffffff; padding: 20px 24px;">
+    <div style="font-size: 11px; letter-spacing: 0.08em; color: #38bdf8; text-transform: uppercase; font-weight: bold;">PayPal Capture Verified · ${escapeHtml(modeLabel)}</div>
+    <h2 style="margin: 6px 0 0; font-size: 20px;">${escapeHtml(payment.currency)} ${escapeHtml(payment.amount)} Received</h2>
+    <p style="margin: 6px 0 0; font-size: 12px; color: #94a3b8;">Ref: ${escapeHtml(payment.paymentReference)} · ${escapeHtml(payment.paidAtIso)}</p>
+  </div>
+  <div style="padding: 24px; background: #ffffff;">
+    <table style="width: 100%; border-collapse: collapse; font-size: 14px;">
+      <tr><td style="padding: 7px 0; color: #475569; width: 155px;"><strong>PayPal Txn ID</strong></td><td style="padding: 7px 0; font-family: monospace;">${escapeHtml(payment.transactionId)}</td></tr>
+      <tr><td style="padding: 7px 0; color: #475569;"><strong>PayPal Order ID</strong></td><td style="padding: 7px 0; font-family: monospace;">${escapeHtml(payment.paypalOrderId)}</td></tr>
+      <tr><td style="padding: 7px 0; color: #475569;"><strong>Customer Name</strong></td><td style="padding: 7px 0;">${escapeHtml(payment.customerName)}</td></tr>
+      <tr><td style="padding: 7px 0; color: #475569;"><strong>Business Name</strong></td><td style="padding: 7px 0;">${escapeHtml(payment.businessName)}</td></tr>
+      <tr><td style="padding: 7px 0; color: #475569;"><strong>Business Address</strong></td><td style="padding: 7px 0;">${escapeHtml(payment.businessAddress)}</td></tr>
+      <tr><td style="padding: 7px 0; color: #475569;"><strong>Website</strong></td><td style="padding: 7px 0;">${escapeHtml(payment.websiteLink || 'Not provided')}</td></tr>
+      <tr><td style="padding: 7px 0; color: #475569;"><strong>Email Address</strong></td><td style="padding: 7px 0;"><a href="mailto:${escapeHtml(payment.emailAddress)}">${escapeHtml(payment.emailAddress)}</a></td></tr>
+      <tr><td style="padding: 7px 0; color: #475569;"><strong>PayPal Payer Email</strong></td><td style="padding: 7px 0;">${escapeHtml(payment.payerEmail || 'Same / not provided')}</td></tr>
+      <tr><td style="padding: 7px 0; color: #475569;"><strong>Phone Number</strong></td><td style="padding: 7px 0;">${escapeHtml(payment.phoneNumber)}</td></tr>
+    </table>
+    <div style="margin-top: 18px; padding: 14px 16px; background: #f8fafc; border-left: 3px solid #0866ff; border-radius: 6px;">
+      <div style="font-size: 12px; font-weight: bold; color: #475569; text-transform: uppercase; margin-bottom: 6px;">Project Details</div>
+      <div style="white-space: pre-wrap; font-size: 14px; line-height: 1.55;">${escapeHtml(payment.projectDetails)}</div>
+    </div>
+  </div>
+</div>`.trim();
+
+  return {
+    subject,
+    text: textLines.join('\n'),
+    html,
+  };
+}
+
 export function createMailService(options: MailServiceOptions = {}) {
   let cachedTransport: MailTransportLike | null = options.transport || null;
 
@@ -333,13 +412,10 @@ export function createMailService(options: MailServiceOptions = {}) {
     return true;
   }
 
-  async function sendEnquiry(rawBody: Record<string, unknown>) {
-    const validation = validateEnquiryInput(rawBody);
-    if (!validation.valid || !validation.data) {
-      const firstError = Object.values(validation.fieldErrors)[0] || 'Invalid enquiry details.';
-      throw new MailServiceError(firstError, 400, 'VALIDATION_ERROR', validation.fieldErrors);
-    }
-
+  async function dispatchMessage(
+    payload: { replyTo?: string; subject: string; text: string; html: string },
+    context: 'enquiry' | 'payment'
+  ) {
     const cfg = resolveMailConfig(options);
     if (!cfg.configured) {
       throw new MailServiceError(
@@ -350,17 +426,15 @@ export function createMailService(options: MailServiceOptions = {}) {
     }
 
     const transport = getTransport();
-    const formatted = formatEnquiryMessage(validation.data, new Date().toISOString());
-
     try {
       const info = await transport.sendMail({
         from: cfg.from || cfg.user,
         to: cfg.to,
         cc: cfg.cc.length > 0 ? cfg.cc : undefined,
-        replyTo: validation.data.email,
-        subject: formatted.subject,
-        text: formatted.text,
-        html: formatted.html,
+        replyTo: payload.replyTo,
+        subject: payload.subject,
+        text: payload.text,
+        html: payload.html,
       });
 
       return {
@@ -370,18 +444,54 @@ export function createMailService(options: MailServiceOptions = {}) {
       };
     } catch (err) {
       const message = err instanceof Error ? err.message : 'SMTP delivery failed';
-      console.error('[MailBackend] Failed to dispatch enquiry email via SMTP:', message);
+      console.error(`[MailBackend] Failed to dispatch ${context} email via SMTP:`, message);
       throw new MailServiceError(
-        'Unable to deliver your enquiry at this moment. Please try again or contact us by phone.',
+        'Unable to deliver email at this moment. Please try again or contact us by phone.',
         502,
         'SMTP_SEND_FAILED'
       );
     }
   }
 
+  async function sendEnquiry(rawBody: Record<string, unknown>) {
+    const validation = validateEnquiryInput(rawBody);
+    if (!validation.valid || !validation.data) {
+      const firstError = Object.values(validation.fieldErrors)[0] || 'Invalid enquiry details.';
+      throw new MailServiceError(firstError, 400, 'VALIDATION_ERROR', validation.fieldErrors);
+    }
+
+    const formatted = formatEnquiryMessage(validation.data, new Date().toISOString());
+    return dispatchMessage(
+      {
+        replyTo: validation.data.email,
+        subject: formatted.subject,
+        text: formatted.text,
+        html: formatted.html,
+      },
+      'enquiry'
+    );
+  }
+
+  async function sendPaymentNotification(payment: PaymentEmailInput) {
+    const formatted = formatPaymentNotification(payment);
+    const replyTo = EMAIL_REGEX.test(payment.emailAddress)
+      ? sanitizeHeader(payment.emailAddress)
+      : undefined;
+    return dispatchMessage(
+      {
+        replyTo,
+        subject: formatted.subject,
+        text: formatted.text,
+        html: formatted.html,
+      },
+      'payment'
+    );
+  }
+
   return {
     getRuntimeConfig,
     verifyConnection,
     sendEnquiry,
+    sendPaymentNotification,
   };
 }

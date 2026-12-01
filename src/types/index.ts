@@ -1,6 +1,7 @@
 export type CoreRoute =
   | 'home'
   | 'home2'
+  | 'home3'
   | 'about'
   | 'services'
   | 'portfolio'

@@ -14,6 +14,7 @@ import {
 const loadPageBanner = () => import('./components/PageBanner').then((m) => ({ default: m.PageBanner }));
 const loadHomePage = () => import('./pages/HomePage').then((m) => ({ default: m.HomePage }));
 const loadHome2Page = () => import('./pages/Home2Page').then((m) => ({ default: m.Home2Page }));
+const loadHome3Page = () => import('./pages/Home3Page').then((m) => ({ default: m.Home3Page }));
 const loadAboutPage = () => import('./pages/AboutPage').then((m) => ({ default: m.AboutPage }));
 const loadServicesPage = () => import('./pages/ServicesPage').then((m) => ({ default: m.ServicesPage }));
 const loadServiceDetailPage = () => import('./pages/ServiceDetailPage').then((m) => ({ default: m.ServiceDetailPage }));
@@ -33,6 +34,7 @@ const LegalAndSitemapModals = React.lazy(() => import('./components/LegalAndSite
 
 const HomePage = React.lazy(loadHomePage);
 const Home2Page = React.lazy(loadHome2Page);
+const Home3Page = React.lazy(loadHome3Page);
 const AboutPage = React.lazy(loadAboutPage);
 const ServicesPage = React.lazy(loadServicesPage);
 const ServiceDetailPage = React.lazy(loadServiceDetailPage);
@@ -48,6 +50,7 @@ const PaymentFailedPage = React.lazy(loadPaymentFailedPage);
 const VALID_ROUTES: string[] = [
   'home',
   'home2',
+  'home3',
   'about',
   'services',
   'portfolio',
@@ -292,6 +295,7 @@ function resolveRouteAlias(rawSlugInput: string): string {
 function getRoutePath(route: PageRoute): string {
   if (route === 'home') return '/';
   if (route === 'home2') return '/home2';
+  if (route === 'home3') return '/home3';
   if (route === 'website-design') return '/website-design-gold-coast/';
   if (route === 'website-development') {
     return '/website-development-gold-coast/';
@@ -356,6 +360,9 @@ if (typeof window !== 'undefined') {
   } else if (initial === 'home2') {
     void loadHomePage();
     void loadHome2Page();
+  } else if (initial === 'home3') {
+    void loadHomePage();
+    void loadHome3Page();
   } else {
     if (
       initial !== 'case-studies' &&
@@ -435,6 +442,7 @@ export default function App() {
     const staticTitles: Record<string, string> = {
       home: 'CHINE DIGITAL – A House of Global Digital Needs | AI, Software & Web Solutions',
       home2: 'CHINE DIGITAL – A House of Global Digital Needs | AI, Software & Web Solutions',
+      home3: 'CHINE DIGITAL – A House of Global Digital Needs | AI, Software & Web Solutions',
       about: 'About Chine Digital | Digital Agency Gold Coast',
       services: 'Digital Services Gold Coast | Chine Digital',
       portfolio: 'Web Design Portfolio Gold Coast | Chine Digital',
@@ -1030,6 +1038,7 @@ export default function App() {
       <main id="content" className="flex-1 w-full max-w-full relative z-10">
         {currentRoute !== 'home' &&
           currentRoute !== 'home2' &&
+          currentRoute !== 'home3' &&
           currentRoute !== 'case-studies' &&
           currentRoute !== 'service-industries' &&
           currentRoute !== 'faqs' &&
@@ -1056,6 +1065,14 @@ export default function App() {
 
         {currentRoute === 'home2' && (
           <Home2Page
+            onNavigate={handleNavigate}
+            onOpenEstimator={() => setIsEstimatorOpen(true)}
+            onSelectProject={setSelectedProject}
+          />
+        )}
+
+        {currentRoute === 'home3' && (
+          <Home3Page
             onNavigate={handleNavigate}
             onOpenEstimator={() => setIsEstimatorOpen(true)}
             onSelectProject={setSelectedProject}

@@ -1,12 +1,17 @@
 import crypto from 'node:crypto';
 import dotenv from 'dotenv';
 import express, { NextFunction, Request, Response } from 'express';
+import { createMailService } from './mailService.ts';
 import {
   createPayPalService,
   PayPalServiceError,
   PayPalServiceOptions,
   SUPPORTED_CURRENCIES,
 } from './paypalService.ts';
+
+export interface PayPalRouterOptions extends PayPalServiceOptions {
+  disableEmailNotification?: boolean;
+}
 
 dotenv.config({ override: false });
 
@@ -83,30 +88,108 @@ function resolveRequestOrigin(req: Request): string {
   return `${proto}://${host}`;
 }
 
-export function createPayPalRouter(options: PayPalServiceOptions = {}) {
+export function createPayPalRouter(options: PayPalRouterOptions = {}) {
   const router = express.Router();
-  const service = createPayPalService(options);
+  const mailService =
+    !options.onPaymentCompleted && !options.disableEmailNotification
+      ? createMailService()
+      : null;
+
+  const service = createPayPalService({
+    ...options,
+    onPaymentCompleted:
+      options.onPaymentCompleted ??
+      (mailService
+        ? async (record) => {
+            if (!mailService.getRuntimeConfig().configured) return;
+            await mailService.sendPaymentNotification({
+              paymentReference: record.paymentReference,
+              paypalOrderId: record.paypalOrderId,
+              transactionId: record.paypalTransactionId || record.paypalOrderId,
+              mode: record.mode,
+              amount: record.amount,
+              currency: record.currency,
+              customerName: record.customerName,
+              businessName: record.businessName,
+              businessAddress: record.businessAddress,
+              websiteLink: record.websiteLink,
+              emailAddress: record.emailAddress,
+              phoneNumber: record.phoneNumber,
+              payerEmail: record.payerEmail,
+              projectDetails: record.projectDetails,
+              paidAtIso: record.capturedAt || record.updatedAt,
+            });
+          }
+        : undefined),
+  });
+
+  function createRateLimitMiddleware(maxPerMin: number, errorMessage: string) {
+    const rateBuckets = new Map<string, { count: number; resetAt: number }>();
+    return (req: Request, res: Response, next: NextFunction) => {
+      const ip = req.ip || req.socket.remoteAddress || 'unknown';
+      const now = Date.now();
+      let bucket = rateBuckets.get(ip);
+      if (!bucket || now > bucket.resetAt) {
+        bucket = { count: 0, resetAt: now + 60_000 };
+        rateBuckets.set(ip, bucket);
+      }
+      bucket.count += 1;
+      if (bucket.count > maxPerMin) {
+        res.status(429).json({
+          error: errorMessage,
+          code: 'RATE_LIMITED',
+        });
+        return;
+      }
+      next();
+    };
+  }
 
   // Simple sliding-window rate limiter per client IP on payment mutations
-  const rateBuckets = new Map<string, { count: number; resetAt: number }>();
-  const rateLimit = (req: Request, res: Response, next: NextFunction) => {
-    const ip = req.ip || req.socket.remoteAddress || 'unknown';
-    const now = Date.now();
-    let bucket = rateBuckets.get(ip);
-    if (!bucket || now > bucket.resetAt) {
-      bucket = { count: 0, resetAt: now + 60_000 };
-      rateBuckets.set(ip, bucket);
+  const rateLimit = createRateLimitMiddleware(
+    25,
+    'Too many payment requests. Please wait a minute and try again.'
+  );
+  const webhookRateLimit = createRateLimitMiddleware(
+    120,
+    'Too many webhook deliveries. Please slow down.'
+  );
+
+  // Mount /webhook BEFORE express.json() so raw JSON text is preserved for PayPal signature verification.
+  // Exempt from CSRF because authenticity is verified via PayPal cryptographic signature headers.
+  router.post(
+    '/webhook',
+    webhookRateLimit,
+    express.text({ type: ['application/json', 'application/*+json'], limit: '256kb' }),
+    async (req: Request, res: Response) => {
+      try {
+        const rawBody = typeof req.body === 'string' ? req.body : '';
+        const result = await service.handleWebhookEvent({
+          rawBody,
+          headers: {
+            authAlgo: req.get('paypal-auth-algo') || '',
+            certUrl: req.get('paypal-cert-url') || '',
+            transmissionId: req.get('paypal-transmission-id') || '',
+            transmissionSig: req.get('paypal-transmission-sig') || '',
+            transmissionTime: req.get('paypal-transmission-time') || '',
+          },
+        });
+        res.status(200).json(result);
+      } catch (err) {
+        if (err instanceof PayPalServiceError) {
+          res.status(err.statusCode).json({
+            error: err.message,
+            code: err.code,
+          });
+          return;
+        }
+        res.status(500).json({
+          error: 'Unable to process PayPal webhook.',
+          code: 'WEBHOOK_INTERNAL_ERROR',
+        });
+      }
     }
-    bucket.count += 1;
-    if (bucket.count > 25) {
-      res.status(429).json({
-        error: 'Too many payment requests. Please wait a minute and try again.',
-        code: 'RATE_LIMITED',
-      });
-      return;
-    }
-    next();
-  };
+  );
 
   // Validate CSRF token cookie against request header for state-changing requests
   const verifyCsrf = (req: Request, res: Response, next: NextFunction) => {
@@ -165,6 +248,7 @@ export function createPayPalRouter(options: PayPalServiceOptions = {}) {
     res.setHeader('Cache-Control', 'no-store');
     res.json({
       configured: cfg.configured,
+      webhookConfigured: cfg.webhookConfigured,
       mode: cfg.mode,
       clientId: cfg.clientId,
       defaultCurrency: 'AUD',
@@ -183,10 +267,21 @@ export function createPayPalRouter(options: PayPalServiceOptions = {}) {
       }
 
       const { ownershipToken } = ensureSessionCookies(req, res);
+      const requestOrigin = resolveRequestOrigin(req);
+      const isLocalOrTunnelOrigin =
+        /^https?:\/\/(?:localhost|127\.0\.0\.1|\[::1\]|10\.|192\.168\.|172\.(?:1[6-9]|2\d|3[01])\.)[^/]*$/i.test(
+          requestOrigin
+        ) ||
+        /^https:\/\/[^/]+\.(?:trycloudflare\.com|ngrok-free\.app|ngrok-free\.dev|ngrok\.app|ngrok\.io)(?::\d+)?$/i.test(
+          requestOrigin
+        );
       const appOrigin =
-        process.env.APP_URL && /^https?:\/\//i.test(process.env.APP_URL) && process.env.APP_URL !== 'MY_APP_URL'
+        !isLocalOrTunnelOrigin &&
+        process.env.APP_URL &&
+        /^https?:\/\//i.test(process.env.APP_URL) &&
+        process.env.APP_URL !== 'MY_APP_URL'
           ? process.env.APP_URL
-          : resolveRequestOrigin(req);
+          : requestOrigin;
 
       const order = await service.createOrder({
         input: {
