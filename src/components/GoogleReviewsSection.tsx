@@ -1,7 +1,6 @@
-import React, { useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   ArrowRight,
-  CheckCircle2,
   ChevronLeft,
   ChevronRight,
   ExternalLink,
@@ -36,12 +35,14 @@ export const GoogleGLogo: React.FC<{ className?: string }> = ({ className = 'w-5
 interface GoogleReviewCardProps {
   review: GoogleReviewItem;
   compact?: boolean;
+  onExpandChange?: (expanded: boolean) => void;
   className?: string;
 }
 
 export const GoogleReviewCard: React.FC<GoogleReviewCardProps> = ({
   review,
   compact = false,
+  onExpandChange,
   className = '',
 }) => {
   const [expanded, setExpanded] = useState(false);
@@ -55,74 +56,53 @@ export const GoogleReviewCard: React.FC<GoogleReviewCardProps> = ({
 
   return (
     <article
-      className={`chine-3d-monolith rounded-2xl p-6 flex flex-col justify-between gap-5 border border-white/10 hover:border-[#00D4FF]/45 transition-colors ${className}`}
+      className={`chine-3d-monolith rounded-2xl p-6 flex flex-col gap-4 border border-white/10 hover:border-[#00D4FF]/45 transition-colors ${className}`}
     >
-      <div className="space-y-4">
-        {/* Top Row: Google Logo + 5 Stars + Timestamp */}
-        <div className="flex items-center justify-between gap-3">
-          <div className="flex items-center gap-2">
-            <span className="w-7 h-7 rounded-lg bg-white flex items-center justify-center shadow-sm shrink-0">
-              <GoogleGLogo className="w-4 h-4" />
-            </span>
-            <div>
-              <div className="flex items-center gap-1 text-[#FBBC05]" aria-label="5 out of 5 stars">
-                {Array.from({ length: review.rating }).map((_, sIdx) => (
-                  <Star key={sIdx} className="w-3.5 h-3.5 fill-[#FBBC05] text-[#FBBC05]" />
-                ))}
-              </div>
-              <div className="text-[10.5px] text-[#94A3B8] mt-0.5 flex items-center gap-1.5">
-                <span>{review.timeAgo}</span>
-                {review.isNew && (
-                  <span className="px-1.5 py-0.2 rounded bg-emerald-500/15 border border-emerald-400/35 text-emerald-300 font-semibold text-[9.5px]">
-                    New
-                  </span>
-                )}
-              </div>
-            </div>
-          </div>
-
-          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-[10.5px] font-medium text-[#CBD5E1] shrink-0">
-            <CheckCircle2 className="w-3 h-3 text-emerald-400" />
-            <span>Google</span>
-          </span>
-        </div>
-
-        {/* Original Review Text */}
-        <div className="space-y-2">
-          <p
-            className={`text-sm text-[#E2E8F0] leading-relaxed whitespace-pre-line ${
-              needsTruncate && !expanded ? 'line-clamp-5' : ''
-            }`}
-          >
-            &ldquo;{review.text}&rdquo;
-          </p>
-          {needsTruncate && (
-            <button
-              type="button"
-              onClick={() => setExpanded((prev) => !prev)}
-              className="text-xs font-semibold text-[#00D4FF] hover:text-white transition-colors cursor-pointer"
-            >
-              {expanded ? 'Show less' : 'Read full review'}
-            </button>
-          )}
-        </div>
-      </div>
-
-      {/* Reviewer Identity Footer */}
-      <footer className="pt-4 border-t border-white/10 flex items-center justify-between gap-3">
-        <div className="flex items-center gap-2.5 min-w-0">
-          <span className="w-8 h-8 rounded-full bg-gradient-to-br from-[#1677FF] to-[#00D4FF] text-white text-xs font-bold flex items-center justify-center shrink-0">
+      {/* 1st Row: Reviewer Avatar + Name + 5-Star Rating + Single Google Logo */}
+      <header className="flex items-center justify-between gap-3 pb-3.5 border-b border-white/10">
+        <div className="flex items-center gap-3 min-w-0">
+          <span className="w-9 h-9 rounded-full bg-gradient-to-br from-[#1677FF] to-[#00D4FF] text-white text-xs font-bold flex items-center justify-center shrink-0">
             {initials || 'G'}
           </span>
           <div className="min-w-0">
-            <div className="text-xs sm:text-sm font-bold text-white truncate">
+            <div className="text-sm sm:text-base font-bold text-white truncate">
               {review.author}
             </div>
-            <div className="text-[11px] text-[#94A3B8] truncate">{review.authorMeta}</div>
+            <div className="flex items-center gap-1 text-[#FBBC05] mt-0.5" aria-label="5 out of 5 stars">
+              {Array.from({ length: review.rating }).map((_, sIdx) => (
+                <Star key={sIdx} className="w-3.5 h-3.5 fill-[#FBBC05] text-[#FBBC05]" />
+              ))}
+            </div>
           </div>
         </div>
-        <GoogleGLogo className="w-4 h-4 shrink-0 opacity-90" />
-      </footer>
+
+        <span className="w-7 h-7 rounded-lg bg-white flex items-center justify-center shadow-sm shrink-0">
+          <GoogleGLogo className="w-4 h-4" />
+        </span>
+      </header>
+
+      {/* Review Content */}
+      <div className="space-y-2 flex-1">
+        <p
+          className={`text-sm text-[#E2E8F0] leading-relaxed whitespace-pre-line ${needsTruncate && !expanded ? 'line-clamp-5' : ''
+            }`}
+        >
+          &ldquo;{review.text}&rdquo;
+        </p>
+        {needsTruncate && (
+          <button
+            type="button"
+            onClick={() => {
+              const next = !expanded;
+              setExpanded(next);
+              onExpandChange?.(next);
+            }}
+            className="text-xs font-semibold text-[#00D4FF] hover:text-white transition-colors cursor-pointer"
+          >
+            {expanded ? 'Show less' : 'Read full review'}
+          </button>
+        )}
+      </div>
     </article>
   );
 };
@@ -137,7 +117,7 @@ interface GoogleReviewsSectionProps {
 
 /**
  * Reusable Verified Google Reviews section displaying all 7 original 5-star reviews
- * with Google "G" branding across every page.
+ * with Google "G" branding as a carousel strip or full grid.
  */
 export const GoogleReviewsSection: React.FC<GoogleReviewsSectionProps> = ({
   onNavigate,
@@ -147,12 +127,53 @@ export const GoogleReviewsSection: React.FC<GoogleReviewsSectionProps> = ({
   className = '',
 }) => {
   const trackRef = useRef<HTMLDivElement>(null);
+  const [carouselPaused, setCarouselPaused] = useState(false);
 
-  const scrollTrack = (direction: -1 | 1) => {
+  const scrollTrack = useCallback((direction: -1 | 1) => {
     const el = trackRef.current;
     if (!el) return;
-    el.scrollBy({ left: direction * 380, behavior: 'smooth' });
-  };
+    const step = 395;
+    if (direction === 1 && el.scrollLeft + el.clientWidth >= el.scrollWidth - 16) {
+      el.scrollTo({ left: 0, behavior: 'smooth' });
+    } else if (direction === -1 && el.scrollLeft <= 16) {
+      el.scrollTo({ left: el.scrollWidth, behavior: 'smooth' });
+    } else {
+      el.scrollBy({ left: direction * step, behavior: 'smooth' });
+    }
+  }, []);
+
+  // Subtle automatic carousel rotation when visible and not paused by user interaction
+  useEffect(() => {
+    if (variant !== 'strip' || carouselPaused) return;
+    const el = trackRef.current;
+    if (!el) return;
+    if (typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+      return;
+    }
+
+    let inView = true;
+    const observer =
+      typeof IntersectionObserver !== 'undefined'
+        ? new IntersectionObserver(
+          (entries) => {
+            inView = entries.some((entry) => entry.isIntersecting);
+          },
+          { threshold: 0.1 }
+        )
+        : null;
+    observer?.observe(el);
+
+    const intervalId = window.setInterval(() => {
+      if (!document.hidden && inView) {
+        scrollTrack(1);
+      }
+    }, 5000);
+
+    return () => {
+      window.clearInterval(intervalId);
+      observer?.disconnect();
+    };
+  }, [variant, carouselPaused, scrollTrack]);
 
   return (
     <section
@@ -177,8 +198,7 @@ export const GoogleReviewsSection: React.FC<GoogleReviewsSectionProps> = ({
             </div>
 
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold font-['Outfit'] tracking-tight text-white">
-              Original 5-Star{' '}
-              <span className="chine-gradient-text">Google Client Reviews</span>
+              Our <span className="chine-gradient-text">Satisfied Clients</span>
             </h2>
           </div>
 
@@ -218,7 +238,7 @@ export const GoogleReviewsSection: React.FC<GoogleReviewsSectionProps> = ({
             </a>
 
             {variant === 'strip' && (
-              <div className="hidden sm:flex items-center gap-1.5 ml-1">
+              <div className="flex items-center gap-1.5 ml-1">
                 <button
                   type="button"
                   onClick={() => scrollTrack(-1)}
@@ -258,6 +278,10 @@ export const GoogleReviewsSection: React.FC<GoogleReviewsSectionProps> = ({
         ) : (
           <div
             ref={trackRef}
+            onMouseEnter={() => setCarouselPaused(true)}
+            onMouseLeave={() => setCarouselPaused(false)}
+            onTouchStart={() => setCarouselPaused(true)}
+            onTouchEnd={() => setCarouselPaused(false)}
             className="flex gap-5 overflow-x-auto snap-x snap-mandatory pb-2 no-scrollbar"
           >
             {GOOGLE_REVIEWS.map((review) => (
@@ -265,6 +289,7 @@ export const GoogleReviewsSection: React.FC<GoogleReviewsSectionProps> = ({
                 key={review.id}
                 review={review}
                 compact
+                onExpandChange={(isExpanded) => setCarouselPaused(isExpanded)}
                 className="w-[86%] sm:w-[360px] lg:w-[395px] shrink-0 snap-start"
               />
             ))}
@@ -274,4 +299,3 @@ export const GoogleReviewsSection: React.FC<GoogleReviewsSectionProps> = ({
     </section>
   );
 };
-

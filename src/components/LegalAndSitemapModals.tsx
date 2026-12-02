@@ -1,7 +1,9 @@
 import React, { useState } from 'react';
 import { X, Shield, FileText, Globe, Code, Copy, Check } from 'lucide-react';
-import { BRAND_INFO, SERVICES_DATA, PORTFOLIO_PROJECTS } from '../data/chineContent';
+import { SERVICES_DATA, PORTFOLIO_PROJECTS } from '../data/chineContent';
 import { PageRoute } from '../types';
+import { PrivacyPolicyContent } from './PrivacyPolicyContent';
+import { TermsAndConditionsContent } from './TermsAndConditionsContent';
 
 interface LegalModalProps {
   type: 'privacy' | 'terms' | 'sitemap' | null;
@@ -97,6 +99,24 @@ export const LegalAndSitemapModals: React.FC<LegalModalProps> = ({
     <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://chinedigital.com.au/privacy-policy/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://chinedigital.com.au/refund-policy/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://chinedigital.com.au/terms-and-conditions/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
   </url>
   <url>
     <loc>https://chinedigital.com.au/industries/</loc>
@@ -201,31 +221,8 @@ Sitemap: https://chinedigital.com/sitemap.xml
               <Shield className="w-6 h-6 text-[#38BDF8]" />
               <h2 className="text-2xl font-bold font-['Outfit']">Privacy Policy</h2>
             </div>
-            <div className="text-xs text-[#38BDF8]">
-              Effective Date: November 11, 2026 · CHINE DIGITAL (Established 2017)
-            </div>
 
-            <div className="space-y-3 text-xs sm:text-sm text-[#A8B3C7] leading-relaxed">
-              <p>
-                At <strong className="text-white">CHINE DIGITAL</strong> (&quot;A House of Global Digital Needs&quot;), we take your data privacy seriously. This Privacy Policy outlines how we collect, handle, and protect your information across our website and digital consulting services.
-              </p>
-              <h4 className="text-white font-semibold text-sm pt-2">1. Information We Collect</h4>
-              <p>
-                We only collect information voluntarily submitted via our contact and project estimation forms (including full name, business email address, phone number, and project scope details). We do not sell or monetize client data.
-              </p>
-              <h4 className="text-white font-semibold text-sm pt-2">2. How We Use Information</h4>
-              <p>
-                Client inquiries are strictly utilized to provide project estimations, deliver requested technology consultations, establish non-disclosure agreements, and fulfill contracted software services.
-              </p>
-              <h4 className="text-white font-semibold text-sm pt-2">3. Intellectual Property & Confidentiality</h4>
-              <p>
-                All client project specifications, proprietary codebases, trade secrets, and operational architectures shared during discovery remain the exclusive confidential property of the client.
-              </p>
-              <h4 className="text-white font-semibold text-sm pt-2">4. Contacting Our Data Officer</h4>
-              <p>
-                If you have questions regarding our data practices, reach us directly at <a href={`mailto:${BRAND_INFO.email}`} className="text-[#38BDF8] underline">{BRAND_INFO.email}</a>.
-              </p>
-            </div>
+            <PrivacyPolicyContent />
           </div>
         )}
 
@@ -235,31 +232,8 @@ Sitemap: https://chinedigital.com/sitemap.xml
               <FileText className="w-6 h-6 text-[#168BFF]" />
               <h2 className="text-2xl font-bold font-['Outfit']">Terms and Conditions</h2>
             </div>
-            <div className="text-xs text-[#38BDF8]">
-              Last Updated: 2026 · CHINE DIGITAL
-            </div>
 
-            <div className="space-y-3 text-xs sm:text-sm text-[#A8B3C7] leading-relaxed">
-              <p>
-                Welcome to <strong className="text-white">CHINE DIGITAL</strong>. By accessing our website and engaging our services, you agree to comply with the following terms.
-              </p>
-              <h4 className="text-white font-semibold text-sm pt-2">1. Scope of Engagement</h4>
-              <p>
-                CHINE DIGITAL delivers custom AI solutions, bespoke software development, E-commerce platforms, website engineering, and digital marketing as outlined in formal Statements of Work (SOW).
-              </p>
-              <h4 className="text-white font-semibold text-sm pt-2">2. Code Ownership & Equity</h4>
-              <p>
-                Upon complete invoice settlement, full ownership of custom code, design tokens, and technical documentation transfers entirely to the client without recurring licensing lock-ins.
-              </p>
-              <h4 className="text-white font-semibold text-sm pt-2">3. Service Level Agreements (SLA)</h4>
-              <p>
-                Maintenance and continuous support clients are provided guaranteed uptime monitoring and priority triage under their selected SLA schedule.
-              </p>
-              <h4 className="text-white font-semibold text-sm pt-2">4. Inquiries & Governance</h4>
-              <p>
-                Formal contractual notices may be delivered to our administrative operations at <a href={`mailto:${BRAND_INFO.email}`} className="text-[#38BDF8] underline">{BRAND_INFO.email}</a>.
-              </p>
-            </div>
+            <TermsAndConditionsContent />
           </div>
         )}
 
@@ -301,6 +275,9 @@ Sitemap: https://chinedigital.com/sitemap.xml
                   { name: 'Google Reviews', route: 'reviews' as PageRoute },
                   { name: 'Video Testimonials', route: 'testimonials' as PageRoute },
                   { name: 'FAQs', route: 'faqs' as PageRoute },
+                  { name: 'Privacy Policy', route: 'privacy-policy' as PageRoute },
+                  { name: 'Refund Policy', route: 'refund-policy' as PageRoute },
+                  { name: 'Terms & Conditions', route: 'terms-and-conditions' as PageRoute },
                   { name: 'Industries We Serve', route: 'service-industries' as PageRoute },
                   { name: 'Cleaning Website Design', route: 'industries-cleaning' as PageRoute },
                   { name: 'Construction Website Design', route: 'industries-construction' as PageRoute },

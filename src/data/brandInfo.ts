@@ -36,6 +36,16 @@ export const BRAND_INFO = {
   },
   instagramUrl: 'https://www.instagram.com/chinedigital/',
   facebookUrl: 'https://www.facebook.com/chinedigitalaus',
+  tiktokUrl: 'https://www.tiktok.com/@chinedigital727',
+  pinterestUrl: 'https://au.pinterest.com/chinedigital/',
+  xUrl: 'https://x.com/chine_digitalau',
+  linkedinUrl: 'https://au.linkedin.com/company/chine-digital?trk=public_profile_topcard-current-company',
+  googleMapsUrl:
+    'https://www.google.com/maps/place/Chine+Digital/@-28.0123834,153.3555655,17z/data=!3m1!4b1!4m6!3m5!1s0x6b911bf4fbbd46ab:0x7f05f7ae65d7ac1b!8m2!3d-28.0123882!4d153.3581404!16s%2Fg%2F11wx6xjy0n?hl=en-US&entry=ttu&g_ep=EgoyMDI1MDYwOS4xIKXMDSoASAFQAw%3D%3D',
+  bingMapsUrl:
+    'https://www.bing.com/maps?q=chine+digital+australia&FORM=HDRSC6&cp=-28.012381%7E153.358133&lvl=16.0',
+  bestGoldCoastUrl:
+    'https://www.thebestgoldcoast.com/best-website-designers-gold-coast/#9_Chine_Digital',
   googleReviewUrl: 'https://maps.google.com/?q=Chine+Digital+Gold+Coast',
   metrics: {
     happyCustomers: '3k+',

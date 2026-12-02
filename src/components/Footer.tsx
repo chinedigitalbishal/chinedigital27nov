@@ -13,6 +13,7 @@ import {
 import { ChineLogo } from './ChineLogo';
 import { BRAND_INFO } from '../data/brandInfo';
 import { PageRoute, SubServiceRoute } from '../types';
+import tbgcBadgeWebp from '../assets/images/tbgc-best-gold-coast-badge.webp';
 
 interface FooterProps {
   onNavigate: (route: PageRoute) => void;
@@ -233,37 +234,155 @@ export const Footer: React.FC<FooterProps> = ({
               </button>
             </div>
 
-            {/* Social Channels with Electric Border Accents */}
-            <div className="flex items-center gap-2 pt-1">
+            {/* Social & Map Channels with Official Logos */}
+            <div className="flex flex-wrap items-center gap-2 pt-1 max-w-[260px]">
               {[
                 {
                   href: BRAND_INFO.youtubeChannelUrl,
                   label: 'Chine Digital on YouTube',
-                  Icon: Youtube,
+                  title: 'YouTube',
+                  renderIcon: () => <Youtube className="w-3.5 h-3.5 text-[#FF0000]" />,
                 },
                 {
                   href: BRAND_INFO.instagramUrl,
                   label: 'Chine Digital on Instagram',
-                  Icon: Instagram,
+                  title: 'Instagram',
+                  renderIcon: () => <Instagram className="w-3.5 h-3.5 text-[#E4405F]" />,
                 },
                 {
                   href: BRAND_INFO.facebookUrl,
                   label: 'Chine Digital on Facebook',
-                  Icon: Facebook,
+                  title: 'Facebook',
+                  renderIcon: () => <Facebook className="w-3.5 h-3.5 text-[#1877F2]" />,
                 },
-              ].map(({ href, label, Icon }) => (
+                {
+                  href: BRAND_INFO.linkedinUrl,
+                  label: 'Chine Digital on LinkedIn',
+                  title: 'LinkedIn',
+                  renderIcon: () => (
+                    <svg viewBox="0 0 24 24" className="w-3.5 h-3.5 fill-[#0A66C2]" aria-hidden="true">
+                      <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z" />
+                    </svg>
+                  ),
+                },
+                {
+                  href: BRAND_INFO.xUrl,
+                  label: 'Chine Digital on X',
+                  title: 'X (Twitter)',
+                  renderIcon: () => (
+                    <svg viewBox="0 0 24 24" className="w-3.5 h-3.5 fill-white" aria-hidden="true">
+                      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                    </svg>
+                  ),
+                },
+                {
+                  href: BRAND_INFO.tiktokUrl,
+                  label: 'Chine Digital on TikTok',
+                  title: 'TikTok',
+                  renderIcon: () => (
+                    <svg viewBox="0 0 24 24" className="w-3.5 h-3.5" aria-hidden="true">
+                      <path
+                        fill="#25F4EE"
+                        d="M16.6 5.82s.51.5 0 0A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z"
+                      />
+                    </svg>
+                  ),
+                },
+                {
+                  href: BRAND_INFO.pinterestUrl,
+                  label: 'Chine Digital on Pinterest',
+                  title: 'Pinterest',
+                  renderIcon: () => (
+                    <svg viewBox="0 0 24 24" className="w-3.5 h-3.5 fill-[#E60023]" aria-hidden="true">
+                      <path d="M12 2C6.48 2 2 6.48 2 12c0 4.24 2.65 7.86 6.39 9.29-.09-.78-.17-1.98.04-2.83.18-.77 1.18-5.01 1.18-5.01s-.3-.6-.3-1.49c0-1.4.81-2.44 1.82-2.44.86 0 1.27.64 1.27 1.42 0 .86-.55 2.16-.84 3.36-.24 1.01.51 1.83 1.5 1.83 1.8 0 3.19-1.9 3.19-4.64 0-2.43-1.74-4.12-4.23-4.12-2.88 0-4.57 2.16-4.57 4.4 0 .87.34 1.8.76 2.31.08.1.09.19.07.29-.08.32-.25 1.01-.29 1.15-.05.19-.15.23-.35.14-1.31-.61-2.13-2.52-2.13-4.06 0-3.31 2.4-6.34 6.93-6.34 3.64 0 6.47 2.59 6.47 6.06 0 3.62-2.28 6.53-5.44 6.53-1.06 0-2.06-.55-2.4-1.2l-.65 2.49c-.24.91-.88 2.05-1.31 2.75.99.3 2.04.47 3.12.47 5.52 0 10-4.48 10-10S17.52 2 12 2z" />
+                    </svg>
+                  ),
+                },
+                {
+                  href: BRAND_INFO.googleMapsUrl,
+                  label: 'Chine Digital on Google Maps',
+                  title: 'Google Maps',
+                  renderIcon: () => (
+                    <svg viewBox="0 0 24 24" className="w-3.5 h-3.5" aria-hidden="true">
+                      <path
+                        fill="#EA4335"
+                        d="M12 2C8.13 2 5 5.13 5 9c0 1.74.5 3.37 1.41 4.84.95 1.54 2.2 2.86 3.16 4.4.47.75.81 1.45 1.17 2.26.26.55.47 1.5 1.26 1.5s1-.95 1.25-1.5c.37-.81.7-1.51 1.17-2.26.96-1.54 2.21-2.86 3.16-4.4C18.5 12.37 19 10.74 19 9c0-3.87-3.13-7-7-7z"
+                      />
+                      <circle cx="12" cy="9" r="2.75" fill="#FFFFFF" />
+                      <path
+                        fill="#4285F4"
+                        d="M12 2c1.93 0 3.68.78 4.95 2.05L14 7.01A2.75 2.75 0 0 0 12 6.25V2z"
+                      />
+                      <path
+                        fill="#34A853"
+                        d="M16.95 4.05A6.97 6.97 0 0 1 19 9c0 1.74-.5 3.37-1.41 4.84l-3.22-2.66c.24-.34.38-.75.38-1.18 0-.41-.13-.79-.34-1.1l2.54-4.85z"
+                      />
+                    </svg>
+                  ),
+                },
+                {
+                  href: BRAND_INFO.bingMapsUrl,
+                  label: 'Chine Digital on Bing Maps',
+                  title: 'Bing Maps',
+                  renderIcon: () => (
+                    <svg viewBox="0 0 24 24" className="w-3.5 h-3.5" aria-hidden="true">
+                      <path
+                        fill="#00A4EF"
+                        d="M5.5 2.5L9.8 4v11.6l5.9-3.4-2.9-1.4-1.8-4.5 8.5 3v4.4L9.8 21.5 5.5 19V2.5z"
+                      />
+                    </svg>
+                  ),
+                },
+              ].map(({ href, label, title, renderIcon }) => (
                 <a
                   key={label}
                   href={href}
                   target="_blank"
                   rel="noreferrer noopener"
                   aria-label={label}
-                  className="w-8 h-8 rounded-lg border border-[#1677FF]/25 bg-[#0A1224] text-[#AAB5C8] hover:text-white hover:border-[#00D4FF] hover:bg-[#1677FF]/20 flex items-center justify-center transition-all duration-200 cursor-pointer shadow-sm hover:scale-105"
+                  title={title}
+                  className="w-8 h-8 rounded-lg border border-[#1677FF]/25 bg-[#0A1224] hover:border-[#00D4FF] hover:bg-[#1677FF]/20 flex items-center justify-center transition-all duration-200 cursor-pointer shadow-sm hover:scale-105"
                 >
-                  <Icon className="w-3.5 h-3.5" />
+                  {renderIcon()}
                 </a>
               ))}
             </div>
+
+            {/* Featured Gold Coast Recognition Badge */}
+            <a
+              href={BRAND_INFO.bestGoldCoastUrl}
+              target="_blank"
+              rel="noreferrer noopener"
+              title="Featured on The Best Gold Coast – Best Website Designers Gold Coast"
+              aria-label="Featured on The Best Gold Coast – Best Website Designers Gold Coast (#9 Chine Digital)"
+              className="group flex items-center gap-3 p-2.5 rounded-xl border border-[#1677FF]/25 bg-[#0A1224]/95 hover:border-[#00D4FF]/60 hover:bg-[#0D1830] transition-all duration-200 max-w-[270px] shadow-sm"
+            >
+              <img
+                src={tbgcBadgeWebp}
+                alt="The Best Gold Coast badge"
+                width={52}
+                height={52}
+                loading="lazy"
+                decoding="async"
+                className="w-[52px] h-[52px] shrink-0 object-contain transition-transform duration-200 group-hover:scale-105"
+                style={{
+                  filter:
+                    'drop-shadow(0 0 1.25px rgba(255, 255, 255, 0.78)) drop-shadow(0 6px 14px rgba(0, 0, 0, 0.55))',
+                }}
+              />
+              <div className="min-w-0">
+                <div className="text-[10px] font-mono uppercase tracking-wider text-[#00D4FF]">
+                  Recognised Agency
+                </div>
+                <div className="text-xs font-bold text-white group-hover:text-[#00D4FF] transition-colors truncate">
+                  Best Website Designers
+                </div>
+                <div className="text-[11px] text-[#AAB5C8] inline-flex items-center gap-1">
+                  <span>The Best Gold Coast</span>
+                  <ArrowUpRight className="w-3 h-3 text-[#00D4FF] shrink-0" />
+                </div>
+              </div>
+            </a>
           </div>
 
           {/* Column 2: ALL 36 SPECIALIST SERVICES - COMPLETE CATALOG (5 cols) */}
@@ -398,6 +517,13 @@ export const Footer: React.FC<FooterProps> = ({
               className="transition-colors hover:text-white cursor-pointer"
             >
               Privacy Policy
+            </button>
+            <button
+              type="button"
+              onClick={() => handleLinkClick({ route: 'refund-policy' })}
+              className="transition-colors hover:text-white cursor-pointer"
+            >
+              Refund Policy
             </button>
             <button
               type="button"

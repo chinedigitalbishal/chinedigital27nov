@@ -11,6 +11,7 @@ import {
   Send,
   ShieldCheck,
   X,
+  Youtube,
 } from 'lucide-react';
 import { PageRoute, PortfolioProject } from '../types';
 import { BRAND_INFO } from '../data/brandInfo';
@@ -19,6 +20,7 @@ import {
   WHY_CHOOSE_US,
   WORKING_PROCESS,
 } from '../data/chineContent';
+import { TESTIMONIAL_VIDEOS } from '../data/reviewsAndVideos';
 import {
   CORE_SERVICES_6,
   webDesignWorkImg,
@@ -28,6 +30,7 @@ import {
 import { GoogleReviewsSection } from './GoogleReviewsSection';
 import { HeroTechShowcase } from './HeroTechShowcase';
 import { Spatial3DStage } from './Spatial3DStage';
+import { YouTubeVideoCard } from './YouTubeVideoCard';
 import { sendEnquiryMail } from '../services/mailClient';
 
 const loadSolutions3DViewport = () =>
@@ -439,8 +442,8 @@ export const HomeBelowFoldSections: React.FC<HomeBelowFoldSectionsProps> = ({
                   type="button"
                   onClick={() => setActiveSolutionTab(tab.id)}
                   className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer border ${active
-                      ? 'bg-gradient-to-r from-[#1677FF] to-[#00B4FF] text-white border-[#00D4FF]/60 shadow-[0_10px_24px_-8px_rgba(0,212,255,0.5)]'
-                      : 'bg-[#0D1424] text-[#AAB5C8] border-white/10 hover:text-white hover:border-[#1677FF]/45'
+                    ? 'bg-gradient-to-r from-[#1677FF] to-[#00B4FF] text-white border-[#00D4FF]/60 shadow-[0_10px_24px_-8px_rgba(0,212,255,0.5)]'
+                    : 'bg-[#0D1424] text-[#AAB5C8] border-white/10 hover:text-white hover:border-[#1677FF]/45'
                     }`}
                 >
                   {tab.label}
@@ -598,8 +601,8 @@ export const HomeBelowFoldSections: React.FC<HomeBelowFoldSectionsProps> = ({
                     type="button"
                     onClick={() => setPortfolioFilter(tab)}
                     className={`px-3.5 py-2 rounded-lg text-xs font-semibold border transition-colors cursor-pointer ${active
-                        ? 'bg-[#1677FF]/20 border-[#00D4FF]/55 text-white'
-                        : 'bg-[#070B14] border-white/10 text-[#AAB5C8] hover:text-white'
+                      ? 'bg-[#1677FF]/20 border-[#00D4FF]/55 text-white'
+                      : 'bg-[#070B14] border-white/10 text-[#AAB5C8] hover:text-white'
                       }`}
                   >
                     {tab === 'all' ? 'All Work' : tab}
@@ -783,13 +786,43 @@ export const HomeBelowFoldSections: React.FC<HomeBelowFoldSectionsProps> = ({
         className="chine-defer-section py-20 sm:py-24 bg-[#0B1120] overflow-hidden w-full max-w-full"
       >
         <div className={`${SITE_CONTAINER} space-y-20`}>
-          {/* Genuine 5-Star Google Client Reviews */}
+          {/* Our Satisfied Clients — Google Reviews Carousel */}
           <GoogleReviewsSection
             onNavigate={onNavigate}
-            variant="grid"
+            variant="strip"
             sectionId="reviews-section"
-            className="!border-t-0 !bg-transparent !py-0"
+            className="!border-t-0 !bg-transparent !py-0 [&>div]:!px-0"
           />
+
+          {/* 4 Featured Client Video Reviews */}
+          <div>
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+              <div className="space-y-2">
+                <div className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold tracking-wider uppercase text-[#00D4FF]">
+                  <Youtube className="w-4 h-4 text-[#FF0000]" />
+                  <span>Our Testimonials</span>
+                </div>
+                <h2 className="text-2xl sm:text-3xl font-extrabold font-['Outfit'] text-white">
+                  Watch Our <span className="chine-gradient-text">Satisfied Client</span> Video Reviews
+                </h2>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => onNavigate('testimonials')}
+                className="self-start sm:self-end inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-[#00D4FF] hover:text-white transition-colors cursor-pointer"
+              >
+                <span>Watch All Video Testimonials</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+              {TESTIMONIAL_VIDEOS.slice(0, 4).map((video) => (
+                <YouTubeVideoCard key={video.id} video={video} />
+              ))}
+            </div>
+          </div>
 
           {/* Insights & Practical Digital Guides */}
           <div>

@@ -25,6 +25,9 @@ const loadPortfolioPage = () => import('./pages/PortfolioPage').then((m) => ({ d
 const loadCaseStudiesPage = () => import('./pages/CaseStudiesPage').then((m) => ({ default: m.CaseStudiesPage }));
 const loadReviewsTestimonialsPage = () => import('./pages/ReviewsTestimonialsPage').then((m) => ({ default: m.ReviewsTestimonialsPage }));
 const loadFaqsPage = () => import('./pages/FaqsPage').then((m) => ({ default: m.FaqsPage }));
+const loadPrivacyPolicyPage = () => import('./pages/PrivacyPolicyPage').then((m) => ({ default: m.PrivacyPolicyPage }));
+const loadRefundPolicyPage = () => import('./pages/RefundPolicyPage').then((m) => ({ default: m.RefundPolicyPage }));
+const loadTermsAndConditionsPage = () => import('./pages/TermsAndConditionsPage').then((m) => ({ default: m.TermsAndConditionsPage }));
 const loadContactPage = () => import('./pages/ContactPage').then((m) => ({ default: m.ContactPage }));
 const loadMakePaymentPage = () => import('./pages/MakePaymentPage').then((m) => ({ default: m.MakePaymentPage }));
 const loadPaymentSuccessPage = () => import('./pages/PaymentSuccessPage').then((m) => ({ default: m.PaymentSuccessPage }));
@@ -46,6 +49,9 @@ const PortfolioPage = React.lazy(loadPortfolioPage);
 const CaseStudiesPage = React.lazy(loadCaseStudiesPage);
 const ReviewsTestimonialsPage = React.lazy(loadReviewsTestimonialsPage);
 const FaqsPage = React.lazy(loadFaqsPage);
+const PrivacyPolicyPage = React.lazy(loadPrivacyPolicyPage);
+const RefundPolicyPage = React.lazy(loadRefundPolicyPage);
+const TermsAndConditionsPage = React.lazy(loadTermsAndConditionsPage);
 const ContactPage = React.lazy(loadContactPage);
 const MakePaymentPage = React.lazy(loadMakePaymentPage);
 const PaymentSuccessPage = React.lazy(loadPaymentSuccessPage);
@@ -62,6 +68,9 @@ const VALID_ROUTES: string[] = [
   'reviews',
   'testimonials',
   'faqs',
+  'privacy-policy',
+  'refund-policy',
+  'terms-and-conditions',
   'contact',
   'make-payment',
   'payment-success',
@@ -118,6 +127,16 @@ function resolveRouteAlias(rawSlugInput: string): string {
     return 'payment-failed';
   }
   if (rawSlug === 'faq' || rawSlug === 'faqs') return 'faqs';
+  if (rawSlug === 'privacy' || rawSlug === 'privacy-policy') return 'privacy-policy';
+  if (rawSlug === 'refund' || rawSlug === 'refund-policy') return 'refund-policy';
+  if (
+    rawSlug === 'terms' ||
+    rawSlug === 'terms-and-conditions' ||
+    rawSlug === 't-c' ||
+    rawSlug === 'tc'
+  ) {
+    return 'terms-and-conditions';
+  }
   if (
     rawSlug === 'reviews' ||
     rawSlug === 'review' ||
@@ -352,6 +371,15 @@ function getRoutePath(route: PageRoute): string {
   if (route === 'faqs') {
     return '/faqs/';
   }
+  if (route === 'privacy-policy') {
+    return '/privacy-policy/';
+  }
+  if (route === 'refund-policy') {
+    return '/refund-policy/';
+  }
+  if (route === 'terms-and-conditions') {
+    return '/terms-and-conditions/';
+  }
   if (route === 'service-industries') {
     return '/industries/';
   }
@@ -394,6 +422,9 @@ if (typeof window !== 'undefined') {
       initial !== 'testimonials' &&
       initial !== 'service-industries' &&
       initial !== 'faqs' &&
+      initial !== 'privacy-policy' &&
+      initial !== 'refund-policy' &&
+      initial !== 'terms-and-conditions' &&
       initial !== 'make-payment' &&
       initial !== 'payment-success' &&
       initial !== 'payment-failed'
@@ -406,6 +437,9 @@ if (typeof window !== 'undefined') {
     else if (initial === 'case-studies') void loadCaseStudiesPage();
     else if (initial === 'reviews' || initial === 'testimonials') void loadReviewsTestimonialsPage();
     else if (initial === 'faqs') void loadFaqsPage();
+    else if (initial === 'privacy-policy') void loadPrivacyPolicyPage();
+    else if (initial === 'refund-policy') void loadRefundPolicyPage();
+    else if (initial === 'terms-and-conditions') void loadTermsAndConditionsPage();
     else if (initial === 'contact') void loadContactPage();
     else if (initial === 'make-payment') void loadMakePaymentPage();
     else if (initial === 'payment-success') void loadPaymentSuccessPage();
@@ -478,8 +512,11 @@ export default function App() {
       reviews:
         'Verified 5-Star Google Client Reviews | Chine Digital Gold Coast',
       testimonials:
-        'Client Video Testimonials & Google Reviews | Chine Digital',
+        'Our Testimonials – Watch Our Satisfied Client Testimonials | Chine Digital',
       faqs: 'Gold Coast Digital Agency FAQs: Web, SEO & AI | Chine Digital',
+      'privacy-policy': 'Privacy Policy | Chine Digital',
+      'refund-policy': 'Refund Policy | Chine Digital',
+      'terms-and-conditions': 'Terms and Conditions | Chine Digital',
       'industries-cleaning':
         'Cleaning Company Website Design Gold Coast | Chine Digital',
       contact: 'Contact Us & Project Estimation | CHINE DIGITAL',
@@ -529,6 +566,21 @@ export default function App() {
         metaDescriptionTag.setAttribute(
           'content',
           'Gold Coast digital agency FAQs answered: website costs, timelines, SEO, AI Overviews, eCommerce and automation. Chine Digital, est. 2017. Request a quote.'
+        );
+      } else if (currentRoute === 'privacy-policy') {
+        metaDescriptionTag.setAttribute(
+          'content',
+          'Privacy Policy for CHINE DIGITAL accessible via www.chinedigital.com.au.'
+        );
+      } else if (currentRoute === 'refund-policy') {
+        metaDescriptionTag.setAttribute(
+          'content',
+          'Refund Policy for Chine Digital outlining cancellation and refund terms for services and orders.'
+        );
+      } else if (currentRoute === 'terms-and-conditions') {
+        metaDescriptionTag.setAttribute(
+          'content',
+          'Terms and Conditions governing use of www.chinedigital.com.au and Chine Digital services.'
         );
       } else if (currentRoute === 'industries-cleaning') {
         metaDescriptionTag.setAttribute(
@@ -1089,6 +1141,9 @@ export default function App() {
             currentRoute !== 'testimonials' &&
             currentRoute !== 'service-industries' &&
             currentRoute !== 'faqs' &&
+            currentRoute !== 'privacy-policy' &&
+            currentRoute !== 'refund-policy' &&
+            currentRoute !== 'terms-and-conditions' &&
             currentRoute !== 'make-payment' &&
             currentRoute !== 'payment-success' &&
             currentRoute !== 'payment-failed' && (
@@ -1184,6 +1239,18 @@ export default function App() {
               />
             )}
 
+            {currentRoute === 'privacy-policy' && (
+              <PrivacyPolicyPage onNavigate={handleNavigate} />
+            )}
+
+            {currentRoute === 'refund-policy' && (
+              <RefundPolicyPage onNavigate={handleNavigate} />
+            )}
+
+            {currentRoute === 'terms-and-conditions' && (
+              <TermsAndConditionsPage onNavigate={handleNavigate} />
+            )}
+
             {currentRoute === 'contact' && (
               <ContactPage initialService={contactInitialService} />
             )}
@@ -1225,8 +1292,8 @@ export default function App() {
         {/* Executive Footer */}
         <Footer
           onNavigate={handleNavigate}
-          onOpenPrivacy={() => setLegalModalType('privacy')}
-          onOpenTerms={() => setLegalModalType('terms')}
+          onOpenPrivacy={() => handleNavigate('privacy-policy')}
+          onOpenTerms={() => handleNavigate('terms-and-conditions')}
           onOpenSitemap={() => setLegalModalType('sitemap')}
           onOpenEstimator={() => setIsEstimatorOpen(true)}
           isDarkMode={isDarkMode}

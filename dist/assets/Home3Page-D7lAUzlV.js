@@ -1,1 +1,0 @@
-import"./rolldown-runtime-Dl_DZoUm.js";import{r as e,t}from"./vendor-react-H-BmfvRi.js";import{r as n,t as r}from"./index-SeElJKli.js";e();var i=t(),a=({onNavigate:e,onSelectProject:t,onOpenEstimator:a})=>(0,i.jsx)(r,{onNavigate:e,onSelectProject:t,onOpenEstimator:a,heroRightSlot:(0,i.jsx)(n,{onNavigate:e})});export{a as Home3Page,a as default};
