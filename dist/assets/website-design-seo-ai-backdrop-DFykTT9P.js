@@ -1,0 +1,1 @@
+var e=`/assets/website-design-seo-ai-backdrop-DauH5CHh.webp`;export{e as t};

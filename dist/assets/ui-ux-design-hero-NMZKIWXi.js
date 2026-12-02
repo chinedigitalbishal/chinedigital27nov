@@ -1,0 +1,1 @@
+var e=`/assets/ui-ux-design-hero-DNNjE7Y4.webp`;export{e as t};
