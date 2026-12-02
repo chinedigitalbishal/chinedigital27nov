@@ -25,7 +25,11 @@ app.use(
 );
 
 // SPA fallback for client routes (/make-payment, /payment-success, /payment-failed, /php-website-development, ...)
-app.get('/{*splat}', (_req, res) => {
+app.get('*', (req, res, next) => {
+  if (req.path.startsWith('/api/')) {
+    next();
+    return;
+  }
   res.sendFile(path.join(distDir, 'index.html'));
 });
 
