@@ -548,7 +548,7 @@ export const HeroDeveloperStudio: React.FC<HeroDeveloperStudioProps> = ({
         onClick={() => onNavigate('about')}
         aria-label="About Chine Digital"
         title="Chine Digital"
-        className="hidden md:flex items-center justify-center absolute z-30 bottom-[3%] right-[3%] w-10 h-10 rounded-xl border border-[#087CFF]/55 bg-[#060C1A]/90 hover:border-[#18D5FF] backdrop-blur-md cursor-pointer transition-all duration-200 hover:-translate-y-0.5 hover:scale-105"
+        className="hidden md:flex items-center justify-center absolute z-30 bottom-[3%] right-[3%] w-10 h-10 rounded-xl border border-[#087CFF]/55 bg-[#060C1A]/96 hover:border-[#18D5FF] cursor-pointer transition-all duration-200 hover:-translate-y-0.5 hover:scale-105"
         style={{
           boxShadow:
             '0 14px 30px -10px rgba(0, 0, 0, 0.85), 0 0 22px -6px rgba(8, 124, 255, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.2)',

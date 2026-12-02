@@ -1,1 +1,0 @@
-var e=`/assets/website-redesign-hero-Cc26kLS0.webp`;export{e as t};

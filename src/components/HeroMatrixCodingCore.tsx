@@ -257,7 +257,7 @@ export const HeroMatrixCodingCore: React.FC<HeroMatrixCodingCoreProps> = ({
 
         {/* Main Obsidian Matrix Coding Terminal Card */}
         <div
-          className="relative rounded-2xl border border-[#00FF9C]/45 bg-[#040B14]/94 backdrop-blur-xl overflow-hidden transition-colors duration-300"
+          className="relative rounded-2xl border border-[#00FF9C]/45 bg-[#040B14]/97 overflow-hidden transition-colors duration-300"
           style={{
             boxShadow:
               '0 28px 64px -14px rgba(0, 0, 0, 0.92), 0 0 40px -10px rgba(0, 255, 156, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.16)',

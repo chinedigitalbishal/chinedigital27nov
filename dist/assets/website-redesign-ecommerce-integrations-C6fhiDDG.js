@@ -1,1 +1,0 @@
-var e=`/assets/website-redesign-ecommerce-integrations-DxW2Ccaz.webp`;export{e as t};

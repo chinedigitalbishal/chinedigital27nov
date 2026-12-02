@@ -1,1 +1,0 @@
-var e=`/assets/website-development-tech-backdrop-2cGqzdFk.webp`;export{e as t};

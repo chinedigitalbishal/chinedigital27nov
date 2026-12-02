@@ -1,1 +1,0 @@
-var e=`/assets/services-software-craft-BopsKFZz.webp`;export{e as t};

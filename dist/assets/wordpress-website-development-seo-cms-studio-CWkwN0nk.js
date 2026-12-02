@@ -1,1 +1,0 @@
-var e=`/assets/wordpress-website-development-seo-cms-studio-C1ii4zs2.webp`;export{e as t};

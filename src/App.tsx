@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
 import { FuturisticBackground } from './components/FuturisticBackground';
-import { GoogleReviewsSection } from './components/GoogleReviewsSection';
+import { HomePage } from './pages/HomePage';
 import { PageRoute, PortfolioProject } from './types';
 import type { VerifiedPaymentReceipt } from './services/paypalClient';
 import {
@@ -13,7 +13,8 @@ import {
 } from './data/servicesCatalog';
 
 const loadPageBanner = () => import('./components/PageBanner').then((m) => ({ default: m.PageBanner }));
-const loadHomePage = () => import('./pages/HomePage').then((m) => ({ default: m.HomePage }));
+const loadGoogleReviewsSection = () =>
+  import('./components/GoogleReviewsSection').then((m) => ({ default: m.GoogleReviewsSection }));
 const loadHome2Page = () => import('./pages/Home2Page').then((m) => ({ default: m.Home2Page }));
 const loadHome3Page = () => import('./pages/Home3Page').then((m) => ({ default: m.Home3Page }));
 const loadAboutPage = () => import('./pages/AboutPage').then((m) => ({ default: m.AboutPage }));
@@ -30,11 +31,11 @@ const loadPaymentSuccessPage = () => import('./pages/PaymentSuccessPage').then((
 const loadPaymentFailedPage = () => import('./pages/PaymentFailedPage').then((m) => ({ default: m.PaymentFailedPage }));
 
 const PageBanner = React.lazy(loadPageBanner);
+const GoogleReviewsSection = React.lazy(loadGoogleReviewsSection);
 const ProjectEstimatorModal = React.lazy(() => import('./components/ProjectEstimatorModal').then((m) => ({ default: m.ProjectEstimatorModal })));
 const ProjectDetailModal = React.lazy(() => import('./components/ProjectDetailModal').then((m) => ({ default: m.ProjectDetailModal })));
 const LegalAndSitemapModals = React.lazy(() => import('./components/LegalAndSitemapModals').then((m) => ({ default: m.LegalAndSitemapModals })));
 
-const HomePage = React.lazy(loadHomePage);
 const Home2Page = React.lazy(loadHome2Page);
 const Home3Page = React.lazy(loadHome3Page);
 const AboutPage = React.lazy(loadAboutPage);
@@ -379,18 +380,14 @@ function getInitialRoute(): PageRoute {
   return 'home';
 }
 
-// Kick off chunk preload in parallel before first React render to eliminate lazy waterfalls
+// Kick off chunk preload in parallel before first React render for secondary routes
 if (typeof window !== 'undefined') {
   const initial = getInitialRoute();
-  if (initial === 'home') {
-    void loadHomePage();
-  } else if (initial === 'home2') {
-    void loadHomePage();
+  if (initial === 'home2') {
     void loadHome2Page();
   } else if (initial === 'home3') {
-    void loadHomePage();
     void loadHome3Page();
-  } else {
+  } else if (initial !== 'home') {
     if (
       initial !== 'case-studies' &&
       initial !== 'reviews' &&
@@ -1067,199 +1064,199 @@ export default function App() {
   return (
     <div
       id="page"
-      className={`min-h-screen flex flex-col selection:bg-[#1677FF] selection:text-white relative transition-colors duration-300 w-full max-w-full ${
-        isDarkMode ? 'bg-[#070B14] text-white' : 'bg-[#F8FAFC] text-[#0F172A]'
-      }`}
+      className={`min-h-screen flex flex-col selection:bg-[#1677FF] selection:text-white relative transition-colors duration-300 w-full max-w-full ${isDarkMode ? 'bg-[#070B14] text-white' : 'bg-[#F8FAFC] text-[#0F172A]'
+        }`}
     >
       <div id="inner-body" className="min-h-screen flex flex-col w-full max-w-full relative">
-      {/* Dynamic Animated Futuristic Background */}
-      <FuturisticBackground isDarkMode={isDarkMode} />
+        {/* Dynamic Animated Futuristic Background */}
+        <FuturisticBackground isDarkMode={isDarkMode} />
 
-      {/* Top Sticky Header */}
-      <Header
-        currentRoute={currentRoute}
-        onNavigate={handleNavigate}
-        onOpenEstimator={() => setIsEstimatorOpen(true)}
-        isDarkMode={isDarkMode}
-      />
+        {/* Top Sticky Header */}
+        <Header
+          currentRoute={currentRoute}
+          onNavigate={handleNavigate}
+          onOpenEstimator={() => setIsEstimatorOpen(true)}
+          isDarkMode={isDarkMode}
+        />
 
-      {/* Main Page Content */}
-      <main id="content" className="flex-1 w-full max-w-full relative z-10">
-        {currentRoute !== 'home' &&
-          currentRoute !== 'home2' &&
-          currentRoute !== 'home3' &&
-          currentRoute !== 'case-studies' &&
-          currentRoute !== 'reviews' &&
-          currentRoute !== 'testimonials' &&
-          currentRoute !== 'service-industries' &&
-          currentRoute !== 'faqs' &&
-          currentRoute !== 'make-payment' &&
-          currentRoute !== 'payment-success' &&
-          currentRoute !== 'payment-failed' && (
-          <React.Suspense fallback={<div className="h-44 sm:h-52 border-b border-white/10 bg-[#070B14]" />}>
-            <PageBanner
-              currentRoute={currentRoute}
+        {/* Main Page Content */}
+        <main id="content" className="flex-1 w-full max-w-full relative z-10">
+          {currentRoute !== 'home' &&
+            currentRoute !== 'home2' &&
+            currentRoute !== 'home3' &&
+            currentRoute !== 'case-studies' &&
+            currentRoute !== 'reviews' &&
+            currentRoute !== 'testimonials' &&
+            currentRoute !== 'service-industries' &&
+            currentRoute !== 'faqs' &&
+            currentRoute !== 'make-payment' &&
+            currentRoute !== 'payment-success' &&
+            currentRoute !== 'payment-failed' && (
+              <React.Suspense fallback={<div className="h-44 sm:h-52 border-b border-white/10 bg-[#070B14]" />}>
+                <PageBanner
+                  currentRoute={currentRoute}
+                  onNavigate={handleNavigate}
+                  onOpenEstimator={() => setIsEstimatorOpen(true)}
+                  isDarkMode={isDarkMode}
+                />
+              </React.Suspense>
+            )}
+          {currentRoute === 'home' && (
+            <HomePage
               onNavigate={handleNavigate}
               onOpenEstimator={() => setIsEstimatorOpen(true)}
-              isDarkMode={isDarkMode}
+              onSelectProject={setSelectedProject}
             />
+          )}
+          <React.Suspense fallback={<div className="min-h-[50vh] flex flex-col items-center justify-center gap-3 py-20"><div className="w-8 h-8 rounded-full border-2 border-[#1677FF]/30 border-t-[#00D4FF] animate-spin" /></div>}>
+            {currentRoute === 'home2' && (
+              <Home2Page
+                onNavigate={handleNavigate}
+                onOpenEstimator={() => setIsEstimatorOpen(true)}
+                onSelectProject={setSelectedProject}
+              />
+            )}
+
+            {currentRoute === 'home3' && (
+              <Home3Page
+                onNavigate={handleNavigate}
+                onOpenEstimator={() => setIsEstimatorOpen(true)}
+                onSelectProject={setSelectedProject}
+              />
+            )}
+
+            {currentRoute === 'about' && (
+              <AboutPage
+                onNavigate={handleNavigate}
+                onOpenEstimator={() => setIsEstimatorOpen(true)}
+              />
+            )}
+
+            {currentRoute === 'services' && (
+              <ServicesPage
+                onNavigate={handleNavigate}
+                onOpenEstimator={() => setIsEstimatorOpen(true)}
+              />
+            )}
+
+            {currentRoute === 'php-website-development' && (
+              <PhpWebsiteDevelopmentPage
+                onNavigate={handleNavigate}
+                onOpenEstimator={() => setIsEstimatorOpen(true)}
+              />
+            )}
+
+            {isServiceDetailView && currentRoute !== 'php-website-development' && (
+              <ServiceDetailPage
+                slug={currentRoute}
+                onNavigate={handleNavigate}
+                onOpenEstimator={() => setIsEstimatorOpen(true)}
+              />
+            )}
+
+            {currentRoute === 'portfolio' && (
+              <PortfolioPage
+                onSelectProject={setSelectedProject}
+                onNavigate={handleNavigate}
+                onOpenEstimator={() => setIsEstimatorOpen(true)}
+              />
+            )}
+
+            {currentRoute === 'case-studies' && (
+              <CaseStudiesPage
+                onNavigate={handleNavigate}
+                onOpenEstimator={() => setIsEstimatorOpen(true)}
+              />
+            )}
+
+            {(currentRoute === 'reviews' || currentRoute === 'testimonials') && (
+              <ReviewsTestimonialsPage
+                initialFocus={currentRoute === 'testimonials' ? 'testimonials' : 'reviews'}
+                onNavigate={handleNavigate}
+                onOpenEstimator={() => setIsEstimatorOpen(true)}
+              />
+            )}
+
+            {currentRoute === 'faqs' && (
+              <FaqsPage
+                onNavigate={handleNavigate}
+                onOpenEstimator={() => setIsEstimatorOpen(true)}
+              />
+            )}
+
+            {currentRoute === 'contact' && (
+              <ContactPage initialService={contactInitialService} />
+            )}
+
+            {currentRoute === 'make-payment' && (
+              <MakePaymentPage
+                onNavigate={handleNavigate}
+                onPaymentSuccess={handlePaymentSuccess}
+                onPaymentFailed={handlePaymentFailed}
+              />
+            )}
+
+            {currentRoute === 'payment-success' && (
+              <PaymentSuccessPage
+                initialReceipt={verifiedReceipt}
+                onNavigate={handleNavigate}
+              />
+            )}
+
+            {currentRoute === 'payment-failed' && (
+              <PaymentFailedPage
+                failureInfo={paymentFailureInfo}
+                onNavigate={handleNavigate}
+              />
+            )}
           </React.Suspense>
-        )}
-        <React.Suspense fallback={<div className="min-h-[50vh] flex flex-col items-center justify-center gap-3 py-20"><div className="w-8 h-8 rounded-full border-2 border-[#1677FF]/30 border-t-[#00D4FF] animate-spin" /></div>}>
-        {currentRoute === 'home' && (
-          <HomePage
-            onNavigate={handleNavigate}
-            onOpenEstimator={() => setIsEstimatorOpen(true)}
-            onSelectProject={setSelectedProject}
-          />
-        )}
 
-        {currentRoute === 'home2' && (
-          <Home2Page
-            onNavigate={handleNavigate}
-            onOpenEstimator={() => setIsEstimatorOpen(true)}
-            onSelectProject={setSelectedProject}
-          />
-        )}
+          {currentRoute !== 'home' &&
+            currentRoute !== 'home2' &&
+            currentRoute !== 'home3' &&
+            currentRoute !== 'reviews' &&
+            currentRoute !== 'testimonials' && (
+              <React.Suspense fallback={null}>
+                <GoogleReviewsSection onNavigate={handleNavigate} />
+              </React.Suspense>
+            )}
+        </main>
 
-        {currentRoute === 'home3' && (
-          <Home3Page
-            onNavigate={handleNavigate}
-            onOpenEstimator={() => setIsEstimatorOpen(true)}
-            onSelectProject={setSelectedProject}
-          />
-        )}
+        {/* Executive Footer */}
+        <Footer
+          onNavigate={handleNavigate}
+          onOpenPrivacy={() => setLegalModalType('privacy')}
+          onOpenTerms={() => setLegalModalType('terms')}
+          onOpenSitemap={() => setLegalModalType('sitemap')}
+          onOpenEstimator={() => setIsEstimatorOpen(true)}
+          isDarkMode={isDarkMode}
+        />
 
-        {currentRoute === 'about' && (
-          <AboutPage
-            onNavigate={handleNavigate}
-            onOpenEstimator={() => setIsEstimatorOpen(true)}
-          />
-        )}
+        {/* Interactive Modals */}
+        <React.Suspense fallback={null}>
+          {isEstimatorOpen && (
+            <ProjectEstimatorModal
+              isOpen={isEstimatorOpen}
+              onClose={() => setIsEstimatorOpen(false)}
+            />
+          )}
 
-        {currentRoute === 'services' && (
-          <ServicesPage
-            onNavigate={handleNavigate}
-            onOpenEstimator={() => setIsEstimatorOpen(true)}
-          />
-        )}
+          {selectedProject && (
+            <ProjectDetailModal
+              project={selectedProject}
+              onClose={() => setSelectedProject(null)}
+              onContactForSimilar={handleContactForSimilar}
+            />
+          )}
 
-        {currentRoute === 'php-website-development' && (
-          <PhpWebsiteDevelopmentPage
-            onNavigate={handleNavigate}
-            onOpenEstimator={() => setIsEstimatorOpen(true)}
-          />
-        )}
-
-        {isServiceDetailView && currentRoute !== 'php-website-development' && (
-          <ServiceDetailPage
-            slug={currentRoute}
-            onNavigate={handleNavigate}
-            onOpenEstimator={() => setIsEstimatorOpen(true)}
-          />
-        )}
-
-        {currentRoute === 'portfolio' && (
-          <PortfolioPage
-            onSelectProject={setSelectedProject}
-            onNavigate={handleNavigate}
-            onOpenEstimator={() => setIsEstimatorOpen(true)}
-          />
-        )}
-
-        {currentRoute === 'case-studies' && (
-          <CaseStudiesPage
-            onNavigate={handleNavigate}
-            onOpenEstimator={() => setIsEstimatorOpen(true)}
-          />
-        )}
-
-        {(currentRoute === 'reviews' || currentRoute === 'testimonials') && (
-          <ReviewsTestimonialsPage
-            initialFocus={currentRoute === 'testimonials' ? 'testimonials' : 'reviews'}
-            onNavigate={handleNavigate}
-            onOpenEstimator={() => setIsEstimatorOpen(true)}
-          />
-        )}
-
-        {currentRoute === 'faqs' && (
-          <FaqsPage
-            onNavigate={handleNavigate}
-            onOpenEstimator={() => setIsEstimatorOpen(true)}
-          />
-        )}
-
-        {currentRoute === 'contact' && (
-          <ContactPage initialService={contactInitialService} />
-        )}
-
-        {currentRoute === 'make-payment' && (
-          <MakePaymentPage
-            onNavigate={handleNavigate}
-            onPaymentSuccess={handlePaymentSuccess}
-            onPaymentFailed={handlePaymentFailed}
-          />
-        )}
-
-        {currentRoute === 'payment-success' && (
-          <PaymentSuccessPage
-            initialReceipt={verifiedReceipt}
-            onNavigate={handleNavigate}
-          />
-        )}
-
-        {currentRoute === 'payment-failed' && (
-          <PaymentFailedPage
-            failureInfo={paymentFailureInfo}
-            onNavigate={handleNavigate}
-          />
-        )}
+          {legalModalType && (
+            <LegalAndSitemapModals
+              type={legalModalType}
+              onClose={() => setLegalModalType(null)}
+              onNavigate={handleNavigate}
+            />
+          )}
         </React.Suspense>
-
-        {currentRoute !== 'home' &&
-          currentRoute !== 'home2' &&
-          currentRoute !== 'home3' &&
-          currentRoute !== 'reviews' &&
-          currentRoute !== 'testimonials' && (
-          <GoogleReviewsSection onNavigate={handleNavigate} />
-        )}
-      </main>
-
-      {/* Executive Footer */}
-      <Footer
-        onNavigate={handleNavigate}
-        onOpenPrivacy={() => setLegalModalType('privacy')}
-        onOpenTerms={() => setLegalModalType('terms')}
-        onOpenSitemap={() => setLegalModalType('sitemap')}
-        onOpenEstimator={() => setIsEstimatorOpen(true)}
-        isDarkMode={isDarkMode}
-      />
-
-      {/* Interactive Modals */}
-      <React.Suspense fallback={null}>
-        {isEstimatorOpen && (
-          <ProjectEstimatorModal
-            isOpen={isEstimatorOpen}
-            onClose={() => setIsEstimatorOpen(false)}
-          />
-        )}
-
-        {selectedProject && (
-          <ProjectDetailModal
-            project={selectedProject}
-            onClose={() => setSelectedProject(null)}
-            onContactForSimilar={handleContactForSimilar}
-          />
-        )}
-
-        {legalModalType && (
-          <LegalAndSitemapModals
-            type={legalModalType}
-            onClose={() => setLegalModalType(null)}
-            onNavigate={handleNavigate}
-          />
-        )}
-      </React.Suspense>
       </div>
     </div>
   );

@@ -159,15 +159,21 @@ export const Header: React.FC<HeaderProps> = ({
     clearCloseTimer();
     setMobileMenuOpen(false);
     setOpenDropdownKey(null);
+    const scrollWhenReady = (attemptsLeft = 20) => {
+      const el = document.getElementById(sectionId);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return;
+      }
+      if (attemptsLeft > 0) {
+        window.setTimeout(() => scrollWhenReady(attemptsLeft - 1), 60);
+      }
+    };
     if (currentRoute !== 'home') {
       onNavigate('home');
-      window.setTimeout(() => {
-        const el = document.getElementById(sectionId);
-        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }, 120);
+      window.setTimeout(() => scrollWhenReady(20), 80);
     } else {
-      const el = document.getElementById(sectionId);
-      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      scrollWhenReady(20);
     }
   };
 
@@ -236,8 +242,8 @@ export const Header: React.FC<HeaderProps> = ({
 
   const headerBgClass =
     isScrolled || openDropdownKey !== null || mobileMenuOpen
-      ? 'bg-[#070B14]/95 backdrop-blur-md border-b border-[#1677FF]/20 shadow-[0_10px_28px_-14px_rgba(0,0,0,0.8)] py-2.5'
-      : 'bg-[#070B14]/85 backdrop-blur-sm border-b border-white/5 py-3.5';
+      ? 'bg-[#070B14]/98 border-b border-[#1677FF]/20 shadow-[0_10px_28px_-14px_rgba(0,0,0,0.8)] py-2.5'
+      : 'bg-[#070B14]/95 border-b border-white/5 py-3.5';
 
   return (
     <>

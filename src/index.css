@@ -937,8 +937,8 @@ body.light-theme main .sb-photo-band .bg-\[\#0D1424\] {
 
 @keyframes chineHeroReveal {
   0% {
-    opacity: 0;
-    transform: translate3d(0, 12px, 0);
+    opacity: 1;
+    transform: translate3d(0, 6px, 0);
   }
   100% {
     opacity: 1;
@@ -976,7 +976,7 @@ body.light-theme main .sb-photo-band .bg-\[\#0D1424\] {
 }
 
 .chine-hero-reveal {
-  animation: chineHeroReveal 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: chineHeroReveal 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 @keyframes chineParticleDrift {
@@ -1011,6 +1011,11 @@ body.light-theme main .sb-photo-band .bg-\[\#0D1424\] {
 
 .chine-cursor-blink {
   animation: chineCursorBlink 0.9s steps(2, start) infinite;
+}
+
+.chine-defer-section {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 720px;
 }
 
 .chine-hero-title-gradient {

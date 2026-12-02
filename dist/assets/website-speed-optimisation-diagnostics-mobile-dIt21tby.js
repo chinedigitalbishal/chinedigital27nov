@@ -1,1 +1,0 @@
-var e=`/assets/website-speed-optimisation-diagnostics-mobile-BY93L0Rk.webp`;export{e as t};

@@ -126,11 +126,10 @@ export const Footer: React.FC<FooterProps> = ({
 
   return (
     <footer
-      className={`relative z-10 overflow-hidden border-t transition-colors duration-300 ${
-        isDarkMode
+      className={`chine-defer-section relative z-10 overflow-hidden border-t transition-colors duration-300 ${isDarkMode
           ? 'bg-[#040711] border-white/10 text-[#AAB5C8]'
           : 'bg-[#F8FAFC] border-slate-200/90 text-slate-600'
-      }`}
+        }`}
     >
       {/* Top Precision Accent Hairline & Central Cyan Luminescence */}
       <div
@@ -157,9 +156,8 @@ export const Footer: React.FC<FooterProps> = ({
             MAIN STRUCTURED TECHNICAL 4-COLUMN FOOTER GRID
            ========================================================================= */}
         <div
-          className={`grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-8 pb-14 border-b ${
-            isDarkMode ? 'border-white/10' : 'border-slate-200/90'
-          }`}
+          className={`grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-8 pb-14 border-b ${isDarkMode ? 'border-white/10' : 'border-slate-200/90'
+            }`}
         >
           {/* Column 1: Brand & Technical Operations (3 cols) */}
           <div className="md:col-span-2 lg:col-span-3 space-y-5 lg:pr-3">
@@ -171,9 +169,8 @@ export const Footer: React.FC<FooterProps> = ({
             </div>
 
             <p
-              className={`text-xs leading-relaxed max-w-sm ${
-                isDarkMode ? 'text-[#AAB5C8]' : 'text-slate-600'
-              }`}
+              className={`text-xs leading-relaxed max-w-sm ${isDarkMode ? 'text-[#AAB5C8]' : 'text-slate-600'
+                }`}
             >
               Gold Coast digital technology partner delivering bespoke web architecture,
               specialized industry solutions, AI automation pipelines, and scalable enterprise
@@ -184,11 +181,10 @@ export const Footer: React.FC<FooterProps> = ({
             <div className="space-y-2.5 text-xs">
               <a
                 href={`tel:${BRAND_INFO.phone.replace(/\s+/g, '')}`}
-                className={`flex items-center gap-2.5 transition-colors tabular-nums ${
-                  isDarkMode
+                className={`flex items-center gap-2.5 transition-colors tabular-nums ${isDarkMode
                     ? 'text-white hover:text-[#00D4FF]'
                     : 'text-slate-900 hover:text-[#1677FF]'
-                }`}
+                  }`}
               >
                 <div className="w-7 h-7 rounded-lg bg-[#0D162C] border border-[#1677FF]/30 flex items-center justify-center shrink-0">
                   <Phone className="w-3.5 h-3.5 text-[#00D4FF]" />
@@ -198,11 +194,10 @@ export const Footer: React.FC<FooterProps> = ({
 
               <a
                 href={`mailto:${BRAND_INFO.email}`}
-                className={`flex items-center gap-2.5 transition-colors break-all ${
-                  isDarkMode
+                className={`flex items-center gap-2.5 transition-colors break-all ${isDarkMode
                     ? 'text-[#AAB5C8] hover:text-[#00D4FF]'
                     : 'text-slate-700 hover:text-[#1677FF]'
-                }`}
+                  }`}
               >
                 <div className="w-7 h-7 rounded-lg bg-[#0D162C] border border-[#1677FF]/30 flex items-center justify-center shrink-0">
                   <Mail className="w-3.5 h-3.5 text-[#00D4FF]" />

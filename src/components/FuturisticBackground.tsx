@@ -122,7 +122,7 @@ export const FuturisticBackground: React.FC<FuturisticBackgroundProps> = ({
 
     const startTimer = window.setTimeout(() => {
       if (!document.hidden) animId = requestAnimationFrame(draw);
-    }, 500);
+    }, 1400);
 
     return () => {
       window.clearTimeout(startTimer);

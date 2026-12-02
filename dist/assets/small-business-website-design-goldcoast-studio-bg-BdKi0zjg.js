@@ -1,1 +1,0 @@
-var e=`/assets/small-business-website-design-goldcoast-studio-bg-DnSE0gvr.webp`;export{e as t};
