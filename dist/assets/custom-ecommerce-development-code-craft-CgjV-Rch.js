@@ -1,0 +1,1 @@
+var e=`/assets/custom-ecommerce-development-code-craft-C0ZJ1wUL.webp`;export{e as t};

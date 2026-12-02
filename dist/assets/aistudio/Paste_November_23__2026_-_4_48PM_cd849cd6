@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1e28">
+  <title>Web Design &amp; Digital Marketing Case Studies | Chine Digital</title>
+  <meta name="description" content="Explore Chine Digital's web design and digital marketing projects across the Gold Coast, Brisbane, Perth and Geelong. See our work for Australian businesses.">
+  <!-- Set this URL live only once this page is published at /case-studies/ -->
+  <link rel="canonical" href="https://chinedigital.com.au/case-studies/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Web Design & Digital Marketing Case Studies | Chine Digital">
+  <meta property="og:description" content="Six selected client projects across the Gold Coast and Australia. Explore websites, digital marketing and AI-assisted marketing work.">
+  <meta property="og:url" content="https://chinedigital.com.au/case-studies/">
+  <!-- Developer: add an owned 1200x630 OG image after approval. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "Web Design and Digital Marketing Case Studies",
+    "description": "Selected website and marketing projects by Chine Digital for Australian businesses.",
+    "url": "https://chinedigital.com.au/case-studies/",
+    "inLanguage": "en-AU",
+    "isPartOf": {"@type":"WebSite", "name":"Chine Digital", "url":"https://chinedigital.com.au/"},
+    "publisher": {"@type":"Organization", "name":"Chine Digital", "url":"https://chinedigital.com.au/"}
+  }
+  </script>
+  <style>
+    /*
+    CHINE DIGITAL / CASE STUDIES / STANDALONE DEMO
+    All CSS is namespaced under .cdcs for safe integration.
+    Developer: replace the illustrated project covers with approved website screenshots.
+    */
+    .cdcs { --ink:#10252e; --ink-soft:#52656e; --night:#091c26; --night2:#102e39; --teal:#00cfa5; --mint:#bdfde9; --surface:#fff; --page:#f7faf9; --stroke:#dde7e6; --radius:24px; --shadow:0 22px 64px rgba(10,37,41,.075); color:var(--ink); background:var(--page); font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; font-size:16px; line-height:1.6; -webkit-font-smoothing:antialiased; }
+    .cdcs, .cdcs * { box-sizing:border-box; }
+    .cdcs a { color:inherit; }
+    .cdcs button, .cdcs a { -webkit-tap-highlight-color:transparent; }
+    .cdcs a:focus-visible, .cdcs summary:focus-visible { outline:3px solid #11d8bb; outline-offset:5px; }
+    .cdcs h1,.cdcs h2,.cdcs h3,.cdcs p,.cdcs ul { margin-top:0; }
+    .cdcs h1,.cdcs h2,.cdcs h3 { line-height:1.15; letter-spacing:-.045em; }
+    .cdcs p { line-height:1.7; }
+    .cdcs .wrap { width:min(1160px, calc(100% - 44px)); margin-inline:auto; }
+    .cdcs .eyebrow { display:inline-flex; align-items:center; gap:9px; font-size:.75rem; font-weight:800; letter-spacing:.13em; text-transform:uppercase; }
+    .cdcs .dot { display:inline-block; width:8px; height:8px; flex:none; border-radius:50%; background:var(--teal); }
+    .cdcs .section { padding:88px 0; }
+    .cdcs .section-top { display:flex; justify-content:space-between; align-items:end; gap:24px; margin-bottom:34px; }
+    .cdcs .section-top > div { max-width:750px; }
+    .cdcs .section-top h2 { margin:13px 0 13px; font-size:clamp(2.05rem,4vw,3.45rem); }
+    .cdcs .section-top p { margin:0; color:var(--ink-soft); max-width:650px; }
+    .cdcs .btn { min-height:48px; display:inline-flex; align-items:center; justify-content:center; gap:12px; padding:12px 20px; text-decoration:none; font-weight:800; font-size:.93rem; border-radius:12px; border:1px solid transparent; transition:transform .2s ease,background-color .2s ease,border-color .2s ease; }
+    .cdcs .btn:hover { transform:translateY(-2px); }
+    .cdcs .btn-primary { color:#082b27; background:#46e6bc; }
+    .cdcs .btn-primary:hover { background:#8dfbdc; }
+    .cdcs .btn-outline { color:#fff; border-color:rgba(255,255,255,.3); }
+    .cdcs .btn-outline:hover { background:rgba(255,255,255,.09); }
+    .cdcs .btn-dark { background:var(--night); color:#fff; }
+    .cdcs .btn-dark:hover { background:#173744; }
+    .cdcs .text-link { display:inline-flex; align-items:center; gap:8px; text-decoration:none; font-weight:800; font-size:.91rem; color:#075f55; }
+    .cdcs .text-link:hover { text-decoration:underline; text-underline-offset:4px; }
+    .cdcs .site-header { background:var(--night); color:#fff; border-bottom:1px solid rgba(255,255,255,.10); }
+    .cdcs .header-inner { display:flex; align-items:center; justify-content:space-between; gap:24px; min-height:85px; }
+    .cdcs .brand { display:inline-flex; gap:11px; align-items:center; text-decoration:none; white-space:nowrap; }
+    .cdcs .brand-mark { width:39px; height:39px; display:grid; place-items:center; border-radius:11px; color:#092523; font-size:1.34rem; font-weight:950; letter-spacing:-.09em; background:linear-gradient(140deg,#a3ffe1,#14ccae); }
+    .cdcs .brand-text { font-weight:900; font-size:1.17rem; letter-spacing:-.055em; }
+    .cdcs .brand-text span { color:#71f2d2; }
+    .cdcs .head-links { display:flex; align-items:center; gap:29px; }
+    .cdcs .head-links a:not(.btn) { text-decoration:none; font-size:.89rem; font-weight:700; color:#d9e6e5; }
+    .cdcs .head-links a:not(.btn):hover { color:#7cf5d6; }
+    .cdcs .head-links .btn { min-height:41px; padding:9px 16px; font-size:.84rem; }
+    .cdcs .hero { position:relative; overflow:hidden; color:#fff; padding:90px 0 85px; background:radial-gradient(circle at 81% 26%,rgba(30,185,155,.18),transparent 33%),linear-gradient(135deg,#091c26 2%,#102f3a 94%); }
+    .cdcs .hero:before { content:""; position:absolute; inset:0; opacity:.15; background-image:linear-gradient(rgba(255,255,255,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.12) 1px,transparent 1px); background-size:70px 70px; mask-image:linear-gradient(90deg,transparent 25%,#000 100%); pointer-events:none; }
+    .cdcs .hero-grid { position:relative; display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr); align-items:center; gap:42px; }
+    .cdcs .hero .eyebrow { color:#88f5d7; }
+    .cdcs .hero h1 { font-size:clamp(2.85rem,5.7vw,5.25rem); max-width:790px; margin:23px 0 19px; }
+    .cdcs .hero h1 span { color:#76f3cf; }
+    .cdcs .hero-copy { color:#cbdddc; font-size:1.06rem; max-width:610px; margin-bottom:27px; }
+    .cdcs .hero-actions { display:flex; flex-wrap:wrap; gap:12px; }
+    .cdcs .hero-note { display:flex; align-items:center; gap:9px; margin-top:25px; color:#c4d9d7; font-size:.87rem; }
+    .cdcs .hero-art { min-height:413px; border:1px solid rgba(255,255,255,.17); border-radius:27px; position:relative; padding:26px; overflow:hidden; background:linear-gradient(145deg,rgba(255,255,255,.07),rgba(255,255,255,.025)); box-shadow:0 24px 75px rgba(2,15,20,.22); }
+    .cdcs .hero-art:before,.cdcs .hero-art:after { content:""; position:absolute; border:1px solid rgba(116,253,212,.27); border-radius:50%; width:370px; height:370px; right:-110px; top:-165px; }
+    .cdcs .hero-art:after { width:265px; height:265px; right:-65px; top:-108px; }
+    .cdcs .hero-art-top { position:relative; z-index:1; display:flex; justify-content:space-between; gap:10px; font-weight:700; color:#c2dad8; font-size:.75rem; letter-spacing:.11em; text-transform:uppercase; }
+    .cdcs .hero-art-title { position:relative; z-index:1; margin-top:100px; max-width:330px; font-weight:850; font-size:clamp(2rem,3.1vw,2.75rem); line-height:1.12; letter-spacing:-.06em; }
+    .cdcs .hero-art-title em { font-style:normal; color:#7bf4d5; }
+    .cdcs .hero-projects { position:relative; display:grid; grid-template-columns:repeat(2,1fr); gap:11px; margin-top:25px; }
+    .cdcs .hero-chip { display:flex; flex-direction:column; justify-content:center; min-height:82px; padding:15px; background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.13); border-radius:14px; }
+    .cdcs .hero-chip strong { font-size:.91rem; }
+    .cdcs .hero-chip small { font-size:.75rem; color:#bfd8d4; margin-top:3px; }
+    .cdcs .insight-band { background:#e9f8f3; border-bottom:1px solid #d5eee4; }
+    .cdcs .insight-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); padding:22px 0; gap:20px; }
+    .cdcs .insight-item { display:flex; align-items:center; gap:11px; font-size:.9rem; font-weight:750; }
+    .cdcs .insight-item .bullet { display:grid; place-items:center; width:35px; height:35px; flex:none; border-radius:11px; background:#c7efe2; color:#065e50; font-size:1.02rem; }
+    .cdcs .featured { background:var(--page); }
+    .cdcs .feature-panel { overflow:hidden; display:grid; grid-template-columns:1fr 1.04fr; background:#fff; border:1px solid var(--stroke); border-radius:28px; box-shadow:var(--shadow); }
+    .cdcs .feature-copy { padding:clamp(24px,5vw,57px); display:flex; flex-direction:column; justify-content:center; }
+    .cdcs .feature-copy .eyebrow { color:#007964; }
+    .cdcs .feature-copy h3 { font-size:clamp(2.2rem,4vw,3.5rem); margin:17px 0 14px; }
+    .cdcs .feature-lead { font-size:1.03rem; color:#425b62; margin-bottom:13px; }
+    .cdcs .feature-meta { display:flex; flex-wrap:wrap; gap:8px; margin:15px 0 19px; }
+    .cdcs .pill { display:inline-flex; align-items:center; padding:6px 11px; border-radius:99px; font-size:.72rem; line-height:1.35; font-weight:800; color:#24655b; background:#def7ee; }
+    .cdcs .feature-points { margin:0 0 24px; padding:0; list-style:none; display:grid; gap:9px; color:#395059; font-size:.94rem; }
+    .cdcs .feature-points li { padding-left:23px; position:relative; }
+    .cdcs .feature-points li:before { content:"✓"; position:absolute; left:0; top:0; color:#009977; font-weight:900; }
+    .cdcs .feature-actions { display:flex; flex-wrap:wrap; align-items:center; gap:19px; }
+    .cdcs .feature-visual { min-height:490px; overflow:hidden; position:relative; display:flex; align-items:end; padding:45px; background:radial-gradient(circle at 65% 28%,rgba(160,255,218,.55),transparent 24%),linear-gradient(138deg,#136b76,#0d2839 77%); color:#fff; }
+    .cdcs .feature-visual:before { content:""; position:absolute; width:455px; height:455px; left:29%; top:-23%; border:1px solid rgba(255,255,255,.27); border-radius:50%; box-shadow:0 0 0 53px rgba(255,255,255,.045),0 0 0 117px rgba(255,255,255,.035); }
+    .cdcs .feature-visual:after { content:""; position:absolute; width:180px; height:180px; right:14%; top:18%; border:1px solid rgba(255,255,255,.38); border-radius:30px; transform:rotate(14deg); background:rgba(255,255,255,.07); }
+    .cdcs .feature-art-content { position:relative; z-index:1; width:100%; }
+    .cdcs .feature-art-content .art-index { display:inline-block; margin-bottom:19px; border:1px solid rgba(255,255,255,.35); border-radius:99px; padding:5px 11px; font-size:.7rem; letter-spacing:.1em; font-weight:800; }
+    .cdcs .feature-art-content strong { display:block; max-width:340px; font-size:clamp(2.4rem,4.5vw,4.35rem); line-height:1.02; letter-spacing:-.065em; }
+    .cdcs .feature-art-content span { display:block; margin-top:18px; color:#d6f4ea; font-weight:700; }
+    .cdcs .feature-art-content .art-caption { font-weight:500; font-size:.75rem; opacity:.81; margin:15px 0 0; }
+    .cdcs .cases { background:#eff5f3; }
+    .cdcs .cards { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px; }
+    .cdcs .case-card { overflow:hidden; background:#fff; border:1px solid #dfe9e7; border-radius:23px; box-shadow:0 12px 33px rgba(16,37,46,.035); display:flex; flex-direction:column; }
+    .cdcs .case-cover { display:flex; flex-direction:column; justify-content:space-between; position:relative; overflow:hidden; min-height:235px; padding:23px 25px; color:#fff; isolation:isolate; }
+    .cdcs .case-cover:after { content:""; position:absolute; width:300px; height:300px; border:1px solid rgba(255,255,255,.33); border-radius:36px; transform:rotate(-27deg); right:-56px; bottom:-155px; box-shadow:0 0 0 50px rgba(255,255,255,.075),0 0 0 110px rgba(255,255,255,.035); z-index:-1; }
+    .cdcs .case-cover .art-label { font-size:.72rem; letter-spacing:.14em; font-weight:800; text-transform:uppercase; opacity:.88; }
+    .cdcs .case-cover .art-heading { font-size:clamp(2rem,3vw,2.8rem); font-weight:850; line-height:1.09; letter-spacing:-.06em; max-width:330px; }
+    .cdcs .case-cover .art-service { font-size:.78rem; font-weight:750; letter-spacing:.06em; color:rgba(255,255,255,.85); }
+    .cdcs .art-pool { background:linear-gradient(128deg,#055c7a,#119fb1); }
+    .cdcs .art-paint { background:linear-gradient(128deg,#7b3d47,#d28f67); }
+    .cdcs .art-mechanic { background:linear-gradient(128deg,#26364b,#60778b); }
+    .cdcs .art-fence { background:linear-gradient(128deg,#44644e,#a7a06c); }
+    .cdcs .art-electric { background:linear-gradient(128deg,#3f3b7b,#7e7ed0); }
+    .cdcs .case-content { padding:25px 27px 27px; display:flex; flex-direction:column; flex:1; }
+    .cdcs .case-kicker { color:#006e5d; font-size:.75rem; font-weight:800; letter-spacing:.12em; text-transform:uppercase; }
+    .cdcs .case-content h3 { font-size:1.72rem; margin:8px 0 11px; }
+    .cdcs .case-content > p { color:#4f636c; margin-bottom:17px; }
+    .cdcs .case-tags { display:flex; flex-wrap:wrap; gap:7px; margin-bottom:19px; }
+    .cdcs .case-tags span { background:#f0f5f4; color:#466168; padding:6px 9px; border-radius:7px; font-size:.72rem; font-weight:750; }
+    .cdcs .case-details { border-top:1px solid #e5eeee; padding-top:14px; margin-top:auto; }
+    .cdcs .case-details summary { cursor:pointer; list-style:none; display:flex; align-items:center; justify-content:space-between; font-weight:800; color:#154e51; padding:2px 0 5px; font-size:.88rem; }
+    .cdcs .case-details summary::-webkit-details-marker { display:none; }
+    .cdcs .case-details summary:after { content:"+"; font-size:1.2rem; font-weight:500; line-height:1; }
+    .cdcs .case-details[open] summary:after { content:"−"; }
+    .cdcs .case-details p { margin:9px 0 13px; color:#4f636c; font-size:.89rem; }
+    .cdcs .case-end { padding-top:15px; display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:19px; border-top:1px solid #e5eeee; }
+    .cdcs .case-end .text-link { font-size:.87rem; }
+    .cdcs .case-end .location { font-size:.8rem; color:#60727a; font-weight:700; text-align:right; }
+    .cdcs .case-end .pending { display:inline-flex; font-weight:800; color:#7b5466; font-size:.83rem; }
+    .cdcs .note-box { display:flex; align-items:flex-start; gap:15px; padding:21px 24px; background:#fff; border:1px solid #dcebe6; border-radius:16px; margin-top:27px; }
+    .cdcs .note-box .note-icon { display:grid; place-items:center; flex:none; width:35px; height:35px; background:#def7ee; border-radius:10px; font-weight:900; color:#00745b; }
+    .cdcs .note-box p { margin:0; font-size:.91rem; color:#4c6268; }
+    .cdcs .method { background:#fff; }
+    .cdcs .method-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:17px; }
+    .cdcs .method-card { padding:28px; border-radius:20px; background:#f5f9f7; border:1px solid #e5eeea; }
+    .cdcs .method-no { font-size:.76rem; font-weight:900; color:#00836d; letter-spacing:.1em; }
+    .cdcs .method-card h3 { font-size:1.43rem; margin:18px 0 8px; }
+    .cdcs .method-card p { color:#50656b; font-size:.92rem; margin:0; }
+    .cdcs .expertise { background:#edf6f3; }
+    .cdcs .expertise-layout { display:grid; grid-template-columns:.78fr 1.22fr; gap:55px; align-items:start; }
+    .cdcs .expertise h2 { font-size:clamp(2rem,3.7vw,3.25rem); margin:12px 0 18px; }
+    .cdcs .expertise .intro { color:#4c6268; }
+    .cdcs .expertise-list { display:grid; gap:13px; }
+    .cdcs .expertise-item { display:grid; grid-template-columns:43px 1fr; gap:17px; padding:21px; border-radius:16px; background:#fff; border:1px solid #e0eae5; }
+    .cdcs .expertise-item .num { display:grid; place-items:center; width:43px; height:43px; border-radius:11px; background:#d9f7eb; color:#036854; font-weight:850; font-size:.86rem; }
+    .cdcs .expertise-item h3 { font-size:1.11rem; margin:1px 0 5px; }
+    .cdcs .expertise-item p { color:#50646c; font-size:.89rem; margin:0; }
+    .cdcs .faq { background:#fff; }
+    .cdcs .faq-layout { display:grid; grid-template-columns:.77fr 1.23fr; gap:55px; align-items:start; }
+    .cdcs .faq-layout h2 { font-size:clamp(2rem,3.5vw,3rem); margin:15px 0; }
+    .cdcs .faq-layout .intro { color:#566a70; }
+    .cdcs .faq-items details { border-bottom:1px solid #deebe7; padding:20px 2px; }
+    .cdcs .faq-items details:first-child { border-top:1px solid #deebe7; }
+    .cdcs .faq-items summary { list-style:none; cursor:pointer; display:flex; justify-content:space-between; gap:18px; font-weight:800; line-height:1.45; }
+    .cdcs .faq-items summary::-webkit-details-marker { display:none; }
+    .cdcs .faq-items summary:after { content:"+"; font-size:1.3rem; color:#007e68; font-weight:500; }
+    .cdcs .faq-items details[open] summary:after { content:"−"; }
+    .cdcs .faq-items p { margin:11px 0 0; color:#52686e; font-size:.93rem; }
+    .cdcs .cta { color:#fff; padding:72px 0; background:radial-gradient(circle at 80% 20%,rgba(33,226,177,.18),transparent 40%),linear-gradient(115deg,#09212b,#0d3940); }
+    .cdcs .cta-layout { display:flex; align-items:center; justify-content:space-between; gap:28px; }
+    .cdcs .cta .eyebrow { color:#8bf6d7; }
+    .cdcs .cta h2 { font-size:clamp(2.2rem,4vw,3.6rem); margin:12px 0 12px; }
+    .cdcs .cta p { color:#cfdfdb; max-width:610px; margin:0; }
+    .cdcs .cta-actions { display:flex; align-items:center; justify-content:flex-end; flex-wrap:wrap; gap:12px; }
+    .cdcs .footer { background:#071a22; color:#d0e1df; padding:34px 0; }
+    .cdcs .footer-inner { display:flex; gap:18px; align-items:center; justify-content:space-between; }
+    .cdcs .footer-brand { color:#fff; font-weight:900; letter-spacing:-.035em; }
+    .cdcs .footer .foot-note { color:#a7c0be; font-size:.83rem; }
+    .cdcs .footer .foot-links { display:flex; flex-wrap:wrap; gap:16px; }
+    .cdcs .footer .foot-links a { font-size:.83rem; font-weight:700; text-decoration:none; }
+    .cdcs .footer .foot-links a:hover { color:#8cf0d1; }
+    @media (max-width:1000px) {
+      .cdcs .hero-grid { gap:24px; }
+      .cdcs .hero-art { min-height:380px; }
+      .cdcs .hero-art-title { margin-top:95px; }
+      .cdcs .feature-visual { padding:33px; }
+      .cdcs .expertise-layout,.cdcs .faq-layout { gap:30px; }
+    }
+    @media (max-width:760px) {
+      .cdcs .wrap { width:min(100% - 34px,1160px); }
+      .cdcs .head-links a:not(.btn) { display:none; }
+      .cdcs .header-inner { min-height:72px; }
+      .cdcs .hero { padding:65px 0 62px; }
+      .cdcs .hero-grid,.cdcs .feature-panel,.cdcs .expertise-layout,.cdcs .faq-layout { grid-template-columns:1fr; }
+      .cdcs .hero-art { min-height:320px; }
+      .cdcs .hero-art-title { margin-top:67px; }
+      .cdcs .section { padding:68px 0; }
+      .cdcs .section-top { display:block; }
+      .cdcs .feature-visual { min-height:355px; }
+      .cdcs .insight-grid,.cdcs .method-grid { grid-template-columns:1fr; gap:12px; }
+      .cdcs .insight-grid { padding:19px 0; }
+      .cdcs .cards { grid-template-columns:1fr; }
+      .cdcs .cta-layout { display:block; }
+      .cdcs .cta-actions { justify-content:flex-start; margin-top:25px; }
+      .cdcs .footer-inner { align-items:flex-start; flex-direction:column; }
+    }
+    @media (max-width:420px) {
+      .cdcs .brand-text { font-size:1rem; }
+      .cdcs .brand-mark { width:33px; height:33px; font-size:1.13rem; }
+      .cdcs .head-links .btn { padding:8px 11px; min-height:38px; }
+      .cdcs .hero h1 { font-size:2.65rem; }
+      .cdcs .hero-art { padding:21px; }
+      .cdcs .hero-art-title { font-size:1.95rem; }
+      .cdcs .hero-chip { padding:10px; }
+      .cdcs .hero-chip strong { font-size:.8rem; }
+      .cdcs .feature-copy { padding:27px 23px; }
+      .cdcs .feature-visual { padding:28px 23px; }
+      .cdcs .feature-art-content strong { font-size:2.5rem; }
+      .cdcs .case-content { padding:22px; }
+      .cdcs .case-cover { padding:19px 22px; }
+      .cdcs .section-top h2 { font-size:2.05rem; }
+    }
+    @media (prefers-reduced-motion:reduce) { .cdcs .btn { transition:none; } }
+  </style>
+</head>
+<body style="margin:0">
+<div class="cdcs" id="cd-case-studies">
+  <!-- Demo header/footer are optional. If inserted in an existing WordPress page, keep only <main> and the scoped CSS. -->
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="https://chinedigital.com.au/" aria-label="Chine Digital homepage">
+        <span class="brand-mark" aria-hidden="true">C</span><span class="brand-text">CHINE <span>DIGITAL</span></span>
+      </a>
+      <nav class="head-links" aria-label="Case studies page navigation">
+        <a href="#projects">Our Projects</a>
+        <a href="https://chinedigital.com.au/website-design/">Web Design</a>
+        <a href="https://chinedigital.com.au/seo/">SEO</a>
+        <a class="btn btn-primary" href="https://chinedigital.com.au/contact/">Let's Talk <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+  <main id="main-content">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow"><span class="dot" aria-hidden="true"></span> CHINE DIGITAL / SELECTED CLIENT WORK</div>
+          <h1 id="hero-title">Web Design &amp; Digital Marketing <span>Case Studies</span></h1>
+          <p class="hero-copy">Explore real client projects delivered by Chine Digital for businesses across the Gold Coast and Australia. From smart home technology to local trades and specialist services, our work brings website development, digital marketing and AI-informed marketing together.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#projects">Explore the Projects <span aria-hidden="true">↗</span></a>
+            <a class="btn btn-outline" href="https://chinedigital.com.au/contact/">Discuss Your Project</a>
+          </div>
+          <p class="hero-note"><span class="dot" aria-hidden="true"></span> Gold Coast-based agency · Working with businesses Australia-wide</p>
+        </div>
+        <div class="hero-art" aria-label="Illustrated overview of selected client sectors; not website screenshots">
+          <div class="hero-art-top"><span>Work that fits the business</span><span>2026 / SELECTED</span></div>
+          <div class="hero-art-title">Different industries.<br><em>One digital partner.</em></div>
+          <div class="hero-projects">
+            <div class="hero-chip"><strong>Smart Home</strong><small>Gold Coast</small></div>
+            <div class="hero-chip"><strong>Pool Construction</strong><small>Brisbane</small></div>
+            <div class="hero-chip"><strong>Painting &amp; Electrical</strong><small>Perth</small></div>
+            <div class="hero-chip"><strong>Fencing &amp; Automotive</strong><small>Geelong / Perth region</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="insight-band" aria-label="Case study overview">
+      <div class="wrap insight-grid">
+        <div class="insight-item"><span class="bullet" aria-hidden="true">01</span> Six selected business projects</div>
+        <div class="insight-item"><span class="bullet" aria-hidden="true">02</span> Gold Coast, Brisbane, Perth &amp; Geelong</div>
+        <div class="insight-item"><span class="bullet" aria-hidden="true">03</span> Websites, digital marketing &amp; AI-informed marketing</div>
+      </div>
+    </div>
+
+    <section class="section featured" aria-labelledby="featured-heading">
+      <div class="wrap">
+        <div class="section-top">
+          <div>
+            <div class="eyebrow"><span class="dot" aria-hidden="true"></span> GOLD COAST FEATURE</div>
+            <h2 id="featured-heading">A local project with a connected focus.</h2>
+            <p>Our Gold Coast case study highlights a service business working at the intersection of home technology, security and smart living.</p>
+          </div>
+        </div>
+        <article class="feature-panel">
+          <div class="feature-copy">
+            <span class="eyebrow"><span class="dot" aria-hidden="true"></span> SMART HOME TECHNOLOGY / GOLD COAST</span>
+            <h3>Gold Coast Smarthome Solutions</h3>
+            <p class="feature-lead">A digital presence for a local smart home provider offering connected security, lighting, home entertainment and automation services.</p>
+            <p>With a wide range of technical services, the website needs to help visitors find the right solution and make an enquiry. The live site presents distinct service categories and consultation pathways for homeowners and businesses.</p>
+            <div class="feature-meta" aria-label="Services provided">
+              <span class="pill">Website development</span><span class="pill">Digital marketing</span><span class="pill">AI-driven marketing</span>
+            </div>
+            <ul class="feature-points">
+              <li>Gold Coast-focused service presentation.</li>
+              <li>Content covering smart home systems, security and connected living.</li>
+              <li>Accessible service information and clear consultation links.</li>
+            </ul>
+            <div class="feature-actions">
+              <a class="btn btn-dark" href="https://goldcoastsmarthomesolutions.com.au/" target="_blank" rel="noopener noreferrer" aria-label="Visit Gold Coast Smarthome Solutions website, opens in new tab">Visit Client Website <span aria-hidden="true">↗</span></a>
+              <a class="text-link" href="https://chinedigital.com.au/contact/">Build a similar project <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+          <div class="feature-visual" role="img" aria-label="Original illustrated project cover for smart home technology, not a screenshot of the client's website">
+            <div class="feature-art-content">
+              <span class="art-index">SELECTED PROJECT / 01</span>
+              <strong>CONNECTED<br>EVERYDAY<br>LIVING.</strong>
+              <span>Home automation · Security · Smart systems</span>
+              <p class="art-caption">Illustrative cover · Replace with approved website screenshot in production</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="projects" class="section cases" aria-labelledby="projects-heading">
+      <div class="wrap">
+        <div class="section-top">
+          <div>
+            <div class="eyebrow"><span class="dot" aria-hidden="true"></span> MORE PROJECTS / AUSTRALIA-WIDE</div>
+            <h2 id="projects-heading">Work across industries and locations.</h2>
+            <p>Every business speaks to a different audience. These selected projects show the range of sectors supported by Chine Digital, from home services and construction to automotive and electrical services.</p>
+          </div>
+        </div>
+        <div class="cards">
+
+          <article class="case-card" aria-labelledby="cl-title">
+            <div class="case-cover art-pool" role="img" aria-label="Illustrative cover for CL Pools, Brisbane pool construction project">
+              <span class="art-label">PROJECT 02 / BRISBANE</span><span class="art-heading">OUTDOOR LIVING.<br>MADE PERSONAL.</span><span class="art-service">CL POOLS · POOL BUILDERS</span>
+            </div>
+            <div class="case-content">
+              <div class="case-kicker">Pool construction · Brisbane, QLD</div>
+              <h3 id="cl-title">CL Pools</h3>
+              <p>CL Pools specialises in custom concrete swimming pools, plunge pools and pool renovations. Its website introduces the different pool options, explains the building process and gives customers a straightforward path to request a quote.</p>
+              <div class="case-tags"><span>Website development</span><span>Digital marketing</span><span>AI-driven marketing</span></div>
+              <details class="case-details"><summary>Read project overview</summary><p>For a pool-building business, customers often want to compare designs, understand the construction journey and see whether the team works in their area. This project brings those topics together in a clear online presence. Chine Digital's stated engagement covers website development, digital marketing and AI-driven marketing. No performance figures have been supplied for publication.</p></details>
+              <div class="case-end"><a class="text-link" href="https://clpools.com.au/" target="_blank" rel="noopener noreferrer" aria-label="Visit CL Pools website, opens in new tab">Visit Website <span aria-hidden="true">↗</span></a><span class="location">Brisbane, Queensland</span></div>
+            </div>
+          </article>
+
+          <article class="case-card" aria-labelledby="pace-title">
+            <div class="case-cover art-paint" role="img" aria-label="Illustrative cover for Pace Painting, Perth painting services project">
+              <span class="art-label">PROJECT 03 / PERTH</span><span class="art-heading">A FRESH LOOK<br>AT LOCAL PAINTING.</span><span class="art-service">PACE PAINTING · PAINTING SERVICES</span>
+            </div>
+            <div class="case-content">
+              <div class="case-kicker">Painting services · Perth, WA</div>
+              <h3 id="pace-title">Pace Painting</h3>
+              <p>Pace Painting serves Perth customers looking for residential and commercial painting, including interior, exterior and new-house projects. The website presents its painting services and helps people explore relevant options before getting in touch.</p>
+              <div class="case-tags"><span>Website development</span><span>Digital marketing</span><span>AI-driven marketing</span></div>
+              <details class="case-details"><summary>Read project overview</summary><p>Painting customers need to find the correct service, understand the business's experience and know how to enquire. The live site outlines the team's service categories and Perth focus. Chine Digital has identified the work delivered as website development, digital marketing and AI-driven marketing; specific campaign results have not been provided.</p></details>
+              <div class="case-end"><a class="text-link" href="https://pacepainting.com.au/" target="_blank" rel="noopener noreferrer" aria-label="Visit Pace Painting website, opens in new tab">Visit Website <span aria-hidden="true">↗</span></a><span class="location">Perth, WA</span></div>
+            </div>
+          </article>
+
+          <article class="case-card" aria-labelledby="claassen-title">
+            <div class="case-cover art-mechanic" role="img" aria-label="Illustrative cover for Claassen Mechanical, Rockingham car servicing project">
+              <span class="art-label">PROJECT 04 / PERTH REGION</span><span class="art-heading">VEHICLE CARE.<br>CLEARLY EXPLAINED.</span><span class="art-service">CLAASSEN MECHANICAL · AUTOMOTIVE</span>
+            </div>
+            <div class="case-content">
+              <div class="case-kicker">Automotive repairs · Rockingham, WA</div>
+              <h3 id="claassen-title">Claassen Mechanical</h3>
+              <p>Claassen Mechanical provides car servicing and mechanical repairs in the Rockingham area. Its website organises information about services such as brakes, air conditioning, logbook servicing and diagnostics, with routes to contact the workshop.</p>
+              <div class="case-tags"><span>Website development</span><span>Digital marketing</span><span>AI-driven marketing</span></div>
+              <details class="case-details"><summary>Read project overview</summary><p>Automotive customers often arrive with an urgent or specific repair need. Clear service categories help visitors identify the right assistance and contact the business. Chine Digital's supplied project scope includes website development, digital marketing and AI-driven marketing; no independently verified traffic or lead figures are available for this profile.</p></details>
+              <div class="case-end"><a class="text-link" href="https://claassenmechanical.com.au/" target="_blank" rel="noopener noreferrer" aria-label="Visit Claassen Mechanical website, opens in new tab">Visit Website <span aria-hidden="true">↗</span></a><span class="location">Rockingham, WA</span></div>
+            </div>
+          </article>
+
+          <article class="case-card" aria-labelledby="dougs-title">
+            <div class="case-cover art-fence" role="img" aria-label="Illustrative cover for Doug's Fencing, Geelong fencing services project">
+              <span class="art-label">PROJECT 05 / GEELONG</span><span class="art-heading">LOCAL FENCING.<br>BUILT ON CLARITY.</span><span class="art-service">DOUG'S FENCING · FENCING SERVICES</span>
+            </div>
+            <div class="case-content">
+              <div class="case-kicker">Fencing &amp; retaining walls · Geelong, VIC</div>
+              <h3 id="dougs-title">Doug's Fencing</h3>
+              <p>Doug's Fencing supplies and installs fences across Geelong and surrounding areas. The website highlights services including timber and paling fencing, residential fences and retaining walls, alongside examples of completed fencing work.</p>
+              <div class="case-tags"><span>Website development</span><span>Digital marketing</span><span>AI-driven marketing</span></div>
+              <details class="case-details"><summary>Read project overview</summary><p>For a local fencing contractor, potential customers want to assess service options, the areas covered and how to obtain a quote. The website provides dedicated information for several fencing types and local service areas. Chine Digital's stated services were website development, digital marketing and AI-driven marketing; measurable outcomes are not yet available for publication.</p></details>
+              <div class="case-end"><a class="text-link" href="https://dougsfencing.com.au/" target="_blank" rel="noopener noreferrer" aria-label="Visit Doug's Fencing website, opens in new tab">Visit Website <span aria-hidden="true">↗</span></a><span class="location">Geelong, Victoria</span></div>
+            </div>
+          </article>
+
+          <!-- CONFIRMATION REQUIRED:
+               The supplied URL https://advanceelectrical.com.au/ currently identifies
+               an electrical business in Launceston, Tasmania, not the Perth business.
+               Do not link that domain to this Perth project without confirmation.
+               If the correct business is Advanced Electrical and Energy Solutions in Perth,
+               verify the client relationship before replacing the link.
+          -->
+          <article class="case-card" aria-labelledby="advance-title">
+            <div class="case-cover art-electric" role="img" aria-label="Illustrative cover for Advance Electrical, Perth electrical services project awaiting URL confirmation">
+              <span class="art-label">PROJECT 06 / PERTH</span><span class="art-heading">ELECTRICAL WORK.<br>DIGITAL PRESENCE.</span><span class="art-service">ADVANCE ELECTRICAL · ELECTRICAL SERVICES</span>
+            </div>
+            <div class="case-content">
+              <div class="case-kicker">Electrical services · Perth, WA</div>
+              <h3 id="advance-title">Advance Electrical</h3>
+              <p>A Perth electrical services project listed by Chine Digital. The reported engagement includes website development, digital marketing and AI-driven marketing. Further business and website details should be confirmed before this profile is published with an external link.</p>
+              <div class="case-tags"><span>Website development</span><span>Digital marketing</span><span>AI-driven marketing</span></div>
+              <details class="case-details"><summary>Read project overview</summary><p>For electrician websites, visitors generally need to understand the services provided, coverage areas and how to request help. Chine Digital has confirmed the broad service categories for this client, but the supplied URL currently points to a Tasmanian business. The correct Perth project website and brand name need confirmation.</p></details>
+              <div class="case-end"><span class="pending">Website link to be confirmed</span><span class="location">Perth, WA</span></div>
+            </div>
+          </article>
+
+        </div>
+        <div class="note-box">
+          <span class="note-icon" aria-hidden="true">i</span>
+          <p><strong>A note on project results:</strong> These profiles describe the businesses and the services Chine Digital has reported providing. Performance statistics and campaign outcomes are intentionally not shown because verified figures were not supplied.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section method" aria-labelledby="method-title">
+      <div class="wrap">
+        <div class="section-top">
+          <div>
+            <div class="eyebrow"><span class="dot" aria-hidden="true"></span> THE THINKING BEHIND THE WORK</div>
+            <h2 id="method-title">Different industries. The same practical priorities.</h2>
+            <p>Each business has its own customers, terminology and competitive environment. Our approach starts by understanding what visitors need to know and making the next step clear.</p>
+          </div>
+        </div>
+        <div class="method-grid">
+          <div class="method-card"><span class="method-no">01 / CLARITY</span><h3>Explain the service</h3><p>Help customers quickly understand what a business offers, where it operates and which solution is relevant to them.</p></div>
+          <div class="method-card"><span class="method-no">02 / DISCOVERABILITY</span><h3>Support search intent</h3><p>Structure useful content around real questions, relevant services and local markets rather than repetitive keywords.</p></div>
+          <div class="method-card"><span class="method-no">03 / ENQUIRIES</span><h3>Make contact easy</h3><p>Support enquiries with clear navigation, helpful service information and obvious ways to contact the business.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section expertise" aria-labelledby="expertise-title">
+      <div class="wrap expertise-layout">
+        <div>
+          <div class="eyebrow"><span class="dot" aria-hidden="true"></span> WHAT WE CAN HELP WITH</div>
+          <h2 id="expertise-title">Digital services that work together.</h2>
+          <p class="intro">Chine Digital combines website development and marketing support with practical AI-related capabilities. Your next project can be scoped around what your business actually needs.</p>
+          <a class="text-link" href="https://chinedigital.com.au/contact/">Talk through your requirements <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="expertise-list">
+          <div class="expertise-item"><span class="num">01</span><div><h3>Web design &amp; development</h3><p>Business websites, service pages, responsive experiences and clear enquiry paths. <a class="text-link" href="https://chinedigital.com.au/website-design/">Explore web design <span aria-hidden="true">→</span></a></p></div></div>
+          <div class="expertise-item"><span class="num">02</span><div><h3>SEO &amp; digital marketing</h3><p>Search-focused content, local visibility and marketing activity that aligns with business objectives. <a class="text-link" href="https://chinedigital.com.au/seo/">Explore SEO <span aria-hidden="true">→</span></a></p></div></div>
+          <div class="expertise-item"><span class="num">03</span><div><h3>AI-informed marketing support</h3><p>Where appropriate, AI tools and automation can support research, workflows and campaign operations, with human oversight and clear business goals.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section faq" aria-labelledby="faq-title">
+      <div class="wrap faq-layout">
+        <div>
+          <div class="eyebrow"><span class="dot" aria-hidden="true"></span> COMMON QUESTIONS</div>
+          <h2 id="faq-title">Questions about our projects.</h2>
+          <p class="intro">Looking for a similar website or digital marketing engagement? Here are answers to common questions from Australian business owners.</p>
+        </div>
+        <div class="faq-items">
+          <details><summary>Does Chine Digital work with Gold Coast businesses?</summary><p>Yes. Chine Digital is based on the Gold Coast and works with local businesses as well as clients in other parts of Australia.</p></details>
+          <details><summary>Can you help businesses outside Queensland?</summary><p>Yes. The projects on this page include businesses in Brisbane, Perth and Geelong, alongside our Gold Coast work.</p></details>
+          <details><summary>What kinds of businesses do you work with?</summary><p>Our selected projects include smart home technology, pool construction, painting, automotive servicing, fencing and electrical services. We discuss the specific requirements of each new project before recommending a solution.</p></details>
+          <details><summary>Do you provide website development and digital marketing together?</summary><p>Yes. Depending on the agreed scope, Chine Digital can support website development alongside SEO and broader digital marketing services, including appropriate AI-assisted workflows.</p></details>
+          <details><summary>Why are there no traffic or revenue numbers in these case studies?</summary><p>We only publish performance figures when they are available, accurate, appropriately attributed and approved for use. The profiles shown here focus on verified business details and the services we have reported delivering.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta" aria-labelledby="cta-title">
+      <div class="wrap cta-layout">
+        <div>
+          <div class="eyebrow"><span class="dot" aria-hidden="true"></span> HAVE A PROJECT IN MIND?</div>
+          <h2 id="cta-title">Let's build what's next.</h2>
+          <p>Need a website, better digital visibility or support with AI-informed marketing? Tell us about your business. We're based on the Gold Coast and work with clients Australia-wide.</p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn btn-primary" href="https://chinedigital.com.au/contact/">Request a Consultation <span aria-hidden="true">↗</span></a>
+          <a class="btn btn-outline" href="tel:+61485921955">Call 0485 921 955</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div><div class="footer-brand">CHINE DIGITAL</div><div class="foot-note">Gold Coast, Queensland · Serving Australia-wide</div></div>
+      <nav class="foot-links" aria-label="Footer links"><a href="https://chinedigital.com.au/">Home</a><a href="https://chinedigital.com.au/website-design/">Web Design</a><a href="https://chinedigital.com.au/seo/">SEO</a><a href="https://chinedigital.com.au/contact/">Contact</a><a href="mailto:admin@chinedigital.com.au">Email Us</a></nav>
+    </div>
+  </footer>
+</div>
+</body>
+</html>

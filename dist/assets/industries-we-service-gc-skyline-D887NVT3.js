@@ -1,0 +1,1 @@
+var e=`/assets/industries-we-service-gc-skyline-Ct2Ez_M-.webp`;export{e as t};

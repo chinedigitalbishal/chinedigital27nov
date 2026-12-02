@@ -1,0 +1,1 @@
+var e=`/assets/services-gold-coast-Co4642Wl.webp`;export{e as t};

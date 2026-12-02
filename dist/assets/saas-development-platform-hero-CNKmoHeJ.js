@@ -1,0 +1,1 @@
+var e=`/assets/saas-development-platform-hero-Cv5L7rHy.webp`;export{e as t};

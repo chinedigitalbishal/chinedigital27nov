@@ -1,0 +1,1 @@
+var e=`/assets/ecommerce-seo-platforms-hub-Db1dpxao.webp`;export{e as t};

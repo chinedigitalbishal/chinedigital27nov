@@ -1,0 +1,1 @@
+var e=`/assets/digital-marketing-hero-BiYR0zZ1.webp`;export{e as t};

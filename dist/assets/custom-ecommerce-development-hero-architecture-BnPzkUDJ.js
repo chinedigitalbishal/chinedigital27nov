@@ -1,0 +1,1 @@
+var e=`/assets/custom-ecommerce-development-hero-architecture-C7EdWZ6G.webp`;export{e as t};

@@ -1,0 +1,2459 @@
+<!-- Font Awesome Icons & Google Fonts for WordPress -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+
+  /* ==========================================================================
+     UNIVERSAL WORDPRESS ELEMENTOR MOBILE ENGINE (ZERO HORIZONTAL BREAKING)
+     ========================================================================== */
+
+  .pace-page-wrapper {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+    line-height: 1.6 !important;
+    color: #334155 !important;
+    background: transparent !important;
+    clear: both !important;
+    position: relative !important;
+    overflow-x: hidden !important;
+  }
+
+  .pace-page-wrapper * {
+    box-sizing: border-box !important;
+  }
+
+  .pace-page-wrapper img,
+  .pace-page-wrapper video,
+  .pace-page-wrapper iframe {
+    max-width: 100% !important;
+    height: auto !important;
+    display: block !important;
+  }
+
+  .pace-page-wrapper table {
+    width: 100% !important;
+    max-width: 100% !important;
+    display: block !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+  }
+
+  /* Tablet & Smartphone Grid Collapse (<= 768px) */
+  @media (max-width: 768px) {
+    .pace-page-wrapper .container,
+    .pace-page-wrapper .content-container,
+    .pace-page-wrapper .section-inner,
+    .pace-page-wrapper .hero-banner-inner,
+    .pace-page-wrapper .hero-inner,
+    .pace-page-wrapper .banner-title-wrap {
+      padding-left: 16px !important;
+      padding-right: 16px !important;
+      width: 100% !important;
+      max-width: 100% !important;
+    }
+
+    .pace-page-wrapper section {
+      padding-top: 48px !important;
+      padding-bottom: 48px !important;
+    }
+
+    .pace-page-wrapper .hero-section,
+    .pace-page-wrapper .hero-banner,
+    .pace-page-wrapper .hero-banner-clean {
+      padding-top: 42px !important;
+      padding-bottom: 50px !important;
+    }
+
+    .pace-page-wrapper h1 {
+      font-size: clamp(1.8rem, 6vw, 2.4rem) !important;
+      line-height: 1.22 !important;
+      margin-bottom: 14px !important;
+      word-wrap: break-word !important;
+    }
+
+    .pace-page-wrapper h2 {
+      font-size: clamp(1.45rem, 5vw, 1.95rem) !important;
+      line-height: 1.25 !important;
+      margin-bottom: 12px !important;
+      word-wrap: break-word !important;
+    }
+
+    .pace-page-wrapper h3 {
+      font-size: clamp(1.15rem, 4vw, 1.45rem) !important;
+      line-height: 1.3 !important;
+    }
+
+    .pace-page-wrapper p {
+      font-size: 0.95rem !important;
+      line-height: 1.65 !important;
+    }
+
+    /* Force all 2, 3 & 4-column desktop grids to stack on mobile */
+    .pace-page-wrapper .hero-banner-inner,
+    .pace-page-wrapper .hero-inner,
+    .pace-page-wrapper .split-grid,
+    .pace-page-wrapper .two-col-grid,
+    .pace-page-wrapper .services-grid,
+    .pace-page-wrapper .services-mosaic,
+    .pace-page-wrapper .features-grid,
+    .pace-page-wrapper .benefits-grid,
+    .pace-page-wrapper .steps-grid,
+    .pace-page-wrapper .planning-grid,
+    .pace-page-wrapper .stats-grid,
+    .pace-page-wrapper .why-us-grid,
+    .pace-page-wrapper .values-grid,
+    .pace-page-wrapper .market-prep-grid,
+    .pace-page-wrapper .reviews-grid,
+    .pace-page-wrapper .cta-inner,
+    .pace-page-wrapper .cta-grid,
+    .pace-page-wrapper .suburbs-grid,
+    .pace-page-wrapper .suburbs-mosaic,
+    .pace-page-wrapper .about-grid,
+    .pace-page-wrapper .intro-grid {
+      grid-template-columns: 1fr !important;
+      gap: 20px !important;
+    }
+
+    .pace-page-wrapper .hero-main-img-wrap {
+      min-height: 280px !important;
+    }
+
+    .pace-page-wrapper .hero-cta-group,
+    .pace-page-wrapper .btn-group,
+    .pace-page-wrapper .cta-buttons-row,
+    .pace-page-wrapper .cta-actions,
+    .pace-page-wrapper .intro-actions {
+      flex-direction: column !important;
+      align-items: stretch !important;
+      gap: 12px !important;
+      width: 100% !important;
+    }
+
+    .pace-page-wrapper .btn-hero-primary,
+    .pace-page-wrapper .btn-hero-secondary,
+    .pace-page-wrapper .btn-primary,
+    .pace-page-wrapper .btn-secondary,
+    .pace-page-wrapper .btn-outline,
+    .pace-page-wrapper .btn-cta-gold {
+      width: 100% !important;
+      justify-content: center !important;
+      text-align: center !important;
+      min-height: 48px !important;
+      font-size: 0.95rem !important;
+    }
+
+    .pace-page-wrapper .gallery-grid {
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)) !important;
+      gap: 16px !important;
+    }
+  }
+
+  /* Compact Smartphones (<= 480px) */
+  @media (max-width: 480px) {
+    .pace-page-wrapper .container,
+    .pace-page-wrapper .content-container,
+    .pace-page-wrapper .section-inner,
+    .pace-page-wrapper .hero-banner-inner,
+    .pace-page-wrapper .hero-inner,
+    .pace-page-wrapper .banner-title-wrap {
+      padding-left: 12px !important;
+      padding-right: 12px !important;
+    }
+
+    .pace-page-wrapper section {
+      padding-top: 36px !important;
+      padding-bottom: 36px !important;
+    }
+
+    .pace-page-wrapper h1 {
+      font-size: 1.65rem !important;
+      line-height: 1.25 !important;
+    }
+
+    .pace-page-wrapper h2 {
+      font-size: 1.35rem !important;
+      line-height: 1.3 !important;
+    }
+
+    .pace-page-wrapper .btn-hero-primary,
+    .pace-page-wrapper .btn-hero-secondary,
+    .pace-page-wrapper .btn-primary,
+    .pace-page-wrapper .btn-secondary,
+    .pace-page-wrapper .btn-outline {
+      padding: 12px 18px !important;
+      font-size: 0.9rem !important;
+    }
+
+    .pace-page-wrapper .gallery-grid {
+      grid-template-columns: 1fr !important;
+    }
+  }
+
+  /* Core Design Variables */
+  :root {
+    --brand-red: #D62828;
+    --brand-red-dark: #B71C1C;
+    --brand-orange: #F77F00;
+    --brand-gold: #FCBF49;
+    --brand-blue: #0284C7;
+    --brand-dark-blue: #003049;
+    --brand-cyan: #38BDF8;
+
+    --charcoal-900: #0F172A;
+    --charcoal-800: #1E293B;
+    --charcoal-700: #334155;
+    --charcoal-600: #475569;
+    --charcoal-500: #64748B;
+    --charcoal-100: #F1F5F9;
+    --charcoal-50: #F8FAFC;
+
+    --white: #FFFFFF;
+    --off-white: #FAF6EE;
+    --warm-tint: #FDFBF7;
+    --cream: #FAF6EE;
+    --border-color: #E2E8F0;
+    --border-light: #E2E8F0;
+
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 16px;
+    --radius-xl: 24px;
+    --radius-full: 9999px;
+
+    --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.08);
+    --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.12);
+
+    --transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    --container: 1280px;
+  }
+
+  /* CONTAINER STANDARD */
+  .container {
+    max-width: var(--container, 1280px);
+    margin: 0 auto;
+    padding: 0 24px;
+    box-sizing: border-box;
+  }
+
+  /* BUTTONS */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    padding: 15px 32px;
+    border-radius: var(--radius-full);
+    text-decoration: none;
+    transition: var(--transition);
+    cursor: pointer;
+    line-height: 1.2;
+    border: 2px solid transparent;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--brand-red) 0%, var(--brand-orange) 100%);
+    color: #FFFFFF !important;
+    box-shadow: 0 6px 20px rgba(214, 40, 40, 0.35);
+  }
+
+  .btn-primary:hover {
+    background: linear-gradient(135deg, var(--brand-red-dark) 0%, var(--brand-red) 100%);
+    box-shadow: 0 8px 25px rgba(214, 40, 40, 0.45);
+    transform: translateY(-2px);
+  }
+
+  .btn-secondary {
+    background-color: var(--brand-dark-blue, #003049);
+    color: #FFFFFF !important;
+  }
+
+  .btn-secondary:hover {
+    background-color: #001f30;
+    transform: translateY(-2px);
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--brand-dark-blue, #003049) !important;
+    border: 2px solid var(--brand-dark-blue, #003049);
+  }
+
+  .btn-outline:hover {
+    background-color: var(--brand-dark-blue, #003049);
+    color: #FFFFFF !important;
+    transform: translateY(-2px);
+  }
+
+  /* ==========================================================================
+     HERO BANNER (ABOUT-US STYLE: CLEAN BACKGROUND BANNER WITH TITLE ONLY & SWATCH BAR)
+     ========================================================================== */
+  .hero-banner-clean {
+    background-color: #001f30;
+    background-image: 
+      radial-gradient(circle at 82% 18%, rgba(214, 40, 40, 0.35) 0%, transparent 48%),
+      radial-gradient(circle at 14% 82%, rgba(247, 127, 0, 0.28) 0%, transparent 42%),
+      linear-gradient(135deg, rgba(0, 26, 42, 0.94) 0%, rgba(0, 48, 73, 0.88) 55%, rgba(11, 17, 32, 0.94) 100%),
+      url('https://pacepainting.com.au/wp-content/uploads/2026/11/Exterior-Painting-Service-Perth-30.webp');
+    background-size: cover;
+    background-position: center 25%;
+    color: #FFFFFF;
+    padding: 85px 0 95px;
+    position: relative;
+    text-align: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    overflow: hidden;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .hero-banner-clean .banner-title-wrap {
+    max-width: 980px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+  }
+
+  .banner-badge-pill {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: #F8FAFC;
+    padding: 7px 18px;
+    border-radius: var(--radius-full);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+
+  .banner-badge-pill i {
+    color: var(--brand-orange);
+  }
+
+  .hero-banner-clean h1 {
+    color: #FFFFFF !important;
+    font-family: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+    font-size: clamp(2.2rem, 5vw, 3.4rem) !important;
+    line-height: 1.18 !important;
+    margin-bottom: 18px !important;
+    font-weight: 800 !important;
+    letter-spacing: -0.5px;
+  }
+
+  .hero-banner-clean h1 span {
+    color: #FCBF49;
+  }
+
+  .hero-banner-clean .banner-tagline {
+    font-size: 19px;
+    color: #E2E8F0;
+    max-width: 820px;
+    margin: 0 auto 26px;
+    line-height: 1.6;
+    font-weight: 400;
+  }
+
+  .hero-banner-clean .banner-pills-row {
+    display: inline-flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+
+  .banner-pill-item {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    color: #F8FAFC;
+    padding: 7px 18px;
+    border-radius: var(--radius-full);
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .banner-pill-item i {
+    color: var(--brand-orange);
+  }
+
+  .banner-swatch-bar {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    background: rgba(11, 17, 32, 0.7);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    padding: 10px 22px;
+    border-radius: var(--radius-full);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+  }
+
+  .swatch-label {
+    font-size: 13px;
+    font-weight: 700;
+    color: #F8FAFC;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .swatches-cluster {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .swatch-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: #E2E8F0;
+    font-weight: 600;
+    padding: 3px 10px 3px 6px;
+    border-radius: var(--radius-full);
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+  }
+
+  .swatch-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 1.5px solid #FFFFFF;
+    display: inline-block;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+  }
+
+  /* ==========================================================================
+     SECTION 1: INTRO SECTION (SAME AS ABOUT-US PAGE)
+     ========================================================================== */
+  .intro-section {
+    padding: 90px 0 80px;
+    background: linear-gradient(180deg, #FFFFFF 0%, #FDFBF7 50%, #FAF6EE 100%);
+    position: relative;
+    border-bottom: 1px solid #EBE5D8;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .intro-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 56px;
+    align-items: center;
+  }
+
+  .intro-content .section-eyebrow {
+    font-size: 13.5px;
+    text-transform: uppercase;
+    font-weight: 700;
+    letter-spacing: 1.6px;
+    color: var(--brand-red);
+    margin-bottom: 12px;
+    display: inline-block;
+  }
+
+  .intro-content h2 {
+    font-family: 'Outfit', sans-serif !important;
+    font-size: 38px;
+    color: var(--charcoal-900);
+    line-height: 1.22;
+    margin-bottom: 20px;
+  }
+
+  .intro-content .intro-lead {
+    font-size: 17.5px;
+    line-height: 1.75;
+    color: var(--charcoal-900);
+    font-weight: 600;
+    margin-bottom: 18px;
+  }
+
+  .intro-content p {
+    font-size: 16px;
+    line-height: 1.75;
+    color: var(--charcoal-700);
+    margin-bottom: 16px;
+  }
+
+  .intro-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 28px;
+  }
+
+  .intro-visual-card {
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: 0 24px 50px -10px rgba(0, 48, 73, 0.22);
+    border: 3px solid #FFFFFF;
+    position: relative;
+    background: #0F172A;
+  }
+
+  .intro-visual-card img {
+    width: 100%;
+    height: 480px;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .intro-visual-card:hover img {
+    transform: scale(1.03);
+  }
+
+  .intro-badge-overlay {
+    position: absolute;
+    bottom: 22px;
+    left: 22px;
+    background: rgba(0, 48, 73, 0.94);
+    backdrop-filter: blur(10px);
+    padding: 14px 22px;
+    border-radius: var(--radius-md);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    box-shadow: 0 12px 25px rgba(0,0,0,0.3);
+    max-width: calc(100% - 44px);
+  }
+
+  .intro-badge-overlay i {
+    font-size: 26px;
+    color: var(--brand-orange);
+  }
+
+  .intro-badge-overlay strong {
+    display: block;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: #FFFFFF;
+  }
+
+  .intro-badge-overlay span {
+    font-size: 12.5px;
+    color: #CBD5E1;
+  }
+
+  /* ==========================================================================
+     TRUST STRIP (SAME AS ABOUT-US PAGE)
+     ========================================================================== */
+  .trust-strip {
+    background: linear-gradient(135deg, #051422 0%, #002238 50%, #061826 100%);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 34px 0;
+    position: relative;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .trust-strip-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+  }
+
+  .trust-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: rgba(255, 255, 255, 0.06);
+    padding: 18px 20px;
+    border-radius: var(--radius-md);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.25);
+    backdrop-filter: blur(8px);
+    transition: var(--transition);
+  }
+
+  .trust-item:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateY(-2px);
+    border-color: var(--brand-orange);
+  }
+
+  .trust-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: var(--radius-md);
+    background: linear-gradient(135deg, rgba(214, 40, 40, 0.25) 0%, rgba(247, 127, 0, 0.25) 100%);
+    border: 1px solid rgba(247, 127, 0, 0.4);
+    color: #FCBF49;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    flex-shrink: 0;
+  }
+
+  .trust-title {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    color: #FFFFFF;
+    font-size: 15px;
+    margin-bottom: 2px;
+    line-height: 1.25;
+  }
+
+  .trust-sub {
+    font-size: 12.5px;
+    color: #94A3B8;
+    line-height: 1.35;
+  }
+
+  /* SECTION FRAMEWORKS */
+  .section-wrap {
+    padding: 64px 0;
+    position: relative;
+  }
+
+  .section-wrap.alt-bg {
+    background-color: var(--warm-tint);
+    border-top: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .content-box {
+    max-width: var(--container, 1280px);
+    margin: 0 auto;
+    padding: 0 24px;
+    box-sizing: border-box;
+  }
+
+
+
+  .section-header p {
+    font-size: 1.08rem;
+    color: var(--charcoal-600);
+    line-height: 1.75;
+    max-width: 860px;
+  }
+
+  /* ==========================================================================
+     SERVICES MOSAIC (SECTION 2)
+     ========================================================================== */
+  .services-mosaic {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+    margin-top: 35px;
+  }
+
+  .service-card {
+    background: var(--white);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    transition: var(--transition);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .service-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--brand-red);
+  }
+
+  .service-card-thumb-wrap {
+    position: relative;
+    height: 240px;
+    overflow: hidden;
+    background: #0F172A;
+  }
+
+  .service-card-thumb {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+  }
+
+  .service-card:hover .service-card-thumb {
+    transform: scale(1.06);
+  }
+
+  .service-badge-tag {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    background: rgba(15, 23, 42, 0.88);
+    backdrop-filter: blur(6px);
+    color: #FFFFFF;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: var(--radius-full);
+    text-transform: uppercase;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  .service-card-body {
+    padding: 10px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .service-card-body h3 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: var(--charcoal-900);
+    margin-bottom: 14px;
+    line-height: 1.3;
+  }
+
+  .service-card-body p {
+    font-size: 0.96rem;
+    color: var(--charcoal-600);
+    line-height: 1.72;
+    margin-bottom: 14px;
+  }
+
+  /* VALUES GRID */
+  .values-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 22px;
+    margin-top: 30px;
+  }
+
+  .value-card {
+    background: #FFFFFF;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 28px 26px;
+    transition: var(--transition);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .value-card:hover {
+    border-color: var(--brand-red);
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+  }
+
+  .value-card h3 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.18rem;
+    font-weight: 800;
+    color: var(--charcoal-900);
+    margin-bottom: 10px;
+  }
+
+  .value-card p {
+    font-size: 0.94rem;
+    color: var(--charcoal-600);
+    line-height: 1.68;
+    margin: 0;
+  }
+
+  /* SHOWCASE SPLIT */
+  .showcase-split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: center;
+    margin-top: 40px;
+    background: #FFFFFF;
+    border-radius: var(--radius-lg);
+    padding: 36px;
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .showcase-split.reverse {
+    direction: rtl;
+  }
+
+  .showcase-split.reverse > * {
+    direction: ltr;
+  }
+
+  .showcase-visual {
+    position: relative;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+  }
+
+  .showcase-visual img {
+    width: 100%;
+    height: 380px;
+    object-fit: cover;
+    display: block;
+  }
+
+  .showcase-tag {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    background: rgba(15, 23, 42, 0.85);
+    backdrop-filter: blur(6px);
+    color: #FCBF49;
+    padding: 5px 12px;
+    border-radius: var(--radius-full);
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+
+  .showcase-badge-corner {
+    position: absolute;
+    bottom: 16px;
+    right: 16px;
+    background: var(--brand-red);
+    color: #FFFFFF;
+    padding: 5px 12px;
+    border-radius: var(--radius-full);
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+
+  /* PLANNING GRID (DARK ROADMAP) */
+  .planning-dark-wrap {
+    background: #0B1120;
+    color: #FFFFFF;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .planning-dark-wrap h2 {
+    color: #FFFFFF !important;
+  }
+
+  .planning-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+    margin-top: 30px;
+  }
+
+  .planning-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: var(--radius-md);
+    padding: 28px 22px;
+    position: relative;
+    transition: var(--transition);
+  }
+
+  .planning-card:hover {
+    background: rgba(255, 255, 255, 0.09);
+    border-color: var(--brand-orange);
+    transform: translateY(-4px);
+  }
+
+  .planning-step-num {
+    font-size: 2.2rem;
+    font-weight: 900;
+    font-family: 'Outfit', sans-serif;
+    color: var(--brand-orange);
+    line-height: 1;
+    margin-bottom: 14px;
+  }
+
+  .planning-card h3 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #FFFFFF;
+    margin-bottom: 10px;
+  }
+
+  .planning-card p {
+    font-size: 0.92rem;
+    color: #CBD5E1;
+    line-height: 1.65;
+    margin: 0;
+  }
+
+  /* PREPARATION & COST BULLET LISTS */
+  .feature-bullets-list {
+    list-style: none;
+    padding: 0;
+    margin: 20px 0 26px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 14px;
+  }
+
+  .feature-bullets-list li {
+    background: #FFFFFF;
+    border: 1px solid var(--border-color);
+    padding: 14px 16px;
+    border-radius: var(--radius-md);
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--charcoal-800);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+  }
+
+  .feature-bullets-list li i {
+    color: var(--brand-red);
+    font-size: 1.05rem;
+    flex-shrink: 0;
+  }
+
+  /* PRE-SALE & RENTAL HIGHLIGHT CARDS */
+  .market-prep-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 26px;
+    margin-top: 30px;
+  }
+
+  .market-card {
+    background: #FFFFFF;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 30px;
+    box-shadow: var(--shadow-sm);
+    position: relative;
+  }
+
+  .market-card-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: var(--radius-md);
+    background: rgba(214, 40, 40, 0.12);
+    color: var(--brand-red);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    margin-bottom: 16px;
+  }
+
+  .market-card-icon.amber {
+    background: rgba(247, 127, 0, 0.12);
+    color: var(--brand-orange);
+  }
+
+  .market-card h3 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--charcoal-900);
+    margin-bottom: 12px;
+  }
+
+  .market-card p {
+    font-size: 0.95rem;
+    color: var(--charcoal-600);
+    line-height: 1.7;
+    margin-bottom: 0;
+  }
+
+  /* SUBURBS GRID */
+  .suburbs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 12px;
+    list-style: none;
+    padding: 0;
+    margin: 24px 0 20px;
+  }
+
+  .suburbs-grid li {
+    background: #FFFFFF;
+    border: 1px solid var(--border-color);
+    padding: 10px 14px;
+    border-radius: var(--radius-sm);
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--charcoal-700);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .suburbs-grid li::before {
+    content: "•";
+    color: var(--brand-red);
+    font-size: 1.2rem;
+    line-height: 1;
+  }
+
+  /* FAQS ACCORDION */
+  .faq-accordion-wrap {
+    max-width: 900px;
+    margin: 36px auto 0;
+  }
+
+  .faq-accordion-item {
+    background: #FFFFFF;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    margin-bottom: 14px;
+    overflow: hidden;
+    transition: var(--transition);
+  }
+
+  .faq-accordion-item.active {
+    border-color: var(--brand-red);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .faq-accordion-header {
+    width: 100%;
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    text-align: left;
+    gap: 16px;
+  }
+
+  .faq-q-badge {
+    background: rgba(214, 40, 40, 0.1);
+    color: var(--brand-red);
+    font-family: 'Outfit', sans-serif;
+    font-weight: 800;
+    font-size: 0.85rem;
+    padding: 4px 10px;
+    border-radius: 6px;
+    flex-shrink: 0;
+  }
+
+  .faq-accordion-title {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--charcoal-900);
+    flex-grow: 1;
+    margin: 0;
+  }
+
+  .faq-accordion-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--charcoal-50);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    color: var(--charcoal-600);
+    transition: transform 0.3s ease;
+    flex-shrink: 0;
+  }
+
+  .faq-accordion-item.active .faq-accordion-icon {
+    transform: rotate(180deg);
+    background: var(--brand-red);
+    color: #FFFFFF;
+  }
+
+  .faq-accordion-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease;
+    background: #FAFAFA;
+  }
+
+  .faq-accordion-inner {
+    padding: 0 24px 22px 24px;
+    font-size: 0.98rem;
+    color: var(--charcoal-700);
+    line-height: 1.75;
+  }
+
+  /* BOTTOM CTA SECTION */
+  .cta-banner-wrap {
+    background: #0B1120;
+    background-image:
+      radial-gradient(circle at 80% 20%, rgba(214, 40, 40, 0.3) 0%, transparent 40%),
+      radial-gradient(circle at 20% 80%, rgba(247, 127, 0, 0.25) 0%, transparent 40%),
+      linear-gradient(to right, rgba(11, 17, 32, 0.98), rgba(15, 23, 42, 0.95));
+    border-radius: var(--radius-xl);
+    padding: 56px 40px;
+    color: var(--white);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5);
+  }
+
+  .cta-banner-wrap h2 {
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(2rem, 3.8vw, 2.8rem);
+    font-weight: 800;
+    color: var(--white);
+    line-height: 1.2;
+    margin-bottom: 16px;
+  }
+
+  .cta-banner-wrap p {
+    font-size: 1.08rem;
+    color: #CBD5E1;
+    max-width: 680px;
+    margin: 0 auto 16px;
+    line-height: 1.75;
+  }
+
+  .cta-actions {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-top: 26px;
+  }
+
+  .btn-hero-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: linear-gradient(135deg, var(--brand-red) 0%, var(--brand-orange) 100%);
+    color: #FFFFFF !important;
+    padding: 15px 34px;
+    border-radius: var(--radius-full);
+    font-weight: 700;
+    font-size: 1rem;
+    text-decoration: none;
+    box-shadow: 0 8px 22px rgba(214, 40, 40, 0.35);
+    transition: var(--transition);
+  }
+
+  .btn-hero-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(214, 40, 40, 0.45);
+    color: #FFFFFF !important;
+  }
+
+  .btn-hero-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(8px);
+    color: #FFFFFF !important;
+    padding: 15px 32px;
+    border-radius: var(--radius-full);
+    font-weight: 700;
+    font-size: 1rem;
+    text-decoration: none;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    transition: var(--transition);
+  }
+
+  .btn-hero-secondary:hover {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: #FFFFFF;
+    color: #FFFFFF !important;
+    transform: translateY(-2px);
+  }
+
+  /* RESPONSIVE BREAKPOINTS */
+  @media (max-width: 1024px) {
+    .intro-grid {
+      grid-template-columns: 1fr !important;
+      gap: 36px !important;
+    }
+    .trust-strip-grid {
+      grid-template-columns: repeat(2, 1fr) !important;
+      gap: 16px !important;
+    }
+    .services-mosaic {
+      grid-template-columns: repeat(2, 1fr) !important;
+    }
+    .planning-grid {
+      grid-template-columns: repeat(2, 1fr) !important;
+    }
+    .showcase-split,
+    .showcase-split.reverse {
+      grid-template-columns: 1fr !important;
+      gap: 30px !important;
+    }
+    .intro-visual-card img {
+      height: 380px !important;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .trust-strip-grid {
+      grid-template-columns: 1fr !important;
+    }
+    .services-mosaic {
+      grid-template-columns: 1fr !important;
+    }
+    .planning-grid {
+      grid-template-columns: 1fr !important;
+    }
+    .market-prep-grid {
+      grid-template-columns: 1fr !important;
+    }
+    .intro-visual-card img {
+      height: 280px !important;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .hero-banner-clean {
+      padding: 50px 16px 55px !important;
+    }
+    .hero-banner-clean h1 {
+      font-size: 30px !important;
+    }
+    .hero-banner-clean .banner-tagline {
+      font-size: 1rem !important;
+    }
+    .intro-section {
+      padding: 55px 0 50px !important;
+    }
+    .section-wrap {
+      padding: 50px 20px !important;
+    }
+    .cta-banner-wrap {
+      padding: 36px 20px !important;
+    }
+  }
+
+
+
+  /* ==========================================================================
+     PACE PAGE — CONSISTENT SPACING, ALIGNMENT & RESPONSIVE LAYOUT
+     Scoped to this page so Elementor theme styles remain unaffected.
+     ========================================================================== */
+
+  .pace-page-wrapper {
+    --page-content-width: 1280px;
+    --page-gutter: 24px;
+    --section-space: 64px;
+    width: 100%;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 0;
+    overflow-x: clip;
+  }
+
+  .pace-page-wrapper > section {
+    width: 100%;
+    margin: 0;
+  }
+
+  .pace-page-wrapper .container,
+  .pace-page-wrapper .content-box {
+    width: 100%;
+    max-width: var(--page-content-width);
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: var(--page-gutter);
+    padding-right: var(--page-gutter);
+  }
+
+  .pace-page-wrapper .section-wrap {
+    padding: var(--section-space) 0 !important;
+  }
+
+  .pace-page-wrapper .intro-section {
+    padding: var(--section-space) 0 !important;
+  }
+
+  .pace-page-wrapper .hero-banner-clean {
+    padding: 76px 0 82px !important;
+  }
+
+  .pace-page-wrapper .trust-strip {
+    padding: 26px 0 !important;
+  }
+
+  .pace-page-wrapper .section-header {
+    margin: 0 0 20px;
+  }
+
+  .pace-page-wrapper .section-header h2,
+  .pace-page-wrapper .intro-content h2 {
+    margin-top: 0;
+    margin-bottom: 18px;
+  }
+
+  .pace-page-wrapper p {
+    margin-top: 0;
+    margin-bottom: 16px;
+  }
+
+  .pace-page-wrapper p:last-child {
+    margin-bottom: 0;
+  }
+
+  .pace-page-wrapper .services-mosaic,
+  .pace-page-wrapper .values-grid,
+  .pace-page-wrapper .planning-grid,
+  .pace-page-wrapper .market-prep-grid,
+  .pace-page-wrapper .trust-strip-grid {
+    align-items: stretch;
+  }
+
+  .pace-page-wrapper .service-card,
+  .pace-page-wrapper .value-card,
+  .pace-page-wrapper .planning-card,
+  .pace-page-wrapper .market-card,
+  .pace-page-wrapper .trust-item {
+    min-width: 0;
+    height: 100%;
+  }
+
+  .pace-page-wrapper .service-card-body {
+    padding: 22px;
+    flex: 1 1 auto;
+  }
+
+  .pace-page-wrapper .service-card-thumb-wrap {
+    height: 230px;
+    min-height: 230px;
+  }
+
+  .pace-page-wrapper .service-card-thumb-wrap img {
+    width: 100%;
+    height: 100% !important;
+    object-fit: cover;
+  }
+
+  .pace-page-wrapper .intro-visual-card img {
+    width: 100%;
+    height: 480px !important;
+    object-fit: cover;
+  }
+
+  .pace-page-wrapper .showcase-visual img {
+    width: 100%;
+    height: 380px !important;
+    object-fit: cover;
+  }
+
+  .pace-page-wrapper .feature-bullets-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .pace-page-wrapper .feature-bullets-list li {
+    min-height: 56px;
+    padding: 14px 16px;
+  }
+
+  .pace-page-wrapper .cta-banner-wrap {
+    padding: 44px 32px;
+  }
+
+  .pace-page-wrapper .faq-accordion-header {
+    min-height: 68px;
+  }
+
+  .pace-page-wrapper a,
+  .pace-page-wrapper button {
+    overflow-wrap: anywhere;
+  }
+
+  @media (max-width: 1024px) {
+    .pace-page-wrapper {
+      --page-gutter: 22px;
+      --section-space: 52px;
+    }
+
+    .pace-page-wrapper .intro-grid {
+      grid-template-columns: minmax(0, 1fr) minmax(0, .9fr);
+      gap: 32px;
+    }
+
+    .pace-page-wrapper .services-mosaic {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .pace-page-wrapper .trust-strip-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .pace-page-wrapper .planning-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 767px) {
+    .pace-page-wrapper {
+      --page-gutter: 18px;
+      --section-space: 38px;
+    }
+
+    .pace-page-wrapper .container,
+    .pace-page-wrapper .content-box {
+      padding-left: var(--page-gutter) !important;
+      padding-right: var(--page-gutter) !important;
+    }
+
+    .pace-page-wrapper .section-wrap,
+    .pace-page-wrapper .intro-section {
+      padding: var(--section-space) 0 !important;
+    }
+
+    .pace-page-wrapper .hero-banner-clean {
+      padding: 46px 0 48px !important;
+    }
+
+    .pace-page-wrapper .trust-strip {
+      padding: 20px 0 !important;
+    }
+
+    .pace-page-wrapper .intro-grid,
+    .pace-page-wrapper .showcase-split,
+    .pace-page-wrapper .showcase-split.reverse,
+    .pace-page-wrapper .services-mosaic,
+    .pace-page-wrapper .values-grid,
+    .pace-page-wrapper .planning-grid,
+    .pace-page-wrapper .market-prep-grid,
+    .pace-page-wrapper .trust-strip-grid,
+    .pace-page-wrapper .feature-bullets-list {
+      grid-template-columns: minmax(0, 1fr) !important;
+      gap: 16px !important;
+    }
+
+    .pace-page-wrapper .intro-grid {
+      align-items: start;
+    }
+
+    .pace-page-wrapper .intro-visual-card img {
+      height: 300px !important;
+    }
+
+    .pace-page-wrapper .showcase-visual img {
+      height: 260px !important;
+    }
+
+    .pace-page-wrapper .service-card-thumb-wrap {
+      height: 220px;
+      min-height: 220px;
+    }
+
+    .pace-page-wrapper .service-card-body {
+      padding: 18px;
+    }
+
+    .pace-page-wrapper .value-card,
+    .pace-page-wrapper .planning-card,
+    .pace-page-wrapper .market-card {
+      padding: 22px 18px;
+    }
+
+    .pace-page-wrapper .cta-banner-wrap {
+      padding: 30px 18px !important;
+      border-radius: 16px;
+    }
+
+    .pace-page-wrapper .cta-actions,
+    .pace-page-wrapper .intro-actions {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 10px;
+    }
+
+    .pace-page-wrapper .cta-actions a,
+    .pace-page-wrapper .intro-actions a {
+      width: 100%;
+      min-height: 48px;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .pace-page-wrapper .faq-accordion-header {
+      padding: 15px 14px;
+      gap: 10px;
+    }
+
+    .pace-page-wrapper .faq-accordion-inner {
+      padding: 0 16px 18px;
+    }
+
+    .pace-page-wrapper .suburbs-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .pace-page-wrapper .banner-swatch-bar {
+      width: 100%;
+      border-radius: 14px;
+      padding: 12px;
+    }
+
+    .pace-page-wrapper .swatches-cluster {
+      width: 100%;
+    }
+  }
+
+  @media (max-width: 420px) {
+    .pace-page-wrapper {
+      --page-gutter: 16px;
+      --section-space: 32px;
+    }
+
+    .pace-page-wrapper .hero-banner-clean h1 {
+      font-size: clamp(26px, 8vw, 32px) !important;
+    }
+
+    .pace-page-wrapper .suburbs-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .pace-page-wrapper .intro-badge-overlay {
+      left: 12px;
+      bottom: 12px;
+      padding: 10px 12px;
+      gap: 9px;
+      max-width: calc(100% - 24px);
+    }
+
+    .pace-page-wrapper .intro-badge-overlay strong {
+      font-size: 12px;
+    }
+
+    .pace-page-wrapper .intro-badge-overlay span {
+      font-size: 11px;
+    }
+  }
+
+
+
+/* ==========================================================================
+   MOBILE LAYOUT REFINEMENT — MATCH THE SUPPLIED MOBILE REFERENCE
+   Content and SEO wording are intentionally unchanged.
+   ========================================================================== */
+@media (max-width: 767px) {
+  .pace-page-wrapper {
+    --page-gutter: 16px;
+    --section-space: 28px;
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow-x: clip !important;
+  }
+
+  .pace-page-wrapper > section,
+  .pace-page-wrapper .section-wrap,
+  .pace-page-wrapper .intro-section {
+    padding-top: 28px !important;
+    padding-bottom: 28px !important;
+  }
+
+  .pace-page-wrapper .container,
+  .pace-page-wrapper .content-box,
+  .pace-page-wrapper .section-inner,
+  .pace-page-wrapper .hero-banner-inner,
+  .pace-page-wrapper .hero-inner,
+  .pace-page-wrapper .banner-title-wrap {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  .pace-page-wrapper .hero-banner-clean {
+    padding: 30px 0 28px !important;
+  }
+
+  .pace-page-wrapper .hero-banner-clean h1 {
+    font-size: clamp(27px, 7vw, 34px) !important;
+    line-height: 1.15 !important;
+    margin-bottom: 12px !important;
+  }
+
+  .pace-page-wrapper h2 {
+    font-size: clamp(22px, 5.8vw, 28px) !important;
+    line-height: 1.22 !important;
+    margin-bottom: 12px !important;
+  }
+
+  .pace-page-wrapper h3 {
+    line-height: 1.3 !important;
+  }
+
+  .pace-page-wrapper p {
+    font-size: 14px !important;
+    line-height: 1.55 !important;
+    margin-bottom: 12px !important;
+  }
+
+  .pace-page-wrapper .intro-grid {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 16px !important;
+    align-items: start !important;
+  }
+
+  .pace-page-wrapper .intro-content {
+    min-width: 0 !important;
+  }
+
+  .pace-page-wrapper .intro-visual-card {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+  }
+
+  .pace-page-wrapper .intro-visual-card img,
+  .pace-page-wrapper .showcase-visual img {
+    width: 100% !important;
+    height: 210px !important;
+    min-height: 0 !important;
+    object-fit: cover !important;
+    border-radius: 12px !important;
+  }
+
+  .pace-page-wrapper .intro-badge-overlay {
+    left: 10px !important;
+    right: 10px !important;
+    bottom: 10px !important;
+    max-width: calc(100% - 20px) !important;
+    padding: 10px 12px !important;
+  }
+
+  .pace-page-wrapper .intro-actions,
+  .pace-page-wrapper .cta-actions {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 8px !important;
+    margin-top: 14px !important;
+  }
+
+  .pace-page-wrapper .intro-actions a,
+  .pace-page-wrapper .cta-actions a,
+  .pace-page-wrapper .btn-hero-primary,
+  .pace-page-wrapper .btn-hero-secondary {
+    width: 100% !important;
+    min-height: 44px !important;
+    padding: 11px 14px !important;
+    justify-content: center !important;
+    text-align: center !important;
+    font-size: 14px !important;
+    line-height: 1.25 !important;
+  }
+
+  .pace-page-wrapper .trust-strip {
+    padding: 16px 0 !important;
+  }
+
+  .pace-page-wrapper .trust-strip-grid,
+  .pace-page-wrapper .services-mosaic,
+  .pace-page-wrapper .values-grid,
+  .pace-page-wrapper .planning-grid,
+  .pace-page-wrapper .market-prep-grid,
+  .pace-page-wrapper .feature-bullets-list {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 10px !important;
+  }
+
+  .pace-page-wrapper .trust-item,
+  .pace-page-wrapper .service-card,
+  .pace-page-wrapper .value-card,
+  .pace-page-wrapper .planning-card,
+  .pace-page-wrapper .market-card {
+    width: 100% !important;
+    min-width: 0 !important;
+    height: auto !important;
+    margin: 0 !important;
+  }
+
+  .pace-page-wrapper .service-card-thumb-wrap {
+    height: 190px !important;
+    min-height: 190px !important;
+  }
+
+  .pace-page-wrapper .service-card-body {
+    padding: 16px !important;
+  }
+
+  .pace-page-wrapper .value-card,
+  .pace-page-wrapper .planning-card,
+  .pace-page-wrapper .market-card,
+  .pace-page-wrapper .trust-item {
+    padding: 16px !important;
+  }
+
+  .pace-page-wrapper .section-header {
+    margin-bottom: 16px !important;
+  }
+
+  .pace-page-wrapper .section-header h2,
+  .pace-page-wrapper .intro-content h2 {
+    margin-bottom: 10px !important;
+  }
+
+  .pace-page-wrapper .faq-accordion-wrap {
+    margin-top: 14px !important;
+  }
+
+  .pace-page-wrapper .faq-accordion-item {
+    margin-bottom: 8px !important;
+  }
+
+  .pace-page-wrapper .faq-accordion-header {
+    min-height: 56px !important;
+    padding: 12px !important;
+    gap: 8px !important;
+  }
+
+  .pace-page-wrapper .faq-accordion-title {
+    font-size: 14px !important;
+    line-height: 1.35 !important;
+  }
+
+  .pace-page-wrapper .faq-accordion-inner {
+    padding: 0 12px 14px !important;
+  }
+
+  .pace-page-wrapper .suburbs-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+
+  .pace-page-wrapper .cta-banner-wrap {
+    padding: 22px 16px !important;
+    border-radius: 14px !important;
+  }
+
+  .pace-page-wrapper .cta-banner-wrap p {
+    font-size: 14px !important;
+  }
+
+  .pace-page-wrapper img,
+  .pace-page-wrapper video,
+  .pace-page-wrapper iframe {
+    max-width: 100% !important;
+  }
+
+  .pace-page-wrapper * {
+    min-width: 0;
+  }
+}
+
+@media (max-width: 380px) {
+  .pace-page-wrapper {
+    --page-gutter: 14px;
+  }
+
+  .pace-page-wrapper .container,
+  .pace-page-wrapper .content-box,
+  .pace-page-wrapper .section-inner,
+  .pace-page-wrapper .hero-banner-inner,
+  .pace-page-wrapper .hero-inner,
+  .pace-page-wrapper .banner-title-wrap {
+    padding-left: 14px !important;
+    padding-right: 14px !important;
+  }
+
+  .pace-page-wrapper > section,
+  .pace-page-wrapper .section-wrap,
+  .pace-page-wrapper .intro-section {
+    padding-top: 24px !important;
+    padding-bottom: 24px !important;
+  }
+}
+
+</style>
+
+<div class="pace-page-wrapper">
+
+  <!-- ==========================================================================
+       HERO BANNER (ABOUT-US STYLE: CLEAN BACKGROUND BANNER WITH TITLE ONLY & SWATCH BAR)
+       ========================================================================== -->
+  <section class="hero-banner-clean" style="background-image: 
+    radial-gradient(circle at 82% 18%, rgba(214, 40, 40, 0.35) 0%, transparent 48%),
+    radial-gradient(circle at 14% 82%, rgba(247, 127, 0, 0.28) 0%, transparent 42%),
+    linear-gradient(135deg, rgba(0, 26, 42, 0.94) 0%, rgba(0, 48, 73, 0.88) 55%, rgba(11, 17, 32, 0.94) 100%),
+    url('images/luxury-perth-backdrop.jpg');">
+    <div class="container">
+      <div class="banner-title-wrap">
+        <div class="banner-badge-pill">
+          <i class="fa-solid fa-house-chimney"></i> Expert House Painting Perth Specialists
+        </div>
+        <h1>House Painting Perth &ndash;</h1>
+       
+        
+       
+
+        <!-- Designer Paint Palette Bar -->
+        <div class="banner-swatch-bar">
+          <span class="swatch-label"><i class="fa-solid fa-palette" style="color: var(--brand-orange);"></i> Perth Home Designer Palettes:</span>
+          <div class="swatches-cluster">
+            <span class="swatch-chip"><span class="swatch-dot" style="background-color: #FAF7F2;"></span> Natural White</span>
+            <span class="swatch-chip"><span class="swatch-dot" style="background-color: #F4F5F6;"></span> Lexicon Quarter</span>
+            <span class="swatch-chip"><span class="swatch-dot" style="background-color: #383E42;"></span> Monument</span>
+            <span class="swatch-chip"><span class="swatch-dot" style="background-color: #CBCDCD;"></span> Tranquil Retreat</span>
+            <span class="swatch-chip"><span class="swatch-dot" style="background-color: #D62828;"></span> Heritage Crimson</span>
+            <span class="swatch-chip"><span class="swatch-dot" style="background-color: #003049;"></span> Deep Ocean</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="banner-bottom-stripe" style="position: absolute; bottom: 0; left: 0; right: 0; height: 5px; background: linear-gradient(90deg, #D62828 0%, #F77F00 25%, #FCBF49 50%, #0284C7 75%, #003049 100%);"></div>
+  </section>
+
+  <!-- ==========================================================================
+       SECTION 1: MAIN OVERVIEW & LEAD CONTENT (ABOUT-US STYLE)
+       ========================================================================== -->
+  <section class="intro-section">
+    <div class="container">
+      <div class="intro-grid">
+        <div class="intro-content">
+          <span class="section-eyebrow">Professional Perth House Painters</span>
+          <h2>Expert House Painting Perth &ndash; Interior and Exterior Painting Service</h2>
+          
+          <p class="intro-lead">
+            Pace Painting Service Perth provides professional house painting in Perth and surrounding suburbs, including interior painting, exterior painting and new home painting. We help homeowners refresh tired rooms, update exterior finishes and create a consistent look throughout their property.
+          </p>
+
+          <p>
+            A successful repaint starts with understanding your home, preparing the surfaces properly and choosing suitable paint for each area. Our experienced team brings care and attention to these details, with a focus on reliable service, clear communication and quality workmanship.
+          </p>
+          
+          <p>
+            Whether you are renovating, preparing to sell or simply ready for a change, we can help you plan your next painting project.
+          </p>
+          
+          <p style="color: var(--brand-orange); font-weight: 700; font-size: 1.05rem; margin-bottom: 24px;">
+            Call <a href="tel:0412548607" style="color: inherit; text-decoration: underline;">0412 548 607</a> or email <a href="mailto:tony@pacepainting.com.au" style="color: inherit; text-decoration: underline;">tony@pacepainting.com.au</a> to arrange a house painting quote.
+          </p>
+
+          <h3 style="font-family: 'Outfit', sans-serif; font-size: 1.35rem; font-weight: 700; color: var(--charcoal-900); margin: 24px 0 12px;">Professional House Painters for Your Perth Home</h3>
+
+          <p>
+            Your home&rsquo;s paintwork needs to suit both its appearance and everyday use. Busy living areas, quiet bedrooms and exposed exterior surfaces each have different requirements.
+          </p>
+
+          <p>
+            At Pace Painting Service Perth, we take the time to understand which areas need painting, the condition of the existing surfaces and the finish you want to achieve. This helps establish a clear scope, whether you need a single room refreshed or a complete house repaint.
+          </p>
+
+          <p>
+            We also understand that painting needs to fit around your household. Discussing access, furniture and timing before work begins makes it easier to organise the project and know what to expect.
+          </p>
+          
+          
+          
+          <div class="intro-actions">
+            <a href="tel:0412548607" class="btn btn-primary"><i class="fa-solid fa-phone"></i> Call 0412 548 607</a>
+            <a href="mailto:tony@pacepainting.com.au" class="btn btn-outline"><i class="fa-solid fa-envelope"></i> Email Us</a>
+          </div>
+        </div>
+
+        <div class="intro-visual-card">
+          <img src="https://pacepainting.com.au/wp-content/uploads/2026/11/perth-home-exterior.jpg" alt="Expert house painting in Perth by Pace Painting Service Perth" width="600" height="480">
+          <div class="intro-badge-overlay">
+            <i class="fa-solid fa-award"></i>
+            <div>
+              <strong>Dulux Accredited &bull; 7-Year Warranty</strong>
+              <span>Careful surface preparation &amp; premium washable sheens</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       TRUST STRIP (ABOUT-US STYLE)
+       ========================================================================== -->
+  <section class="trust-strip">
+    <div class="container trust-strip-grid">
+      <div class="trust-item">
+        <div class="trust-icon"><i class="fa-solid fa-broom"></i></div>
+        <div>
+          <div class="trust-title">Careful Preparation</div>
+          <div class="trust-sub">Flawless groundwork &amp; protection</div>
+        </div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon"><i class="fa-solid fa-house"></i></div>
+        <div>
+          <div class="trust-title">Interior &amp; Exterior</div>
+          <div class="trust-sub">Balanced schemes &amp; durable sheens</div>
+        </div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon"><i class="fa-solid fa-palette"></i></div>
+        <div>
+          <div class="trust-title">Dulux Colour Matching</div>
+          <div class="trust-sub">Practical colour guidance &amp; samples</div>
+        </div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon"><i class="fa-solid fa-file-invoice-dollar"></i></div>
+        <div>
+          <div class="trust-title">Free On-Site Quotes</div>
+          <div class="trust-sub">Clear, itemised scope &amp; pricing</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       SECTION 2: CORE HOUSE PAINTING SERVICES
+       ========================================================================== -->
+  <section class="section-wrap alt-bg">
+    <div class="content-box">
+     
+
+      <div class="services-mosaic">
+        <!-- CARD 1: INTERIOR -->
+        <div class="service-card">
+          <div class="service-card-thumb-wrap">
+            <img src="https://pacepainting.com.au/wp-content/uploads/2026/11/interior-paiting-10.jpeg" alt="Interior House Painting Perth" class="service-card-thumb" loading="lazy" width="400" height="240">
+            <span class="service-badge-tag">Interior Living</span>
+          </div>
+          <div class="service-card-body">
+            <div>
+              <h3>Interior House Painting</h3>
+              <p>Fresh interior paint can brighten a room, bring separate spaces together and replace colours that no longer suit your home. It is also an opportunity to address visible marks and minor surface imperfections as part of the agreed preparation.</p>
+              <p>Interior painting can include walls, ceilings, doors, frames and skirting boards. Choosing these elements together helps create a balanced result rather than leaving newly painted walls beside noticeably worn trims.</p>
+              <p style="margin-bottom: 0;">The right finish depends on the room. Hallways and family living areas may need a washable coating, while kitchens, bathrooms and laundries require products suited to their conditions. Colour, sheen and ease of maintenance all deserve consideration.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD 2: EXTERIOR -->
+        <div class="service-card">
+          <div class="service-card-thumb-wrap">
+            <img src="https://pacepainting.com.au/wp-content/uploads/2026/11/Strata-Painting-Perth-7.webp" alt="Exterior House Painting Perth" class="service-card-thumb" loading="lazy" width="400" height="240">
+            <span class="service-badge-tag">Exterior Facades</span>
+          </div>
+          <div class="service-card-body">
+            <div>
+              <h3>Exterior House Painting</h3>
+              <p>Exterior painting can refresh your home’s street appeal while helping maintain suitable painted surfaces. Preparation and product selection are particularly important where paintwork is exposed to sunlight, rain and changing weather.</p>
+              <p>For Perth homes, it is worth considering how exposed each part of the property is. A sheltered entrance may have different maintenance needs from a sunny wall or weathered timber feature.</p>
+              <p>Render, masonry, timber and previously painted surfaces require assessment before a coating system is selected. The existing condition also matters: faded but sound paintwork presents a different task from peeling paint or deteriorated surfaces.</p>
+              <p style="margin-bottom: 0;">When choosing exterior colours, consider permanent features such as roofing, brickwork, paving and window frames. A coordinated scheme can refresh the property while respecting its existing character.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD 3: NEW HOUSE -->
+        <div class="service-card">
+          <div class="service-card-thumb-wrap">
+            <img src="https://pacepainting.com.au/wp-content/uploads/2026/11/interior-paiting-10.jpg" alt="New House Painting Perth" class="service-card-thumb" loading="lazy" width="400" height="240">
+            <span class="service-badge-tag">New Builds</span>
+          </div>
+          <div class="service-card-body">
+            <div>
+              <h3>New House Painting</h3>
+              <p>Painting a new house helps establish the style of your home from the beginning. A coordinated palette can connect open-plan spaces, define bedrooms and complement your selected flooring and cabinetry.</p>
+              <p>New surfaces still need appropriate preparation, including sealing or priming where required by the substrate and paint system.</p>
+              <p style="margin-bottom: 0;">If you are organising new home painting, share your plans, preferred finishes and expected construction schedule. These details help clarify the scope and how painting will fit around other trades.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       SECTION 3: CAREFUL PREPARATION FOR A QUALITY FINISH
+       ========================================================================== -->
+  <section class="section-wrap">
+    <div class="content-box">
+      <div class="section-header">
+        <h2>Careful Preparation for a Quality Finish</h2>
+      </div>
+
+      <p style="font-size: 1.1rem; color: var(--charcoal-800); line-height: 1.8;">
+        Preparation has a direct effect on the appearance and performance of paintwork. Applying new paint over loose material, contamination or poorly finished repairs can leave problems visible beneath the fresh coating.
+      </p>
+
+      <p>The preparation required depends on the surface. As appropriate to the agreed work, it may include:</p>
+
+      <ul class="feature-bullets-list">
+        <li><i class="fa-solid fa-check"></i> Cleaning dirt, grease and surface contamination.</li>
+        <li><i class="fa-solid fa-check"></i> Removing loose or flaking paint.</li>
+        <li><i class="fa-solid fa-check"></i> Filling minor holes and imperfections.</li>
+        <li><i class="fa-solid fa-check"></i> Smoothing suitable repaired areas.</li>
+        <li><i class="fa-solid fa-check"></i> Applying compatible primers or sealers.</li>
+        <li><i class="fa-solid fa-check"></i> Protecting nearby floors, fittings and other surfaces.</li>
+      </ul>
+
+      <p>
+        Not every crack or stain is simply a painting issue. Recurring dampness, significant cracking or deteriorated material may need further assessment before repainting.
+      </p>
+
+      <p>
+        Identifying these concerns early helps establish realistic expectations and makes it clearer which work belongs in the painting quote.
+      </p>
+
+      <!-- CHOOSING PAINT COLOURS AND FINISHES -->
+      <div style="margin-top: 60px;">
+        <div class="section-header">
+          <h2>Choosing Paint Colours and Finishes</h2>
+        </div>
+
+        <p>
+          A colour should work with your home as a whole. Before choosing a shade, consider the features that will remain, including floors, kitchen finishes, tiles, furniture and window coverings.
+        </p>
+
+        <p>
+          Soft neutrals can provide a flexible backdrop, while stronger colours can add definition to a particular room or architectural feature. The best choice depends on your preferences, the available light and the character of the property.
+        </p>
+
+        <p>
+          For ideas, explore the <a href="https://www.dulux.com.au/colour" target="_blank" rel="noopener noreferrer">Dulux colour collection</a>, which includes colour families and interior and exterior schemes. Use these as inspiration, then check physical samples in your own home before confirming your selection.
+        </p>
+
+        <div class="values-grid">
+          <div class="value-card">
+            <h3>Look at Samples Throughout the Day</h3>
+            <p>Colours can appear different in morning light, afternoon sunlight and under artificial lighting. View samples at different times and alongside your existing finishes.</p>
+            <p style="margin-top: 10px; font-size: 0.94rem; color: var(--charcoal-600);">This is especially useful when choosing whites and neutrals, where subtle undertones can become more noticeable across a large wall.</p>
+          </div>
+
+          <div class="value-card">
+            <h3>Consider Practical Performance</h3>
+            <p>The sheen level affects how a painted surface looks, but product selection also matters. Washability, suitability for the substrate and maintenance requirements should be considered alongside colour.</p>
+            <p style="margin-top: 10px; font-size: 0.94rem; color: var(--charcoal-600);">Tell us how each area is used so we can discuss finishes that make sense for your household.</p>
+          </div>
+        </div>
+
+        <!-- SHOWCASE VISUAL HIGHLIGHT -->
+      
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       SECTION 4: HOW TO PLAN YOUR HOUSE PAINTING PROJECT (DARK ARCHITECTURAL ROADMAP)
+       ========================================================================== -->
+  <section class="section-wrap planning-dark-wrap">
+    <div class="content-box">
+      <div class="section-header" style="text-align: left; margin-bottom: 20px;">
+        <div style="display: inline-flex; align-items: center; gap: 8px; background: rgba(252, 191, 73, 0.15); border: 1px solid rgba(252, 191, 73, 0.3); padding: 5px 14px; border-radius: var(--radius-full); font-size: 0.82rem; font-weight: 800; color: #FCBF49; text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 12px;">
+          <i class="fa-solid fa-list-check"></i> Project Workflow
+        </div>
+        <h2>How to Plan Your House Painting Project</h2>
+      </div>
+
+      <p style="color: #CBD5E1; font-size: 1.08rem; max-width: 900px; margin-bottom: 30px;">
+        A clear plan helps avoid misunderstandings and keeps the focus on the result you want.
+      </p>
+
+      <div class="planning-grid">
+        <!-- STEP 1 -->
+        <div class="planning-card">
+          <div class="planning-step-num">01</div>
+          <h3>Identify the Areas to Be Painted</h3>
+          <p>Decide whether you need interior painting, exterior painting or both. For internal work, clarify whether ceilings, doors and trims are included as well as walls. If you have a budget in mind, identify your priorities so these can guide the discussion.</p>
+        </div>
+
+        <!-- STEP 2 -->
+        <div class="planning-card">
+          <div class="planning-step-num">02</div>
+          <h3>Discuss Condition and Access</h3>
+          <p>Mention peeling paint, staining, previous repairs or other visible concerns. Let us know whether the home is occupied and whether there are high ceilings, stairs or restricted access. These details help establish what needs to be assessed before a quote is prepared.</p>
+        </div>
+
+        <!-- STEP 3 -->
+        <div class="planning-card">
+          <div class="planning-step-num">03</div>
+          <h3> Review the Proposed Work</h3>
+          <p>Check that the quote describes the surfaces, preparation and painting work included. Ask about anything that is unclear, including exclusions and the proposed materials. An agreed scope gives you a practical basis for comparing quotes and reviewing the completed work.</p>
+        </div>
+
+        <!-- STEP 4 -->
+        <div class="planning-card">
+          <div class="planning-step-num">04</div>
+          <h3> Confirm Timing and Care Instructions</h3>
+          <p>Discuss your preferred schedule and any deadlines before booking. Exterior work may need flexibility for suitable weather. At completion, ask about drying and curing times, cleaning recommendations and how to care for the selected finish.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       SECTION 5: HOW MUCH DOES HOUSE PAINTING COST IN PERTH?
+       ========================================================================== -->
+  <section class="section-wrap">
+    <div class="content-box">
+      <div class="section-header">
+        <h2>How Much Does House Painting Cost in Perth?</h2>
+      </div>
+
+      <p style="font-size: 1.05rem; line-height: 1.75; color: var(--charcoal-800);">
+        House painting costs in Perth depend on the work involved, rather than the number of bedrooms alone. Surface condition, preparation, access and the areas included can all affect the quote.
+      </p>
+
+      <p>
+        Two houses of a similar size may require very different amounts of work. One may need a straightforward wall repaint, while another includes ceilings, detailed trims and substantial preparation.
+      </p>
+
+      <p style="font-weight: 700; color: var(--charcoal-900); margin-bottom: 8px;">Key cost factors include:</p>
+      
+      <ul class="feature-bullets-list">
+        <li><i class="fa-solid fa-circle-check"></i> The size and number of areas being painted.</li>
+        <li><i class="fa-solid fa-circle-check"></i> Interior or exterior surface condition.</li>
+        <li><i class="fa-solid fa-circle-check"></i> Preparation and agreed minor repairs.</li>
+        <li><i class="fa-solid fa-circle-check"></i> Whether ceilings, doors and woodwork are included.</li>
+        <li><i class="fa-solid fa-circle-check"></i> Height and access requirements.</li>
+        <li><i class="fa-solid fa-circle-check"></i> Selected products and coating specifications.</li>
+      </ul>
+
+      <p>
+        When comparing prices, compare the scope as well. A lower total may reflect fewer surfaces, different materials or less preparation.
+      </p>
+
+      <p>
+        For a quote suited to your property, contact our painting team with your suburb, project details and preferred timing.
+      </p>
+
+      <!-- REPAINTING BEFORE SELLING OR RENTING -->
+      <div style="margin-top: 50px;">
+        <div class="section-header">
+          <h2>Repainting Before Selling or Renting</h2>
+        </div>
+
+        <p>
+          Painting can help a property present more consistently by refreshing worn surfaces and replacing mismatched colours.
+        </p>
+
+        <div class="market-prep-grid">
+          <div class="market-card">
+            <div class="market-card-icon">
+              <i class="fa-solid fa-tags"></i>
+            </div>
+            <h3>Pre-Sale Property Presentation</h3>
+            <p>Before selling, consider the areas buyers will notice first, such as the entrance, main living spaces and street-facing exterior. A cohesive finish can also help the property look well presented in photographs.</p>
+          </div>
+
+          <div class="market-card">
+            <div class="market-card-icon amber">
+              <i class="fa-solid fa-key"></i>
+            </div>
+            <h3>Rental Property Maintenance</h3>
+            <p>For rental homes, practical priorities often include suitable washable finishes, straightforward maintenance and timing between tenancies.</p>
+          </div>
+        </div>
+
+        <p style="margin-top: 24px;">
+          The extent of the work should reflect the property’s condition and your budget. A targeted repaint may be sufficient, while more widespread wear may justify a broader project. Painting can improve presentation, but it does not guarantee a particular sale price or rental return.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       SECTION 6: WHY CHOOSE PACE PAINTING SERVICE PERTH?
+       ========================================================================== -->
+  <section class="section-wrap alt-bg">
+    <div class="content-box">
+      <div class="section-header">
+        <h2>Why Choose Pace Painting Service Perth?</h2>
+      </div>
+
+      <p style="font-size: 1.05rem; line-height: 1.75; color: var(--charcoal-800);">
+        Choosing house painters involves more than selecting a colour or comparing prices. You want people who listen, explain the work and respect your home.
+      </p>
+
+      <p>
+        Pace Painting Service Perth focuses on careful workmanship and professional service, from the initial discussion through to the finished paintwork.
+      </p>
+
+      <p style="font-weight: 700; color: var(--charcoal-900); margin-top: 20px; margin-bottom: 10px;">
+        Our approach centres on:
+      </p>
+
+      <div class="values-grid">
+        <div class="value-card">
+          <h3>Understanding your priorities</h3>
+          <p>Planning around the areas and outcomes that matter to you.</p>
+        </div>
+
+        <div class="value-card">
+          <h3>Attention to detail</h3>
+          <p>Considering preparation, suitable coatings and finishing work.</p>
+        </div>
+
+        <div class="value-card">
+          <h3>Clear communication</h3>
+          <p>Discussing the scope and practical arrangements.</p>
+        </div>
+
+        <div class="value-card">
+          <h3>Respect for your property</h3>
+          <p>Taking care around your home and belongings.</p>
+        </div>
+
+        <div class="value-card" style="grid-column: 1 / -1;">
+          <h3>Customer satisfaction</h3>
+          <p>Working towards the result agreed for your project.</p>
+        </div>
+      </div>
+
+      <p style="margin-top: 28px; font-size: 1.02rem; color: var(--charcoal-700);">
+        Learn more about <a href="https://pacepainting.com.au/why-choose-us/">why choose Pace Painting</a> and browse our <a href="https://pacepainting.com.au/our-projects/">painting work</a> as you consider the possibilities for your home.
+      </p>
+
+      <!-- SHOWCASE CRAFTSMANSHIP SPLIT -->
+     
+
+      <!-- SERVICE SUBURBS -->
+      <div style="margin-top: 55px;">
+        <div class="section-header">
+          <h2>Servicing Perth and Surrounding Suburbs</h2>
+        </div>
+
+        <p>
+          We provide house painting across Perth and surrounding suburbs, including Queens Park, Cannington, Victoria Park, Riverton, Belmont, Bayswater and Morley.
+        </p>
+
+        <p>
+          Whether you have an established family home, a recently renovated property or a new house, include your location when enquiring. This helps us discuss access and project arrangements.
+        </p>
+
+        <ul class="suburbs-grid">
+          <li>Queens Park</li>
+          <li>Cannington</li>
+          <li>Victoria Park</li>
+          <li>Riverton</li>
+          <li>Belmont</li>
+          <li>Bayswater</li>
+          <li>Morley</li>
+          <li>Perth CBD</li>
+          <li>South Perth</li>
+          <li>Como</li>
+          <li>Applecross</li>
+          <li>Booragoon</li>
+          <li>Thornlie</li>
+          <li>Southern River</li>
+        </ul>
+
+        <p style="margin-top: 20px;">
+          Check our <a href="https://pacepainting.com.au/area-we-service/">Perth service areas</a> for further locations, or contact us to discuss your property.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       SECTION 7: HOUSE PAINTING PERTH: FREQUENTLY ASKED QUESTIONS
+       ========================================================================== -->
+  <section class="section-wrap">
+    <div class="content-box">
+      <div class="section-header text-center">
+        <h2 style="text-align:center">House Painting Perth: Frequently Asked Questions</h2>
+      </div>
+
+      <div class="faq-accordion-wrap" id="faqAccordion">
+        <!-- ITEM 1 -->
+        <div class="faq-accordion-item active">
+          <button class="faq-accordion-header" aria-expanded="true">
+            <span class="faq-q-badge">Q1</span>
+            <span class="faq-accordion-title">How long does house painting take?</span>
+            <span class="faq-accordion-icon"><i class="fa-solid fa-chevron-down"></i></span>
+          </button>
+          <div class="faq-accordion-body" style="max-height: 400px;">
+            <div class="faq-accordion-inner">
+              The timeframe depends on the size of the project, preparation, access and coating requirements. A single-room refresh differs considerably from a full interior and exterior repaint. Exterior schedules also depend on suitable weather. Discuss your preferred dates when requesting a quote.
+            </div>
+          </div>
+        </div>
+
+        <!-- ITEM 2 -->
+        <div class="faq-accordion-item">
+          <button class="faq-accordion-header" aria-expanded="false">
+            <span class="faq-q-badge">Q2</span>
+            <span class="faq-accordion-title">Can I stay at home during painting?</span>
+            <span class="faq-accordion-icon"><i class="fa-solid fa-chevron-down"></i></span>
+          </button>
+          <div class="faq-accordion-body">
+            <div class="faq-accordion-inner">
+              In many cases, painting can be organised around an occupied home, but this depends on the work involved. Access to bedrooms, ventilation and use of shared spaces need consideration. Tell us about your household’s requirements before the schedule is agreed.
+            </div>
+          </div>
+        </div>
+
+        <!-- ITEM 3 -->
+        <div class="faq-accordion-item">
+          <button class="faq-accordion-header" aria-expanded="false">
+            <span class="faq-q-badge">Q3</span>
+            <span class="faq-accordion-title">How many coats of paint are needed?</span>
+            <span class="faq-accordion-icon"><i class="fa-solid fa-chevron-down"></i></span>
+          </button>
+          <div class="faq-accordion-body">
+            <div class="faq-accordion-inner">
+              The required coating system depends on the surface, existing paint, colour change and selected product. Some areas may need primer or sealer as well as topcoats. The quote should explain the proposed work rather than assume every surface needs the same treatment.
+            </div>
+          </div>
+        </div>
+
+        <!-- ITEM 4 -->
+        <div class="faq-accordion-item">
+          <button class="faq-accordion-header" aria-expanded="false">
+            <span class="faq-q-badge">Q4</span>
+            <span class="faq-accordion-title">Can you help with colour selection?</span>
+            <span class="faq-accordion-icon"><i class="fa-solid fa-chevron-down"></i></span>
+          </button>
+          <div class="faq-accordion-body">
+            <div class="faq-accordion-inner">
+              Yes, discuss your ideas and preferences with our team. Bring examples of colours you like and consider the flooring, cabinetry and other finishes that will stay. Checking samples in the actual space helps you make a more confident decision.
+            </div>
+          </div>
+        </div>
+
+        <!-- ITEM 5 -->
+        <div class="faq-accordion-item">
+          <button class="faq-accordion-header" aria-expanded="false">
+            <span class="faq-q-badge">Q5</span>
+            <span class="faq-accordion-title">When should exterior paintwork be assessed?</span>
+            <span class="faq-accordion-icon"><i class="fa-solid fa-chevron-down"></i></span>
+          </button>
+          <div class="faq-accordion-body">
+            <div class="faq-accordion-inner">
+              Peeling, flaking, chalking and noticeable deterioration are reasons to have the surface assessed. The appropriate timing for repainting depends on the substrate, previous coating and exposure. Addressing the cause of a problem is important before applying fresh paint.
+            </div>
+          </div>
+        </div>
+
+        <!-- ITEM 6 -->
+        <div class="faq-accordion-item">
+          <button class="faq-accordion-header" aria-expanded="false">
+            <span class="faq-q-badge">Q6</span>
+            <span class="faq-accordion-title">What should I include in a quote enquiry?</span>
+            <span class="faq-accordion-icon"><i class="fa-solid fa-chevron-down"></i></span>
+          </button>
+          <div class="faq-accordion-body">
+            <div class="faq-accordion-inner">
+              Provide your suburb, the areas you want painted and a brief description of their condition. Mention whether the home is occupied, any access limitations and your preferred timing. Photographs or building plans can help explain the project.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       SECTION 8: REQUEST YOUR HOUSE PAINTING QUOTE
+       ========================================================================== -->
+  <section class="section-wrap alt-bg" style="padding-bottom: 90px;">
+    <div class="content-box">
+      <div class="cta-banner-wrap">
+        <h2>Request Your House Painting Quote</h2>
+        <p>
+          Ready to refresh your home? Pace Painting Service Perth can help with interior, exterior and new house painting across Perth and surrounding suburbs.
+        </p>
+        <p style="color: #E2E8F0; font-size: 1.05rem;">
+          Talk to us about your ideas, the condition of your paintwork and the finish you would like to achieve.
+        </p>
+
+        <p style="text-align:center; color: #FCBF49; font-weight: 700; font-size: 1.15rem; margin: 20px 0;">
+          Phone: <a href="tel:0412548607" style="color: inherit; text-decoration: underline;">0412 548 607</a> &bull; Email: <a href="mailto:tony@pacepainting.com.au" style="color: inherit; text-decoration: underline;">tony@pacepainting.com.au</a>
+        </p>
+
+        <p style="color: #E2E8F0; font-size: 1rem; margin-bottom: 24px;">
+          Arrange your house painting quote and take the next step towards a freshly painted home.
+        </p>
+
+        <div class="cta-actions">
+          <a href="tel:0412548607" class="btn-hero-primary"><i class="fa-solid fa-phone"></i>  0412 548 607</a>
+          <a href="mailto:tony@pacepainting.com.au" class="btn-hero-secondary"><i class="fa-solid fa-envelope"></i>  tony@pacepainting.com.au</a>
+          <a href="https://pacepainting.com.au/contact-us/" class="btn-hero-secondary"><i class="fa-solid fa-calendar-check"></i> Arrange Your Quote</a>
+        </div>
+      </div>
+
+      
+    </div>
+  </section>
+
+</div>
+
+<script>
+(function() {
+  function initAccordions() {
+    var accordionHeaders = document.querySelectorAll('.pace-page-wrapper .faq-accordion-header');
+    if (!accordionHeaders || accordionHeaders.length === 0) return;
+
+    accordionHeaders.forEach(function(header) {
+      if (header.getAttribute('aria-expanded') === 'true') {
+        var initiallyOpen = header.closest('.faq-accordion-item');
+        var initiallyOpenBody = initiallyOpen && initiallyOpen.querySelector('.faq-accordion-body');
+        if (initiallyOpenBody) initiallyOpenBody.style.maxHeight = initiallyOpenBody.scrollHeight + 'px';
+      }
+
+      header.onclick = function(e) {
+        e.preventDefault();
+        var item = this.closest('.faq-accordion-item');
+        if (!item) return;
+
+        var content = item.querySelector('.faq-accordion-body');
+        var isOpen = item.classList.contains('active');
+
+        var siblings = item.parentElement.querySelectorAll('.faq-accordion-item');
+        siblings.forEach(function(otherItem) {
+          if (otherItem !== item) {
+            otherItem.classList.remove('active');
+            var btn = otherItem.querySelector('.faq-accordion-header');
+            if (btn) btn.setAttribute('aria-expanded', 'false');
+            var c = otherItem.querySelector('.faq-accordion-body');
+            if (c) c.style.maxHeight = null;
+          }
+        });
+
+        if (isOpen) {
+          item.classList.remove('active');
+          this.setAttribute('aria-expanded', 'false');
+          if (content) content.style.maxHeight = null;
+        } else {
+          item.classList.add('active');
+          this.setAttribute('aria-expanded', 'true');
+          if (content) content.style.maxHeight = content.scrollHeight + 'px';
+        }
+      };
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initAccordions);
+  } else {
+    initAccordions();
+  }
+})();
+</script>

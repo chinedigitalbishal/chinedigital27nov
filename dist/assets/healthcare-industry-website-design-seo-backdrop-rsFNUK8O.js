@@ -1,0 +1,1 @@
+var e=`/assets/healthcare-industry-website-design-seo-backdrop-DArUAaOn.webp`;export{e as t};

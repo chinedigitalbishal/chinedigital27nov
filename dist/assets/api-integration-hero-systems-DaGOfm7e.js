@@ -1,0 +1,1 @@
+var e=`/assets/api-integration-hero-systems-CfHCD614.webp`;export{e as t};

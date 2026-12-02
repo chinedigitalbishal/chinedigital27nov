@@ -1,0 +1,1 @@
+var e=`/assets/services-cloud-hosting-B0-q2sb6.webp`;export{e as t};

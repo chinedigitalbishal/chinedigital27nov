@@ -1,0 +1,1 @@
+var e=`/assets/api-integration-workflow-sync-BYLCsdai.webp`;export{e as t};

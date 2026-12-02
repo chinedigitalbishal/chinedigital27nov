@@ -1,0 +1,1 @@
+var e=`/assets/wordpress-website-development-woocommerce-dashboard-DyMj5otX.webp`;export{e as t};

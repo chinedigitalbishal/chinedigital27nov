@@ -1,0 +1,1 @@
+var e=`/assets/chine-digital-portfolio-abundanthotwater-BxZAANav.webp`;export{e as t};

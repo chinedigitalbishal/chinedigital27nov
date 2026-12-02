@@ -1,0 +1,1 @@
+var e=`/assets/ecommerce-seo-ai-discovery-Dw4fdIBm.webp`;export{e as t};

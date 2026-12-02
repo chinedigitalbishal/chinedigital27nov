@@ -1,0 +1,1 @@
+var e=`/assets/about-goldcoast-agency-hq-DICdbO0x.webp`;export{e as t};
