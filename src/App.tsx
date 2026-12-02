@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
 import { FuturisticBackground } from './components/FuturisticBackground';
+import { GoogleReviewsSection } from './components/GoogleReviewsSection';
 import { PageRoute, PortfolioProject } from './types';
 import type { VerifiedPaymentReceipt } from './services/paypalClient';
 import {
@@ -21,6 +22,7 @@ const loadServiceDetailPage = () => import('./pages/ServiceDetailPage').then((m)
 const loadPhpWebsiteDevelopmentPage = () => import('./pages/PhpWebsiteDevelopmentPage').then((m) => ({ default: m.PhpWebsiteDevelopmentPage }));
 const loadPortfolioPage = () => import('./pages/PortfolioPage').then((m) => ({ default: m.PortfolioPage }));
 const loadCaseStudiesPage = () => import('./pages/CaseStudiesPage').then((m) => ({ default: m.CaseStudiesPage }));
+const loadReviewsTestimonialsPage = () => import('./pages/ReviewsTestimonialsPage').then((m) => ({ default: m.ReviewsTestimonialsPage }));
 const loadFaqsPage = () => import('./pages/FaqsPage').then((m) => ({ default: m.FaqsPage }));
 const loadContactPage = () => import('./pages/ContactPage').then((m) => ({ default: m.ContactPage }));
 const loadMakePaymentPage = () => import('./pages/MakePaymentPage').then((m) => ({ default: m.MakePaymentPage }));
@@ -41,6 +43,7 @@ const ServiceDetailPage = React.lazy(loadServiceDetailPage);
 const PhpWebsiteDevelopmentPage = React.lazy(loadPhpWebsiteDevelopmentPage);
 const PortfolioPage = React.lazy(loadPortfolioPage);
 const CaseStudiesPage = React.lazy(loadCaseStudiesPage);
+const ReviewsTestimonialsPage = React.lazy(loadReviewsTestimonialsPage);
 const FaqsPage = React.lazy(loadFaqsPage);
 const ContactPage = React.lazy(loadContactPage);
 const MakePaymentPage = React.lazy(loadMakePaymentPage);
@@ -55,6 +58,8 @@ const VALID_ROUTES: string[] = [
   'services',
   'portfolio',
   'case-studies',
+  'reviews',
+  'testimonials',
   'faqs',
   'contact',
   'make-payment',
@@ -112,6 +117,22 @@ function resolveRouteAlias(rawSlugInput: string): string {
     return 'payment-failed';
   }
   if (rawSlug === 'faq' || rawSlug === 'faqs') return 'faqs';
+  if (
+    rawSlug === 'reviews' ||
+    rawSlug === 'review' ||
+    rawSlug === 'google-reviews' ||
+    rawSlug === 'client-reviews'
+  ) {
+    return 'reviews';
+  }
+  if (
+    rawSlug === 'testimonials' ||
+    rawSlug === 'testimonial' ||
+    rawSlug === 'video-testimonials' ||
+    rawSlug === 'client-testimonials'
+  ) {
+    return 'testimonials';
+  }
   if (rawSlug === 'google-ads-gold-coast') return 'google-ads';
   if (rawSlug === 'digital-services-gold-coast') return 'services';
   if (rawSlug === 'custom-software-development-gold-coast') {
@@ -321,6 +342,12 @@ function getRoutePath(route: PageRoute): string {
   if (route === 'case-studies') {
     return '/case-studies/';
   }
+  if (route === 'reviews') {
+    return '/reviews/';
+  }
+  if (route === 'testimonials') {
+    return '/testimonials/';
+  }
   if (route === 'faqs') {
     return '/faqs/';
   }
@@ -366,6 +393,8 @@ if (typeof window !== 'undefined') {
   } else {
     if (
       initial !== 'case-studies' &&
+      initial !== 'reviews' &&
+      initial !== 'testimonials' &&
       initial !== 'service-industries' &&
       initial !== 'faqs' &&
       initial !== 'make-payment' &&
@@ -378,6 +407,7 @@ if (typeof window !== 'undefined') {
     else if (initial === 'services') void loadServicesPage();
     else if (initial === 'portfolio') void loadPortfolioPage();
     else if (initial === 'case-studies') void loadCaseStudiesPage();
+    else if (initial === 'reviews' || initial === 'testimonials') void loadReviewsTestimonialsPage();
     else if (initial === 'faqs') void loadFaqsPage();
     else if (initial === 'contact') void loadContactPage();
     else if (initial === 'make-payment') void loadMakePaymentPage();
@@ -448,6 +478,10 @@ export default function App() {
       portfolio: 'Web Design Portfolio Gold Coast | Chine Digital',
       'case-studies':
         'Web Design & Digital Marketing Case Studies | Chine Digital',
+      reviews:
+        'Verified 5-Star Google Client Reviews | Chine Digital Gold Coast',
+      testimonials:
+        'Client Video Testimonials & Google Reviews | Chine Digital',
       faqs: 'Gold Coast Digital Agency FAQs: Web, SEO & AI | Chine Digital',
       'industries-cleaning':
         'Cleaning Company Website Design Gold Coast | Chine Digital',
@@ -483,6 +517,16 @@ export default function App() {
         metaDescriptionTag.setAttribute(
           'content',
           "Explore Chine Digital's web design and digital marketing projects across the Gold Coast, Brisbane, Perth and Geelong. See our work for Australian businesses."
+        );
+      } else if (currentRoute === 'reviews') {
+        metaDescriptionTag.setAttribute(
+          'content',
+          'Read verified 5-star Google client reviews for Chine Digital from Australian business owners across roofing, solar, painting, and digital marketing.'
+        );
+      } else if (currentRoute === 'testimonials') {
+        metaDescriptionTag.setAttribute(
+          'content',
+          'Watch real client video testimonials on YouTube and read verified 5-star Google reviews for Chine Digital across Australia.'
         );
       } else if (currentRoute === 'faqs') {
         metaDescriptionTag.setAttribute(
@@ -842,6 +886,11 @@ export default function App() {
           'content',
           'web design case studies Gold Coast, digital marketing case studies Australia, web design portfolio Gold Coast, website development projects, Gold Coast digital agency projects'
         );
+      } else if (currentRoute === 'reviews' || currentRoute === 'testimonials') {
+        metaKeywordsTag.setAttribute(
+          'content',
+          'Chine Digital reviews, Chine Digital Google reviews, Chine Digital testimonials, Gold Coast web design reviews, SEO agency testimonials Australia'
+        );
       } else if (currentRoute === 'industries-cleaning') {
         metaKeywordsTag.setAttribute(
           'content',
@@ -1040,6 +1089,8 @@ export default function App() {
           currentRoute !== 'home2' &&
           currentRoute !== 'home3' &&
           currentRoute !== 'case-studies' &&
+          currentRoute !== 'reviews' &&
+          currentRoute !== 'testimonials' &&
           currentRoute !== 'service-industries' &&
           currentRoute !== 'faqs' &&
           currentRoute !== 'make-payment' &&
@@ -1123,6 +1174,14 @@ export default function App() {
           />
         )}
 
+        {(currentRoute === 'reviews' || currentRoute === 'testimonials') && (
+          <ReviewsTestimonialsPage
+            initialFocus={currentRoute === 'testimonials' ? 'testimonials' : 'reviews'}
+            onNavigate={handleNavigate}
+            onOpenEstimator={() => setIsEstimatorOpen(true)}
+          />
+        )}
+
         {currentRoute === 'faqs' && (
           <FaqsPage
             onNavigate={handleNavigate}
@@ -1156,6 +1215,14 @@ export default function App() {
           />
         )}
         </React.Suspense>
+
+        {currentRoute !== 'home' &&
+          currentRoute !== 'home2' &&
+          currentRoute !== 'home3' &&
+          currentRoute !== 'reviews' &&
+          currentRoute !== 'testimonials' && (
+          <GoogleReviewsSection onNavigate={handleNavigate} />
+        )}
       </main>
 
       {/* Executive Footer */}

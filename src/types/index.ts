@@ -6,6 +6,8 @@ export type CoreRoute =
   | 'services'
   | 'portfolio'
   | 'case-studies'
+  | 'reviews'
+  | 'testimonials'
   | 'faqs'
   | 'contact'
   | 'make-payment'

@@ -2,6 +2,7 @@ import React, { useEffect, useRef } from 'react';
 import { ArrowUpRight, Binary, Cpu, Terminal } from 'lucide-react';
 import { PageRoute } from '../types';
 import type { FloatingTechLogo } from './heroTechIcons';
+import { countSyntaxChars, TypedCodeLines } from './TypedCodeLines';
 
 interface HeroMatrixRainBackdropProps {
   accentHex: string;
@@ -11,6 +12,7 @@ interface HeroMatrixRainBackdropProps {
 interface HeroMatrixCodingCoreProps {
   activeTech: FloatingTechLogo;
   inView?: boolean;
+  typedChars?: number;
   onNavigate: (route: PageRoute) => void;
 }
 
@@ -232,9 +234,12 @@ export const HeroMatrixRainBackdrop: React.FC<HeroMatrixRainBackdropProps> = ({
  */
 export const HeroMatrixCodingCore: React.FC<HeroMatrixCodingCoreProps> = ({
   activeTech,
+  typedChars = Number.MAX_SAFE_INTEGER,
   onNavigate,
 }) => {
   const previewLines = activeTech.codeLines.slice(0, 4);
+  const previewTotalChars = countSyntaxChars(previewLines);
+  const previewReady = typedChars >= previewTotalChars;
 
   return (
     <div className="relative w-full h-[360px] sm:h-[430px] lg:h-[470px] flex items-end justify-center select-none">
@@ -295,23 +300,16 @@ export const HeroMatrixCodingCore: React.FC<HeroMatrixCodingCoreProps> = ({
 
             {/* Synced Active Tech Code Execution Stream */}
             <div className="relative z-10 space-y-0.5">
-              {previewLines.map((tokens, idx) => (
-                <div
-                  key={`matrix-line-${activeTech.id}-${idx}`}
-                  className="flex items-start gap-2.5 whitespace-pre overflow-hidden"
-                >
-                  <span className="text-[#00FF9C]/55 select-none w-4 text-right tabular-nums shrink-0">
-                    {String(idx + 1).padStart(2, '0')}
-                  </span>
-                  <span className="truncate">
-                    {tokens.map((tok, ti) => (
-                      <span key={ti} style={{ color: tok.color }}>
-                        {tok.text}
-                      </span>
-                    ))}
-                  </span>
-                </div>
-              ))}
+              <TypedCodeLines
+                techId={activeTech.id}
+                lines={previewLines}
+                visibleChars={typedChars}
+                cursorColor="#00FF9C"
+                keyPrefix="matrix-line"
+                rowClassName="flex items-start gap-2.5 whitespace-pre overflow-hidden min-h-[1.65em]"
+                lineNumberActiveClass="text-[#00FF9C]/55 select-none w-4 text-right tabular-nums shrink-0"
+                lineNumberIdleClass="text-[#00FF9C]/20 select-none w-4 text-right tabular-nums shrink-0"
+              />
             </div>
 
             {/* Matrix Compile Console Footer Strip */}
@@ -325,10 +323,16 @@ export const HeroMatrixCodingCore: React.FC<HeroMatrixCodingCoreProps> = ({
               <div className="flex items-center justify-between text-[9.5px] text-[#94A3B8]">
                 <span className="inline-flex items-center gap-1.5 text-[#A7F3D0]">
                   <Cpu className="w-3 h-3 text-[#18D5FF]" />
-                  <span>Matrix Core Compiled</span>
+                  <span>{previewReady ? 'Matrix Core Compiled' : 'Typing Matrix Core...'}</span>
                 </span>
-                <span className="px-1.5 py-0.2 rounded bg-emerald-500/15 border border-emerald-400/35 text-emerald-300 font-semibold">
-                  READY
+                <span
+                  className={`px-1.5 py-0.2 rounded border font-semibold transition-colors ${
+                    previewReady
+                      ? 'bg-emerald-500/15 border-emerald-400/35 text-emerald-300'
+                      : 'bg-cyan-500/15 border-cyan-400/35 text-cyan-300'
+                  }`}
+                >
+                  {previewReady ? 'READY' : 'LIVE'}
                 </span>
               </div>
             </div>

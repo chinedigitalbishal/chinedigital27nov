@@ -81,6 +81,18 @@ export const LegalAndSitemapModals: React.FC<LegalModalProps> = ({
     <priority>0.85</priority>
   </url>
   <url>
+    <loc>https://chinedigital.com.au/reviews/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://chinedigital.com.au/testimonials/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
     <loc>https://chinedigital.com.au/faqs/</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
@@ -286,6 +298,8 @@ Sitemap: https://chinedigital.com/sitemap.xml
                   { name: 'Web Support & Care', route: 'service-support' as PageRoute },
                   { name: 'Web Design Portfolio', route: 'portfolio' as PageRoute },
                   { name: 'Case Studies', route: 'case-studies' as PageRoute },
+                  { name: 'Google Reviews', route: 'reviews' as PageRoute },
+                  { name: 'Video Testimonials', route: 'testimonials' as PageRoute },
                   { name: 'FAQs', route: 'faqs' as PageRoute },
                   { name: 'Industries We Serve', route: 'service-industries' as PageRoute },
                   { name: 'Cleaning Website Design', route: 'industries-cleaning' as PageRoute },

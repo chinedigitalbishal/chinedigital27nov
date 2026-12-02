@@ -95,6 +95,8 @@ const IMPORTANT_LINKS: { label: string; route?: PageRoute; sectionId?: string; b
   { label: 'Services Directory', route: 'services' },
   { label: 'Client Portfolio', route: 'portfolio' },
   { label: 'Case Studies', route: 'case-studies', badge: 'Proof' },
+  { label: 'Google Reviews', route: 'reviews', badge: '5.0★' },
+  { label: 'Video Testimonials', route: 'testimonials', badge: '17' },
   { label: 'FAQs', route: 'faqs' },
   { label: 'Blog & Insights', sectionId: 'insights-section' },
   { label: 'Make Payment', route: 'make-payment', badge: 'Pay' },

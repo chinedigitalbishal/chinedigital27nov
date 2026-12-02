@@ -11,13 +11,11 @@ import {
   Rocket,
   Send,
   ShieldCheck,
-  Star,
   X,
 } from 'lucide-react';
 import { PageRoute, PortfolioProject } from '../types';
 import {
   BRAND_INFO,
-  CLIENT_REVIEWS,
   PORTFOLIO_PROJECTS,
   WHY_CHOOSE_US,
   WORKING_PROCESS,
@@ -29,6 +27,7 @@ import {
   seoMarketingWorkImg,
 } from '../data/coreServices';
 import { HeroDeveloperStudio } from '../components/HeroDeveloperStudio';
+import { GoogleReviewsSection } from '../components/GoogleReviewsSection';
 import {
   HeroMatrixCodingCore,
   HeroMatrixRainBackdrop,
@@ -460,10 +459,11 @@ export const HomePage: React.FC<HomePageProps> = ({
                   renderBackdropLayer={({ activePaletteHex, inView }) => (
                     <HeroMatrixRainBackdrop accentHex={activePaletteHex} inView={inView} />
                   )}
-                  renderCenterStage={({ activeTech, inView }) => (
+                  renderCenterStage={({ activeTech, inView, typedChars }) => (
                     <HeroMatrixCodingCore
                       activeTech={activeTech}
                       inView={inView}
+                      typedChars={typedChars}
                       onNavigate={onNavigate}
                     />
                   )}
@@ -956,42 +956,13 @@ export const HomePage: React.FC<HomePageProps> = ({
          ===================================================================== */}
       <section id="insights-section" className="py-20 sm:py-24 bg-[#0B1120] overflow-hidden w-full max-w-full">
         <div className={`${SITE_CONTAINER} space-y-20`}>
-          {/* Genuine Client Reviews */}
-          <div>
-            <div className="max-w-2xl space-y-3 mb-10">
-              <div className="text-xs sm:text-sm font-semibold tracking-wider uppercase text-[#00D4FF]">
-                Client Reviews
-              </div>
-              <h2 className="text-3xl sm:text-4xl font-extrabold font-['Outfit'] tracking-tight text-white">
-                Trusted by Businesses Across{' '}
-                <span className="chine-gradient-text">Queensland &amp; Australia</span>
-              </h2>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {CLIENT_REVIEWS.map((review, idx) => (
-                <blockquote
-                  key={idx}
-                  className="chine-3d-monolith rounded-2xl p-6 sm:p-7 flex flex-col justify-between gap-6"
-                >
-                  <div className="space-y-4">
-                    <div className="flex items-center gap-1 text-[#00D4FF]" aria-label="5 out of 5 stars">
-                      {Array.from({ length: review.rating }).map((_, sIdx) => (
-                        <Star key={sIdx} className="w-4 h-4 fill-current" />
-                      ))}
-                    </div>
-                    <p className="text-sm sm:text-base text-white/90 leading-relaxed">
-                      &ldquo;{review.quote}&rdquo;
-                    </p>
-                  </div>
-                  <footer className="pt-4 border-t border-white/10 flex items-center justify-between text-xs">
-                    <span className="font-semibold text-white">{review.client}</span>
-                    <span className="text-[#AAB5C8]">{review.source}</span>
-                  </footer>
-                </blockquote>
-              ))}
-            </div>
-          </div>
+          {/* Genuine 5-Star Google Client Reviews */}
+          <GoogleReviewsSection
+            onNavigate={onNavigate}
+            variant="grid"
+            sectionId="reviews-section"
+            className="!border-t-0 !bg-transparent !py-0"
+          />
 
           {/* Insights & Practical Digital Guides */}
           <div>

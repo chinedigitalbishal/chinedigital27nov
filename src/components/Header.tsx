@@ -21,6 +21,8 @@ import {
   Phone,
   Mail,
   ShieldCheck,
+  Star,
+  Youtube,
   Zap,
 } from 'lucide-react';
 import { ChineLogo } from './ChineLogo';
@@ -228,6 +230,9 @@ export const Header: React.FC<HeaderProps> = ({
       !isMarketingActive &&
       (currentRoute.startsWith('service-') ||
         (ALL_SUB_SERVICE_ROUTES as string[]).includes(currentRoute)));
+
+  const isReviewsActive =
+    currentRoute === 'reviews' || currentRoute === 'testimonials';
 
   const headerBgClass =
     isScrolled || openDropdownKey !== null || mobileMenuOpen
@@ -705,7 +710,73 @@ export const Header: React.FC<HeaderProps> = ({
               Case Studies
             </button>
 
-            {/* 10. Blog */}
+            {/* 10. Reviews & Testimonials (Dropdown) */}
+            <div
+              className="relative"
+              onMouseEnter={() => openDropdown('reviews')}
+              onMouseLeave={scheduleCloseDropdown}
+            >
+              <button
+                type="button"
+                onClick={() => {
+                  clearCloseTimer();
+                  setOpenDropdownKey((prev) => (prev === 'reviews' ? null : 'reviews'));
+                }}
+                className={`flex items-center gap-1 transition-colors cursor-pointer py-1.5 px-2 rounded-lg whitespace-nowrap ${isReviewsActive || openDropdownKey === 'reviews'
+                  ? 'text-[#00D4FF] font-semibold bg-[#1677FF]/15'
+                  : 'hover:text-white hover:bg-white/5'
+                  }`}
+                aria-expanded={openDropdownKey === 'reviews'}
+              >
+                <span>Reviews</span>
+                <ChevronDown
+                  className={`w-3.5 h-3.5 shrink-0 transition-transform duration-200 ${openDropdownKey === 'reviews' ? 'rotate-180 text-[#00D4FF]' : 'opacity-60'
+                    }`}
+                />
+              </button>
+
+              {openDropdownKey === 'reviews' && (
+                <div
+                  className="absolute top-full left-1/2 -translate-x-1/2 pt-2 z-50 w-[260px]"
+                  onMouseEnter={() => openDropdown('reviews')}
+                  onMouseLeave={scheduleCloseDropdown}
+                >
+                  <div className="absolute -top-3 left-0 right-0 h-3 bg-transparent" />
+                  <div className="rounded-2xl p-2.5 bg-[#080E1E]/98 border border-[#1677FF]/35 backdrop-blur-2xl shadow-[0_24px_64px_-12px_rgba(0,0,0,0.95)] space-y-1">
+                    <button
+                      type="button"
+                      onClick={() => handleNavClick('reviews')}
+                      className={`w-full text-left px-3 py-2 rounded-lg text-xs transition-colors cursor-pointer flex items-center justify-between ${currentRoute === 'reviews'
+                        ? 'bg-[#1677FF]/25 text-[#00D4FF] font-semibold'
+                        : 'text-[#AAB5C8] hover:text-white hover:bg-white/5'
+                        }`}
+                    >
+                      <span className="flex items-center gap-2">
+                        <Star className="w-3.5 h-3.5 text-[#FBBC05] fill-[#FBBC05]" />
+                        <span>Google Reviews</span>
+                      </span>
+                      <span className="text-[10px] font-mono text-[#00D4FF]">5.0★</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleNavClick('testimonials')}
+                      className={`w-full text-left px-3 py-2 rounded-lg text-xs transition-colors cursor-pointer flex items-center justify-between ${currentRoute === 'testimonials'
+                        ? 'bg-[#1677FF]/25 text-[#00D4FF] font-semibold'
+                        : 'text-[#AAB5C8] hover:text-white hover:bg-white/5'
+                        }`}
+                    >
+                      <span className="flex items-center gap-2">
+                        <Youtube className="w-3.5 h-3.5 text-[#FF0000]" />
+                        <span>Video Testimonials</span>
+                      </span>
+                      <span className="text-[10px] font-mono text-red-400">17</span>
+                    </button>
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {/* 11. Blog */}
             <button
               type="button"
               onClick={() => handleSectionLink('insights-section')}
@@ -1031,6 +1102,32 @@ export const Header: React.FC<HeaderProps> = ({
               >
                 <BookOpen className="w-4 h-4 text-[#00D4FF]" />
                 <span>Case Studies</span>
+              </button>
+
+              {/* Google Reviews */}
+              <button
+                type="button"
+                onClick={() => handleNavClick('reviews')}
+                className={`w-full text-left px-3 py-2 rounded-lg flex items-center gap-2 cursor-pointer ${currentRoute === 'reviews'
+                  ? 'bg-[#1677FF]/20 text-[#00D4FF] font-semibold'
+                  : 'text-white hover:bg-white/5'
+                  }`}
+              >
+                <Star className="w-4 h-4 text-[#FBBC05]" />
+                <span>Google Reviews</span>
+              </button>
+
+              {/* Video Testimonials */}
+              <button
+                type="button"
+                onClick={() => handleNavClick('testimonials')}
+                className={`w-full text-left px-3 py-2 rounded-lg flex items-center gap-2 cursor-pointer ${currentRoute === 'testimonials'
+                  ? 'bg-[#1677FF]/20 text-[#00D4FF] font-semibold'
+                  : 'text-white hover:bg-white/5'
+                  }`}
+              >
+                <Youtube className="w-4 h-4 text-[#FF0000]" />
+                <span>Video Testimonials</span>
               </button>
 
               {/* Blog */}

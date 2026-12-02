@@ -998,6 +998,21 @@ body.light-theme main .sb-photo-band .bg-\[\#0D1424\] {
   will-change: transform, opacity;
 }
 
+@keyframes chineCursorBlink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.chine-cursor-blink {
+  animation: chineCursorBlink 0.9s steps(2, start) infinite;
+}
+
 .chine-hero-title-gradient {
   background: linear-gradient(95deg, #18d5ff 0%, #238bff 48%, #a855f7 100%);
   -webkit-background-clip: text;
@@ -1020,7 +1035,8 @@ body.light-theme main .sb-photo-band .bg-\[\#0D1424\] {
   .chine-arc-glow,
   .chine-bar-pulse,
   .chine-hero-reveal,
-  .chine-particle-drift {
+  .chine-particle-drift,
+  .chine-cursor-blink {
     animation: none !important;
   }
 }

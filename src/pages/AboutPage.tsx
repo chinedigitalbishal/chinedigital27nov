@@ -19,7 +19,6 @@ import {
   Search,
   ShoppingBag,
   Sparkles,
-  Star,
   Video,
 } from 'lucide-react';
 import { BRAND_INFO } from '../data/brandInfo';
@@ -134,27 +133,6 @@ export const AboutPage: React.FC<AboutPageProps> = ({
       badge: 'Portals & Mobile Apps',
       desc: 'Our software and mobile app development services support businesses with requirements beyond a standard website. Projects may involve customer portals, booking workflows, management systems or applications that help staff and customers complete specific tasks. We work through the required features, user experience and integrations to define a practical scope for development.',
       route: 'service-ai' as PageRoute,
-    },
-  ];
-
-  const googleReviews = [
-    {
-      name: 'Brendan Taylor',
-      business: 'Gold Coast Trade & Services',
-      text: 'Chine Digital redesigned our website from scratch and set up our local SEO. We started getting genuine enquiries within two weeks. Honest advice and great communication.',
-      stars: 5,
-    },
-    {
-      name: 'Samantha Hughes',
-      business: 'Queensland Retail & E-commerce',
-      text: 'Neil and the Chine Digital team built our custom Shopify store. Product navigation is fast, clean and checkout conversions increased immediately. Highly recommended!',
-      stars: 5,
-    },
-    {
-      name: 'Mark Henderson',
-      business: 'Hospitality Management Group',
-      text: 'Outstanding software integration and digital marketing. They automated our customer booking pipeline and simplified daily operations. 5-star service all the way.',
-      stars: 5,
     },
   ];
 
@@ -548,87 +526,14 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                 <span>Subscribe on YouTube</span>
                 <ArrowUpRight className="w-3.5 h-3.5 text-red-400" />
               </a>
-            </div>
-          </div>
-        </div>
-
-        {/* Google Reviews */}
-        <div className="space-y-6">
-          <div className="text-center space-y-2 max-w-2xl mx-auto">
-            <div className="nexus-pill">
-              <Star className="w-3.5 h-3.5 text-amber-400" />
-              <span>5.0 Star Rating on Google · Verified Client Reviews</span>
-            </div>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-white font-['Outfit']">
-              Rated 5 Stars on Google by Gold Coast Businesses
-            </h2>
-            <div className="nexus-title-line" />
-            <p className="text-xs sm:text-sm text-[#8E9EB5]">
-              Read verified client reviews on our Google Business Profile or submit your own review to share your experience with Chine Digital.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {googleReviews.map((rev, i) => (
-              <div
-                key={i}
-                className="nexus-card p-6 sm:p-7 rounded-2xl flex flex-col justify-between space-y-4"
+              <button
+                type="button"
+                onClick={() => onNavigate('testimonials')}
+                className="py-2.5 px-4 rounded-xl bg-[#0D162C] border border-[#1677FF]/45 hover:border-[#00D4FF] text-white text-xs font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer"
               >
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-0.5 text-amber-400">
-                      {[...Array(rev.stars)].map((_, s) => (
-                        <Star key={s} className="w-4 h-4 fill-amber-400" />
-                      ))}
-                    </div>
-                    <span className="text-[11px] font-bold text-[#8E9EB5]">Google</span>
-                  </div>
-                  <p className="text-xs sm:text-sm text-[#8E9EB5] italic leading-relaxed">
-                    &ldquo;{rev.text}&rdquo;
-                  </p>
-                </div>
-                <div className="pt-3 border-t border-white/10 flex items-center justify-between text-xs">
-                  <div>
-                    <div className="font-bold text-white">{rev.name}</div>
-                    <div className="text-[11px] text-[#8E9EB5]">{rev.business}</div>
-                  </div>
-                  <span className="text-[11px] text-emerald-400 font-semibold flex items-center gap-1">
-                    <CheckCircle2 className="w-3.5 h-3.5" />
-                    <span>Verified</span>
-                  </span>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <div className="nexus-card p-5 sm:p-6 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div>
-              <div className="text-base font-bold text-white font-['Outfit']">
-                See All 8+ Reviews on Our Google Business Profile
-              </div>
-              <div className="text-xs text-[#8E9EB5]">
-                Rated 5.0 ★★★★★ across client feedback on Google Maps &amp; Local Search.
-              </div>
-            </div>
-            <div className="flex flex-wrap items-center gap-2.5 shrink-0">
-              <a
-                href={BRAND_INFO.googleReviewUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#0866FF] to-[#2563EB] text-white text-xs font-semibold inline-flex items-center gap-1.5"
-              >
-                <span>Read All Google Reviews</span>
-                <ExternalLink className="w-3.5 h-3.5" />
-              </a>
-              <a
-                href={BRAND_INFO.googleReviewUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-4 py-2.5 rounded-xl bg-[#060A17] border border-white/10 text-white text-xs font-medium inline-flex items-center gap-1.5"
-              >
-                <span>Write a Google Review</span>
-                <ArrowUpRight className="w-3.5 h-3.5 text-[#38BDF8]" />
-              </a>
+                <span>All Video Testimonials</span>
+                <ArrowRight className="w-3.5 h-3.5 text-[#00D4FF]" />
+              </button>
             </div>
           </div>
         </div>

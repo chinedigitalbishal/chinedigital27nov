@@ -2,12 +2,15 @@ import React, { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, BarChart3, Code2, Palette, TrendingUp } from 'lucide-react';
 import { PageRoute } from '../types';
 import developerCutoutPng from '../assets/images/home-dev-macbook-cutout.webp';
-import { FLOATING_TECH_LOGOS, type FloatingTechLogo, type TechId } from './heroTechIcons';
+import { FLOATING_TECH_LOGOS, type FloatingTechLogo } from './heroTechIcons';
+import { TypedCodeLines, useCycleTypedTech } from './TypedCodeLines';
 
 export interface HeroCenterStageContext {
   activeTech: FloatingTechLogo;
   activePaletteHex: string;
   inView: boolean;
+  typedChars: number;
+  isTypingComplete: boolean;
 }
 
 interface HeroDeveloperStudioProps {
@@ -92,9 +95,20 @@ export const HeroDeveloperStudio: React.FC<HeroDeveloperStudioProps> = ({
 }) => {
   const stageRef = useRef<HTMLDivElement | null>(null);
   const [inView, setInView] = useState(true);
-  const [selectedTechId, setSelectedTechId] = useState<TechId>('laravel');
   const [activePalette, setActivePalette] = useState(DESIGN_PALETTES[0]);
   const [mktModeId, setMktModeId] = useState<'seo' | 'ads' | 'ai'>('seo');
+
+  const {
+    selectedTechId,
+    activeTech,
+    typedChars,
+    isTypingComplete,
+    selectTech,
+  } = useCycleTypedTech({
+    logos: FLOATING_TECH_LOGOS,
+    initialTechId: 'laravel',
+    inView,
+  });
 
   useEffect(() => {
     const el = stageRef.current;
@@ -109,8 +123,6 @@ export const HeroDeveloperStudio: React.FC<HeroDeveloperStudioProps> = ({
     return () => observer.disconnect();
   }, []);
 
-  const activeTech =
-    FLOATING_TECH_LOGOS.find((t) => t.id === selectedTechId) || FLOATING_TECH_LOGOS[2];
   const activeMkt =
     MARKETING_MODES.find((m) => m.id === mktModeId) || MARKETING_MODES[0];
   const hasBackdropLayer = Boolean(renderBackdropLayer);
@@ -126,6 +138,8 @@ export const HeroDeveloperStudio: React.FC<HeroDeveloperStudioProps> = ({
         activeTech,
         activePaletteHex: activePalette.hex,
         inView,
+        typedChars,
+        isTypingComplete,
       })}
 
       {/* 1. Luminous Curved Orbital Arc Connecting the Floating 3D Technology Logos */}
@@ -177,7 +191,7 @@ export const HeroDeveloperStudio: React.FC<HeroDeveloperStudioProps> = ({
           >
             <button
               type="button"
-              onClick={() => setSelectedTechId(logo.id)}
+              onClick={() => selectTech(logo.id)}
               title={`Preview ${logo.name} code`}
               aria-label={`Preview ${logo.name} engineering snippet`}
               aria-pressed={isSelected}
@@ -315,20 +329,13 @@ export const HeroDeveloperStudio: React.FC<HeroDeveloperStudioProps> = ({
         </div>
 
         <div className="p-3 font-mono text-[10px] lg:text-[11px] leading-[1.68] text-left">
-          {activeTech.codeLines.map((tokens, idx) => (
-            <div key={`${activeTech.id}-${idx}`} className="flex items-start gap-2.5 whitespace-pre overflow-hidden">
-              <span className="text-[#64748B] select-none w-3.5 text-right tabular-nums shrink-0">
-                {String(idx + 1).padStart(2, '0')}
-              </span>
-              <span className="truncate">
-                {tokens.map((tok, ti) => (
-                  <span key={ti} style={{ color: tok.color }}>
-                    {tok.text}
-                  </span>
-                ))}
-              </span>
-            </div>
-          ))}
+          <TypedCodeLines
+            techId={activeTech.id}
+            lines={activeTech.codeLines}
+            visibleChars={typedChars}
+            cursorColor={activeTech.brandColor}
+            keyPrefix="ide"
+          />
         </div>
       </div>
 
@@ -339,6 +346,8 @@ export const HeroDeveloperStudio: React.FC<HeroDeveloperStudioProps> = ({
             activeTech,
             activePaletteHex: activePalette.hex,
             inView,
+            typedChars,
+            isTypingComplete,
           })
         ) : (
           <>
@@ -433,23 +442,16 @@ export const HeroDeveloperStudio: React.FC<HeroDeveloperStudioProps> = ({
 
             {/* Foreground Live Selected Tech Code */}
             <div className="relative z-10 space-y-0.5">
-              {activeTech.codeLines.map((tokens, idx) => (
-                <div
-                  key={`mob-${activeTech.id}-${idx}`}
-                  className="flex items-start gap-2 whitespace-pre overflow-hidden"
-                >
-                  <span className="text-[#64748B] select-none w-3 text-right tabular-nums shrink-0">
-                    {String(idx + 1).padStart(2, '0')}
-                  </span>
-                  <span className="truncate">
-                    {tokens.map((tok, ti) => (
-                      <span key={ti} style={{ color: tok.color }}>
-                        {tok.text}
-                      </span>
-                    ))}
-                  </span>
-                </div>
-              ))}
+              <TypedCodeLines
+                techId={activeTech.id}
+                lines={activeTech.codeLines}
+                visibleChars={typedChars}
+                cursorColor={activeTech.brandColor}
+                keyPrefix="mob"
+                rowClassName="flex items-start gap-2 whitespace-pre overflow-hidden min-h-[1.65em]"
+                lineNumberActiveClass="text-[#64748B] select-none w-3 text-right tabular-nums shrink-0"
+                lineNumberIdleClass="text-[#64748B]/30 select-none w-3 text-right tabular-nums shrink-0"
+              />
             </div>
 
             {/* Soft fade at bottom */}

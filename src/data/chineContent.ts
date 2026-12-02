@@ -1,5 +1,6 @@
 import { ServiceItem, PortfolioProject, PageRoute } from '../types';
 import { BRAND_INFO } from './brandInfo';
+import { GOOGLE_REVIEWS } from './reviewsAndVideos';
 import { SERVICES_DATA } from './servicesData';
 import portfolioGoldCoastCctvImg from '../assets/images/chine-digital-portfolio-goldcoastcctvsec.webp';
 import portfolioSolarcellImg from '../assets/images/chine-digital-portfolio-solarcell.webp';
@@ -254,26 +255,12 @@ export const WORKING_PROCESS = [
   }
 ];
 
-export const CLIENT_REVIEWS = [
-  {
-    quote: 'Chine Digital transformed our online presence completely. Our new e-commerce website is fast, easy to navigate, and our sales have skyrocketed since launch.',
-    client: 'Gold Coast Retail Partner',
-    rating: 5,
-    source: 'Google Review'
-  },
-  {
-    quote: 'The team at Chine Digital took the time to understand our business goals. Their custom management software saved our administrative staff hours of manual work every week.',
-    client: 'Queensland Education Institute',
-    rating: 5,
-    source: 'Facebook Review'
-  },
-  {
-    quote: 'Professional, responsive, and truly results-oriented. The SEO and website design work they delivered positioned us right at the top of local search rankings.',
-    client: 'Hospitality & Restaurant Group',
-    rating: 5,
-    source: 'Google Review'
-  }
-];
+export const CLIENT_REVIEWS = GOOGLE_REVIEWS.map((review) => ({
+  quote: review.text,
+  client: review.author,
+  rating: review.rating,
+  source: review.source,
+}));
 
 export const TECHNOLOGIES_BY_CATEGORY = [
   {
