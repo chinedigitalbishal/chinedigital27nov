@@ -757,7 +757,7 @@ export const MakePaymentPage: React.FC<MakePaymentPageProps> = ({
                   ) : (
                     <>
                       <PayPalMarkSvg className="w-5 h-5 shrink-0" />
-                      <span>PAY NOW WITH PAYPAL</span>
+                      <span>MAKE PAYMENT</span>
                       <ArrowRight className="w-4 h-4 shrink-0" />
                     </>
                   )}
