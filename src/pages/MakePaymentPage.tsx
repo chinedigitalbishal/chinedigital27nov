@@ -22,7 +22,6 @@ import {
   fetchPayPalConfig,
   formatCurrencyAmount,
   loadPaymentDraft,
-  loadPayPalJsSdk,
   PaymentApiError,
   PaymentFormValues,
   PayPalConfigResponse,
@@ -85,23 +84,12 @@ export const MakePaymentPage: React.FC<MakePaymentPageProps> = ({
   const [isVerifyingReturn, setIsVerifyingReturn] = useState(false);
   const [config, setConfig] = useState<PayPalConfigResponse | null>(null);
   const [configError, setConfigError] = useState<string>('');
-  const [sdkReady, setSdkReady] = useState(false);
-  const [sdkError, setSdkError] = useState<string>('');
 
-  const formRef = useRef(form);
-  const configRef = useRef(config);
-  const sdkContainerRef = useRef<HTMLDivElement | null>(null);
-  const activeOrderRef = useRef<{ orderId: string; reference: string } | null>(null);
   const handledReturnRef = useRef(false);
 
   useEffect(() => {
-    formRef.current = form;
     savePaymentDraft(form);
   }, [form]);
-
-  useEffect(() => {
-    configRef.current = config;
-  }, [config]);
 
   // Load server PayPal config + CSRF token on mount
   useEffect(() => {
@@ -174,167 +162,6 @@ export const MakePaymentPage: React.FC<MakePaymentPageProps> = ({
     }
   }, [onPaymentFailed, onPaymentSuccess]);
 
-  // Mount Official PayPal Smart Payment Buttons when Client ID is configured
-  useEffect(() => {
-    if (!config?.configured || !config.clientId || !sdkContainerRef.current) {
-      setSdkReady(false);
-      return;
-    }
-
-    let cancelled = false;
-    const container = sdkContainerRef.current;
-    container.innerHTML = '';
-    setSdkError('');
-    setSdkReady(false);
-
-    loadPayPalJsSdk(config.clientId, form.currency, config.mode)
-      .then((paypalRaw) => {
-        if (cancelled || !sdkContainerRef.current) return;
-        const paypal = paypalRaw as {
-          Buttons?: (opts: Record<string, unknown>) => {
-            isEligible?: () => boolean;
-            render: (el: HTMLElement) => Promise<void>;
-            close?: () => void;
-          };
-        };
-        if (typeof paypal?.Buttons !== 'function') {
-          throw new Error('PayPal Smart Buttons unavailable.');
-        }
-
-        const buttons = paypal.Buttons({
-          style: {
-            layout: 'vertical',
-            color: 'blue',
-            shape: 'rect',
-            label: 'pay',
-            height: 46,
-            tagline: false,
-          },
-          onClick: (_data: unknown, actions: { resolve: () => unknown; reject: () => unknown }) => {
-            setSubmitAttempted(true);
-            setGeneralError('');
-            const errs = validatePaymentFormClient(formRef.current);
-            setTouchedErrors(errs);
-            if (Object.keys(errs).length > 0) {
-              setGeneralError('Please complete all required customer details and enter a valid payment amount.');
-              return actions.reject();
-            }
-            return actions.resolve();
-          },
-          createOrder: async () => {
-            try {
-              const order = await createPayPalOrder(
-                formRef.current,
-                configRef.current?.csrfToken
-              );
-              activeOrderRef.current = {
-                orderId: order.paypalOrderId,
-                reference: order.paymentReference,
-              };
-              return order.paypalOrderId;
-            } catch (err) {
-              if (err instanceof PaymentApiError && err.fieldErrors) {
-                setTouchedErrors(err.fieldErrors);
-              }
-              const msg =
-                err instanceof Error
-                  ? err.message
-                  : 'Unable to initiate PayPal Checkout order.';
-              setGeneralError(msg);
-              throw err;
-            }
-          },
-          onApprove: async (data: { orderID?: string }) => {
-            const targetOrderId = data?.orderID || activeOrderRef.current?.orderId || '';
-            setIsVerifyingReturn(true);
-            try {
-              const { receipt } = await capturePayPalOrder(
-                targetOrderId,
-                configRef.current?.csrfToken
-              );
-              onPaymentSuccess(receipt);
-            } catch (err) {
-              const reason =
-                err instanceof Error
-                  ? err.message
-                  : 'PayPal capture verification failed.';
-              const info = {
-                reason,
-                code: err instanceof PaymentApiError ? err.code : 'CAPTURE_FAILED',
-                reference: activeOrderRef.current?.reference,
-              };
-              savePaymentFailure(info);
-              onPaymentFailed(info);
-            } finally {
-              setIsVerifyingReturn(false);
-            }
-          },
-          onCancel: async (data: { orderID?: string }) => {
-            const orderId = data?.orderID || activeOrderRef.current?.orderId || '';
-            const info = {
-              reason: 'Payment was cancelled in PayPal Checkout.',
-              code: 'PAYPAL_CANCELLED',
-              reference: activeOrderRef.current?.reference,
-            };
-            savePaymentFailure(info);
-            await reportPayPalCancelOrFailure(
-              orderId,
-              'CANCELLED',
-              info.reason,
-              configRef.current?.csrfToken
-            );
-            onPaymentFailed(info);
-          },
-          onError: async (err: unknown) => {
-            const orderId = activeOrderRef.current?.orderId || '';
-            const msg =
-              err instanceof Error && err.message
-                ? err.message
-                : 'PayPal Checkout could not process your payment.';
-            const info = {
-              reason: msg,
-              code: 'PAYPAL_SDK_ERROR',
-              reference: activeOrderRef.current?.reference,
-            };
-            savePaymentFailure(info);
-            if (orderId) {
-              await reportPayPalCancelOrFailure(
-                orderId,
-                'FAILED',
-                msg,
-                configRef.current?.csrfToken
-              );
-            }
-            onPaymentFailed(info);
-          },
-        });
-
-        buttons
-          .render(sdkContainerRef.current)
-          .then(() => {
-            if (!cancelled) setSdkReady(true);
-          })
-          .catch(() => {
-            if (!cancelled) {
-              setSdkError('Official PayPal Smart Buttons could not render for this currency or configuration.');
-            }
-          });
-      })
-      .catch((err) => {
-        if (!cancelled) {
-          setSdkError(
-            err instanceof Error
-              ? err.message
-              : 'Unable to load PayPal Smart Payment Buttons.'
-          );
-        }
-      });
-
-    return () => {
-      cancelled = true;
-    };
-  }, [config?.configured, config?.clientId, config?.mode, form.currency, onPaymentFailed, onPaymentSuccess]);
-
   const currencies = config?.currencies || DEFAULT_CURRENCIES;
   const activeCurrencyMeta =
     currencies.find((c) => c.code === form.currency) || DEFAULT_CURRENCIES[0];
@@ -389,10 +216,6 @@ export const MakePaymentPage: React.FC<MakePaymentPageProps> = ({
     setIsInitiating(true);
     try {
       const order = await createPayPalOrder(form, config?.csrfToken);
-      activeOrderRef.current = {
-        orderId: order.paypalOrderId,
-        reference: order.paymentReference,
-      };
       if (order.approveUrl) {
         window.location.assign(order.approveUrl);
         return;
@@ -939,33 +762,6 @@ export const MakePaymentPage: React.FC<MakePaymentPageProps> = ({
                     </>
                   )}
                 </button>
-
-                {/* Official PayPal JavaScript SDK Smart Payment Buttons Container */}
-                {config?.configured && (
-                  <div className="space-y-2 pt-1">
-                    <div className="flex items-center gap-2 text-[11px] text-[#94A3B8]">
-                      <span className="h-px flex-1 bg-white/10" />
-                      <span>Or pay directly via PayPal Smart Buttons</span>
-                      <span className="h-px flex-1 bg-white/10" />
-                    </div>
-
-                    <div
-                      ref={sdkContainerRef}
-                      className="min-h-[50px] rounded-xl bg-white/95 p-2.5"
-                    />
-
-                    {!sdkReady && !sdkError && (
-                      <div className="flex items-center justify-center gap-2 text-xs text-[#94A3B8] py-1">
-                        <Loader2 className="w-3.5 h-3.5 animate-spin text-[#20CFFF]" />
-                        <span>Loading official PayPal Smart Payment Buttons...</span>
-                      </div>
-                    )}
-
-                    {sdkError && (
-                      <p className="text-[11px] text-amber-300 text-center">{sdkError}</p>
-                    )}
-                  </div>
-                )}
 
                 <div className="pt-3 border-t border-white/10 text-[11px] text-[#94A3B8] space-y-1.5">
                   <div className="flex items-center gap-2 text-[#CBD5E1]">
