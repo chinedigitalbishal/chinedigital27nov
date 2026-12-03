@@ -187,7 +187,7 @@ export const MakePaymentPage: React.FC<MakePaymentPageProps> = ({
     setSdkError('');
     setSdkReady(false);
 
-    loadPayPalJsSdk(config.clientId, form.currency)
+    loadPayPalJsSdk(config.clientId, form.currency, config.mode)
       .then((paypalRaw) => {
         if (cancelled || !sdkContainerRef.current) return;
         const paypal = paypalRaw as {
@@ -333,7 +333,7 @@ export const MakePaymentPage: React.FC<MakePaymentPageProps> = ({
     return () => {
       cancelled = true;
     };
-  }, [config?.configured, config?.clientId, form.currency, onPaymentFailed, onPaymentSuccess]);
+  }, [config?.configured, config?.clientId, config?.mode, form.currency, onPaymentFailed, onPaymentSuccess]);
 
   const currencies = config?.currencies || DEFAULT_CURRENCIES;
   const activeCurrencyMeta =

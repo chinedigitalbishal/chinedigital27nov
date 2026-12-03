@@ -308,12 +308,13 @@ let sdkLoadPromise: Promise<unknown> | null = null;
 
 export function loadPayPalJsSdk(
   clientId: string,
-  currency: SupportedCurrency
+  currency: SupportedCurrency,
+  mode: 'sandbox' | 'live' = 'live'
 ): Promise<unknown> {
   if (typeof window === 'undefined' || !clientId) {
     return Promise.reject(new Error('PayPal Client ID unavailable'));
   }
-  const key = `${clientId}:${currency}`;
+  const key = `${clientId}:${currency}:${mode}`;
   const w = window as unknown as { paypal?: unknown };
   if (sdkLoadKey === key && w.paypal) {
     return Promise.resolve(w.paypal);
@@ -322,13 +323,14 @@ export function loadPayPalJsSdk(
     return sdkLoadPromise;
   }
 
-  // Remove stale SDK script if currency or client changed
+  // Remove stale SDK script if currency, client, or mode changed
   document.querySelectorAll('script[data-chine-paypal-sdk="1"]').forEach((el) => el.remove());
   sdkLoadKey = key;
 
   sdkLoadPromise = new Promise((resolve, reject) => {
     const script = document.createElement('script');
-    script.src = `https://www.paypal.com/sdk/js?client-id=${encodeURIComponent(clientId)}&currency=${encodeURIComponent(currency)}&intent=capture&components=buttons&enable-funding=paylater,card`;
+    const sandboxBuyerParam = mode === 'sandbox' ? '&buyer-country=AU' : '';
+    script.src = `https://www.paypal.com/sdk/js?client-id=${encodeURIComponent(clientId)}&currency=${encodeURIComponent(currency)}&locale=en_AU${sandboxBuyerParam}&intent=capture&components=buttons&enable-funding=paylater,card`;
     script.async = true;
     script.dataset.chinePaypalSdk = '1';
     script.onload = () => {
