@@ -1622,6 +1622,13 @@ var distDir = path2.resolve(import.meta.dirname, "dist");
 app.set("trust proxy", 1);
 app.use("/api/paypal", createPayPalRouter());
 app.use("/api/mail", createMailRouter());
+app.get("/sitemap.xml", (req, res, next) => {
+  if (req.query.download === "1") {
+    res.download(path2.join(distDir, "sitemap.xml"), "sitemap.xml");
+    return;
+  }
+  next();
+});
 app.use(
   express3.static(distDir, {
     index: false,

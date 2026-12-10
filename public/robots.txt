@@ -1,0 +1,4 @@
+# robots.txt for CHINE DIGITAL
+User-agent: *
+Allow: /
+Sitemap: https://chinedigital.com.au/sitemap.xml

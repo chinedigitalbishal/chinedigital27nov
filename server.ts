@@ -16,6 +16,15 @@ app.set('trust proxy', 1);
 app.use('/api/paypal', createPayPalRouter());
 app.use('/api/mail', createMailRouter());
 
+// Support direct browser download when /sitemap.xml?download=1 is requested
+app.get('/sitemap.xml', (req, res, next) => {
+  if (req.query.download === '1') {
+    res.download(path.join(distDir, 'sitemap.xml'), 'sitemap.xml');
+    return;
+  }
+  next();
+});
+
 // Serve built production frontend assets cleanly
 app.use(
   express.static(distDir, {

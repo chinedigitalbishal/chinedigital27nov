@@ -1008,7 +1008,7 @@ export default function App() {
       }
     }
 
-    let resolvedCanonical = 'https://chinedigital.com/';
+    let resolvedCanonical = 'https://chinedigital.com.au/';
     if (currentRoute === 'php-website-development') {
       resolvedCanonical = 'https://chinedigital.com.au/php-website-development/';
     } else if (currentRoute === 'small-business-website-design') {
