@@ -319,8 +319,10 @@ export const HomeBelowFoldSections: React.FC<HomeBelowFoldSectionsProps> = ({
                 Our <span className="chine-gradient-text">Services</span>
               </h2>
               <p className="text-sm sm:text-base text-[#AAB5C8] leading-relaxed">
-                Every website, store, mobile app, and AI automation system is built in-house for
-                speed, clarity, and long-term commercial performance.
+                Chine Digital is a Gold Coast web design and digital agency, established in 2017.
+                We build custom websites, eCommerce stores, mobile apps, bespoke software and AI
+                automation, backed by SEO that gets you found on Google and in AI search. Local
+                support, with clients across Australia.
               </p>
             </div>
 

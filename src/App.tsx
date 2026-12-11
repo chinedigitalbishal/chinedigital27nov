@@ -501,9 +501,9 @@ export default function App() {
     const catPage = getServiceCategoryBySlug(currentRoute);
 
     const staticTitles: Record<string, string> = {
-      home: 'CHINE DIGITAL – A House of Global Digital Needs | AI, Software & Web Solutions',
-      home2: 'CHINE DIGITAL – A House of Global Digital Needs | AI, Software & Web Solutions',
-      home3: 'CHINE DIGITAL – A House of Global Digital Needs | AI, Software & Web Solutions',
+      home: 'Web Design Gold Coast | AI & SEO Agency | Chine Digital',
+      home2: 'Web Design Gold Coast | AI & SEO Agency | Chine Digital',
+      home3: 'Web Design Gold Coast | AI & SEO Agency | Chine Digital',
       about: 'About Chine Digital | Digital Agency Gold Coast',
       services: 'Digital Services Gold Coast | Chine Digital',
       portfolio: 'Web Design Portfolio Gold Coast | Chine Digital',
@@ -819,7 +819,7 @@ export default function App() {
       } else {
         metaDescriptionTag.setAttribute(
           'content',
-          'CHINE DIGITAL builds the future of your business with intelligent AI solutions, enterprise software, high-performing websites, and digital marketing since 2017.'
+          'Gold Coast web design and digital agency since 2017. Custom websites, SEO, AI automation, eCommerce and apps built to grow your business. Call 0485 921 955.'
         );
       }
     }

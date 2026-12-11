@@ -57,11 +57,11 @@ export const HomePage: React.FC<HomePageProps> = ({
               </div>
 
               <h1 className="text-4xl sm:text-5xl lg:text-[3.35rem] xl:text-[3.75rem] font-extrabold tracking-tight leading-[1.06] font-['Outfit'] text-white [text-wrap:balance]">
-                Your One-Stop{' '}
-                <span className="chine-hero-title-gradient">Digital Solutions</span>{' '}
-                for Modern Business{' '}
+                Gold Coast{' '}
+                <span className="chine-hero-title-gradient">Web Design &amp; AI Solutions</span>{' '}
+                That Grow Your{' '}
                 <span className="relative inline-block">
-                  <span>Growth.</span>
+                  <span>Business.</span>
                   <svg
                     viewBox="0 0 180 14"
                     aria-hidden="true"
