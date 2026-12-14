@@ -66,4 +66,6 @@ export const ChineLogo: React.FC<ChineLogoProps> = ({
         <span className="w-1.5 h-1.5 rounded-full bg-[#00D4FF] shadow-[0_0_6px_#00D4FF] animate-pulse" />
         <span>EST. 2017</span>
       </div>
-    
+    </div>
+  );
+};
