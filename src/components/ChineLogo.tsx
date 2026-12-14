@@ -16,7 +16,7 @@ export const ChineLogo: React.FC<ChineLogoProps> = ({
   // Responsive highlighted dimensions
   const imgClasses = isFooter
     ? 'h-10 sm:h-11 md:h-12 max-w-[220px] sm:max-w-[250px]'
-    : 'h-9 sm:h-10 md:h-10.5 max-w-[200px] sm:max-w-[230px]';
+    : 'h-7 min-[380px]:h-8 sm:h-10 md:h-10.5 max-w-[130px] min-[380px]:max-w-[155px] sm:max-w-[230px]';
 
   return (
     <div
@@ -55,17 +55,15 @@ export const ChineLogo: React.FC<ChineLogoProps> = ({
         />
       </div>
 
-      {/* Prominent, readable EST. 2017 Tagline Badge */}
+      {/* Prominent, readable EST. 2017 Tagline Badge (hidden on narrow mobile header to fit CTA cleanly) */}
       <div
-        className={`inline-flex items-center gap-1.5 rounded-md border font-mono font-bold tracking-wider shrink-0 transition-all duration-300 ${
+        className={`items-center gap-1.5 rounded-md border font-mono font-bold tracking-wider shrink-0 transition-all duration-300 ${
           isFooter
-            ? 'px-2 py-0.5 text-[10.5px] bg-[#0A1428] border-[#00D4FF]/45 text-[#00D4FF] shadow-[0_0_12px_rgba(0,212,255,0.22)]'
-            : 'px-1.5 py-0.5 text-[9.5px] sm:text-[10px] bg-[#091122]/90 border-[#00D4FF]/40 text-[#00D4FF] shadow-[0_0_10px_rgba(0,212,255,0.18)]'
+            ? 'inline-flex px-2 py-0.5 text-[10.5px] bg-[#0A1428] border-[#00D4FF]/45 text-[#00D4FF] shadow-[0_0_12px_rgba(0,212,255,0.22)]'
+            : 'hidden sm:inline-flex px-1.5 py-0.5 text-[9.5px] sm:text-[10px] bg-[#091122]/90 border-[#00D4FF]/40 text-[#00D4FF] shadow-[0_0_10px_rgba(0,212,255,0.18)]'
         }`}
       >
         <span className="w-1.5 h-1.5 rounded-full bg-[#00D4FF] shadow-[0_0_6px_#00D4FF] animate-pulse" />
         <span>EST. 2017</span>
       </div>
-    </div>
-  );
-};
+    

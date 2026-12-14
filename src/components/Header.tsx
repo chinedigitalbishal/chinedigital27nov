@@ -12,7 +12,6 @@ import {
   ShoppingBag,
   Globe,
   Wrench,
-  BookOpen,
   Package,
   Sparkles,
   Code2,
@@ -704,18 +703,6 @@ export const Header: React.FC<HeaderProps> = ({
               Portfolio
             </button>
 
-            {/* 9. Case Studies */}
-            <button
-              type="button"
-              onClick={() => handleNavClick('case-studies')}
-              className={`transition-colors cursor-pointer py-1.5 px-2 rounded-lg whitespace-nowrap ${currentRoute === 'case-studies'
-                ? 'text-white font-semibold bg-white/5'
-                : 'hover:text-white hover:bg-white/5'
-                }`}
-            >
-              Case Studies
-            </button>
-
             {/* 10. Reviews & Testimonials (Dropdown) */}
             <div
               className="relative"
@@ -804,35 +791,38 @@ export const Header: React.FC<HeaderProps> = ({
             </button>
           </nav>
 
-          {/* Zone 3: Right Primary Gradient CTA ("Let's Talk") */}
+          {/* Zone 3: Right Primary Gradient CTA ("Get a Free Quote" popup trigger) */}
           <div className="hidden xl:flex items-center gap-3 shrink-0">
             <button
               type="button"
-              onClick={() => handleSectionLink('contact-section')}
-              className="chine-btn-primary px-4 py-2 text-xs font-semibold rounded-lg inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
+              onClick={onOpenEstimator}
+              className="chine-btn-primary px-3.5 2xl:px-4 py-2 text-xs font-semibold rounded-lg inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
             >
-              <span>Let&apos;s Talk</span>
+              <span>Get a Free Quote</span>
               <ArrowUpRight className="w-3.5 h-3.5 shrink-0" />
             </button>
           </div>
 
-          {/* Mobile Menu Hamburger Trigger */}
-          <div className="flex xl:hidden items-center gap-2">
+          {/* Mobile Header CTA & Menu Hamburger Trigger */}
+          <div className="flex xl:hidden items-center gap-1.5 sm:gap-2 shrink-0">
             <button
               type="button"
-              onClick={() => handleSectionLink('contact-section')}
-              className="chine-btn-primary px-3 py-1.5 text-xs font-semibold rounded-lg whitespace-nowrap cursor-pointer"
+              onClick={() => {
+                setMobileMenuOpen(false);
+                onOpenEstimator();
+              }}
+              className="chine-btn-primary px-2.5 sm:px-3.5 py-1.5 text-[11px] sm:text-xs font-semibold rounded-lg whitespace-nowrap cursor-pointer shrink-0 leading-none inline-flex items-center gap-1"
             >
-              Let&apos;s Talk
+              <span>Get a Free Quote</span>
             </button>
             <button
               type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="w-9 h-9 rounded-lg border border-white/10 flex items-center justify-center cursor-pointer text-[#AAB5C8] hover:text-white bg-[#111C30]"
+              className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg border border-white/10 flex items-center justify-center cursor-pointer text-[#AAB5C8] hover:text-white bg-[#111C30] shrink-0"
               aria-label="Toggle mobile menu"
               aria-expanded={mobileMenuOpen}
             >
-              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+              {mobileMenuOpen ? <X className="w-4 h-4 sm:w-5 sm:h-5" /> : <Menu className="w-4 h-4 sm:w-5 sm:h-5" />}
             </button>
           </div>
         </div>
@@ -1097,19 +1087,6 @@ export const Header: React.FC<HeaderProps> = ({
                 <span>Portfolio</span>
               </button>
 
-              {/* Case Studies */}
-              <button
-                type="button"
-                onClick={() => handleNavClick('case-studies')}
-                className={`w-full text-left px-3 py-2 rounded-lg flex items-center gap-2 cursor-pointer ${currentRoute === 'case-studies'
-                  ? 'bg-[#1677FF]/20 text-[#00D4FF] font-semibold'
-                  : 'text-white hover:bg-white/5'
-                  }`}
-              >
-                <BookOpen className="w-4 h-4 text-[#00D4FF]" />
-                <span>Case Studies</span>
-              </button>
-
               {/* Google Reviews */}
               <button
                 type="button"
@@ -1168,14 +1145,15 @@ export const Header: React.FC<HeaderProps> = ({
                   setMobileMenuOpen(false);
                   onOpenEstimator();
                 }}
-                className="w-full py-2.5 text-center text-xs font-semibold rounded-xl border text-[#00D4FF] bg-[#0D1424] border-[#00D4FF]/30 cursor-pointer"
+                className="chine-btn-primary w-full py-2.5 text-center text-xs font-semibold text-white rounded-xl cursor-pointer inline-flex items-center justify-center gap-1.5"
               >
-                Get a Free Quote
+                <span>Get a Free Quote</span>
+                <ArrowUpRight className="w-3.5 h-3.5 shrink-0" />
               </button>
               <button
                 type="button"
                 onClick={() => handleSectionLink('contact-section')}
-                className="chine-btn-primary w-full py-2.5 text-center text-xs font-semibold text-white rounded-xl cursor-pointer"
+                className="w-full py-2.5 text-center text-xs font-semibold rounded-xl border text-[#00D4FF] bg-[#0D1424] border-[#00D4FF]/30 cursor-pointer"
               >
                 Let&apos;s Talk
               </button>
